@@ -13,7 +13,7 @@ import fnss
 import networkx
 import mininet
 from mininet.clean import cleanup as cleanup_mininet
-from mininet.link import TCIntf, TCLink
+from mininet.link import TCLink
 from mininet.net import Mininet
 
 from experiments import (
@@ -34,6 +34,8 @@ from routing import (
     default_parameters as default_routing_parameters,
     get_controller_class,
 )
+from mininet_batch import BatchedOVSSwitch, stop_network
+from tc_batch import BatchedTCIntf, batched_tc, flush_tc
 from topologies import azure_clos, clos, jupiter, rail_optimized, rng
 from traffic import _support, clique, hub, matching, uniform_random
 
@@ -672,8 +674,14 @@ def topology_snapshot(topology):
     }
 
 
-class _QuietTCIntf(TCIntf):
-    """Keep the HTB quantum near 100 KB so tc stops warning about r2q."""
+class _QuietTCIntf(BatchedTCIntf):
+    """Keep the HTB quantum near 100 KB so tc stops warning about r2q.
+
+    Inherits BatchedTCIntf, so inside ``batched_tc()`` the (adjusted) tc
+    commands of root-namespace interfaces are queued and applied with one
+    ``tc -batch`` per flush (see tc_batch.py); outside it, it behaves like
+    TCIntf.
+    """
 
     def bwCmds(self, *args, **kwargs):
         cmds, parent = super().bwCmds(*args, **kwargs)
@@ -1013,24 +1021,32 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
             }
             with status.phase("mininet cleanup"):
                 cleanup_mininet()
-            with status.phase(
-                "mininet build",
-                nodes=topology.number_of_nodes(),
-                links=topology.number_of_edges(),
-            ):
-                net = Mininet(
-                    topo=mininet_topology,
-                    link=_QuietTCLink,
-                    controller=get_controller_class(
-                        config["routing"]["name"]
-                    ),
-                    build=False,
-                )
-                network_needs_cleanup = True
-                network_stopped = False
-                net.build()
-            with status.phase("mininet start"):
-                net.start()
+            # tc rescans every interface on each call, so batch it to keep
+            # deploy time linear in the number of links (see tc_batch.py).
+            # OVS add-port in net.start() clears the qdiscs; Mininet re-queues
+            # them, hence the second flush.
+            with batched_tc():
+                with status.phase(
+                    "mininet build",
+                    nodes=topology.number_of_nodes(),
+                    links=topology.number_of_edges(),
+                ):
+                    net = Mininet(
+                        topo=mininet_topology,
+                        link=_QuietTCLink,
+                        switch=BatchedOVSSwitch,
+                        controller=get_controller_class(
+                            config["routing"]["name"]
+                        ),
+                        build=False,
+                    )
+                    network_needs_cleanup = True
+                    network_stopped = False
+                    net.build()
+                    flush_tc()
+                with status.phase("mininet start"):
+                    net.start()
+                    flush_tc()
             with status.phase(
                 "routing configure", name=config["routing"]["name"]
             ):
@@ -1103,7 +1119,7 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
         try:
             if network_needs_cleanup:
                 with status.phase("mininet stop"):
-                    net.stop()
+                    summary["teardown"] = stop_network(net)
                 network_stopped = True
         finally:
             active_exception = sys.exc_info()[1]
