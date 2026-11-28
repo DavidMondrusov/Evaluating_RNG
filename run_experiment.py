@@ -21,6 +21,7 @@ from experiments import (
     failure_sweep,
     iperf,
     load_sweep,
+    oversubscription_model,
     path_length,
     static_experiment,
 )
@@ -155,6 +156,12 @@ EXPERIMENTS = {
         "requires_network": False,
         "needs_routing": True,
     },
+    "RNG oversubscription model": {
+        "runner": oversubscription_model.run,
+        "parameters": {},
+        "requires_network": False,
+        "needs_routing": True,
+    },
     "UDP per-flow probe": {
         "runner": iperf.run,
         "parameters": {"duration_seconds": 5, "concurrent": False},
@@ -168,6 +175,7 @@ EXPERIMENT_LABELS = {
     "Static failure test": "fail",
     "Failure sweep": "fsweep",
     "Spraypoint path length distribution": "paths",
+    "RNG oversubscription model": "osmodel",
     "UDP per-flow probe": "iperf",
 }
 TOPOLOGY_LABELS = {
@@ -710,6 +718,19 @@ def to_mininet_topology(topology):
     return mininet_topology
 
 
+def prompt_spraypoint_parameters(defaults):
+    """Ask for Spraypoint's p and h; Enter keeps the default shown."""
+    print(
+        "Spraypoint parameters (press Enter to keep the default):\n"
+        "  p = waypoints each node picks per level\n"
+        "  h = next hops kept per pointing decision"
+    )
+    parameters = dict(defaults)
+    parameters["p"] = prompt_positive_int("Spraypoint p", defaults["p"])
+    parameters["h"] = prompt_positive_int("Spraypoint h", defaults["h"])
+    return parameters
+
+
 def interactive_config():
     print("Network experiment runner")
     # Experiments come first: the selected ones decide which follow-up menus
@@ -750,10 +771,11 @@ def interactive_config():
     traffic = None
     if needs_spraypoint:
         routing_name = "Spraypoint"
-        print(
-            "\nRouting: Spraypoint "
-            "(required by the path length distribution experiment)"
+        required_by = ", ".join(
+            name for name in experiment_names
+            if EXPERIMENTS[name].get("needs_routing")
         )
+        print(f"\nRouting: Spraypoint (required by {required_by})")
     elif network_required:
         routing_name = choose_one("Choose a routing option", ROUTING_METHODS)
     if network_required:
@@ -786,6 +808,10 @@ def interactive_config():
                 "Random seed", traffic_defaults["seed"]
             )
 
+    routing_parameters = default_routing_parameters(routing_name)
+    if routing_name == "Spraypoint":
+        routing_parameters = prompt_spraypoint_parameters(routing_parameters)
+
     experiments = []
     for experiment_name in experiment_names:
         parameters = EXPERIMENTS[experiment_name]["parameters"]
@@ -811,7 +837,7 @@ def interactive_config():
         },
         "routing": {
             "name": routing_name,
-            "parameters": default_routing_parameters(routing_name),
+            "parameters": routing_parameters,
         },
         "experiments": experiments,
     }
