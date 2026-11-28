@@ -286,7 +286,7 @@ Without the runner:
 | Number | Source | Meaning |
 |---|---|---|
 | Model 7.3 | this experiment | the paper's formula |
-| Max-concurrent-flow LP | not implemented yet | the paper's own evaluation method (§9.1, Fig. 11): best fluid split of a random matching over Spraypoint paths |
+| Max-concurrent-flow LP | `Max-concurrent-flow LP` | the paper's own evaluation method (§9.1, Fig. 11): best fluid split of a random matching over Spraypoint paths (plus an any-path bound) |
 | Measured ratio | `Load sweep` (`oversubscription_ratio`) | real packets in Mininet; the paper does not measure this |
 
 Model vs LP tests the formula's accuracy; LP vs measured shows what routing
@@ -294,6 +294,71 @@ and transport lose. For cross-topology comparisons the paper's Fig. 13 runs
 the same LP with each topology's own routing (RNG on Spraypoint paths, fat
 tree on shortest paths); an any-path LP for RNG would add a routing-free
 upper bound.
+
+### Max-concurrent-flow LP
+
+`Max-concurrent-flow LP` is the paper's own oversubscription evaluation
+(§9.1, Fig. 11). For each random matching it solves a multi-commodity flow
+linear program for `lambda`, the largest fraction of **every** ToR's demand
+that can be carried **at the same time** without exceeding any link capacity.
+The matching's oversubscription ratio is `1 / lambda`; the paper reports the
+worst ratio over 100 matchings. It is a fluid model: flows split in any
+proportion, with no packets, queues, TCP or hashing. No Mininet, no root.
+**Requires scipy** in the runner's environment
+(`/home/rng/mininet-env/bin/python -m pip install scipy`); the solver is
+HiGHS interior point (`linprog(method="highs-ipm")`).
+
+Each ToR's demand is its full host-link capacity, as in the load sweep. Each
+LP is solved twice: first for the largest `lambda`, then, with `lambda`
+fixed, for the smallest total link usage, so `mean_hops` is not inflated by
+detours.
+
+Parameters (config `experiments[i]`):
+
+* `modes` (default both):
+  * `spraypoint` -- the paper's LP. Flow from `s` to `t` may go from `s` to
+    any fabric neighbour (spraying), then only along Spraypoint's pointing
+    next hops toward `t`.
+  * `any_path` -- every fabric link: the best any routing could do on this
+    graph. The gap to `spraypoint` is what Spraypoint's path restriction
+    costs.
+* `traffic`: `permutation` (default; every ToR sends to one ToR and receives
+  from one, the paper's "perfect unidirectional matching") or `pairs` (ToRs
+  exchange traffic in pairs, like the load sweep's ToR matching).
+* `matchings` (default 10; the paper used 100) and `seed` (matching `i` uses
+  `seed + i`).
+
+Outputs: `max-concurrent-flow.csv` (one row per matching and mode) and
+`max-concurrent-flow.json`. Per row: `concurrent_flow_fraction` (`lambda`),
+`end_to_end_ratio_raw` (`1/lambda`, below 1 when uplinks exceed host
+capacity), `end_to_end_oversubscription_ratio` (floored at 1; compare with the
+load sweep's `oversubscription_ratio`), `mesh_oversubscription_ratio` (raw /
+ToR ratio; compare with Model 7.3), `mean_hops`, `solve_seconds`, and `valid`
+(false when a source has no Spraypoint path to its destination; that
+commodity is left out and counted in `unreachable_commodities`). The summary
+gives the **worst** (paper-style) and the spread per mode, and for RNG with
+`l = 1` the Model 7.3 prediction next to it (`model`).
+
+```json
+{"runs": [{
+  "name": "rng-lp",
+  "topology": {"name": "RNG random graph",
+               "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3,
+                              "host_link_mbps": 10,
+                              "fabric_link_mbps": 3.3333333333333335,
+                              "seed": 1}},
+  "routing": {"name": "Spraypoint", "parameters": {"p": 2, "h": 1}},
+  "experiments": [{"name": "RNG oversubscription model"},
+                  {"name": "Max-concurrent-flow LP", "matchings": 100}]
+}]}
+```
+
+Like the other Spraypoint experiments it requires `routing.name =
+"Spraypoint"` in the runner (the `any_path` mode alone does not need it when
+`analyze()` is called directly). Cost: one LP has about `n^2 * d` variables.
+`n=12, d=3` solves in milliseconds, `n=64, d=8` in about 2 s and
+`n=128, d=16` in about 35 s per matching (the `any_path` LP dominates).
+Tests: `python3 -m unittest tests/test_max_concurrent_flow.py -v`.
 
 ### RNG topology
 

@@ -21,6 +21,7 @@ from experiments import (
     failure_sweep,
     iperf,
     load_sweep,
+    max_concurrent_flow,
     oversubscription_model,
     path_length,
     static_experiment,
@@ -162,6 +163,12 @@ EXPERIMENTS = {
         "requires_network": False,
         "needs_routing": True,
     },
+    "Max-concurrent-flow LP": {
+        "runner": max_concurrent_flow.run,
+        "parameters": dict(max_concurrent_flow.DEFAULT_PARAMETERS_LP),
+        "requires_network": False,
+        "needs_routing": True,
+    },
     "UDP per-flow probe": {
         "runner": iperf.run,
         "parameters": {"duration_seconds": 5, "concurrent": False},
@@ -176,6 +183,7 @@ EXPERIMENT_LABELS = {
     "Failure sweep": "fsweep",
     "Spraypoint path length distribution": "paths",
     "RNG oversubscription model": "osmodel",
+    "Max-concurrent-flow LP": "mcf",
     "UDP per-flow probe": "iperf",
 }
 TOPOLOGY_LABELS = {
@@ -526,8 +534,12 @@ def normalize_run_config(config, location):
         and routing_name != "Spraypoint"
     ):
         raise ValueError(
-            f"{location}.routing.name must be 'Spraypoint' when the "
-            "'Spraypoint path length distribution' experiment is selected"
+            f"{location}.routing.name must be 'Spraypoint' when any of these "
+            "experiments is selected: "
+            + ", ".join(
+                name for name, definition in EXPERIMENTS.items()
+                if definition.get("needs_routing")
+            )
         )
 
     # Stub hosts exist to represent a leaf's aggregate traffic as one host,
