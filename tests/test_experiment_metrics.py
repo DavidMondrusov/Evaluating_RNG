@@ -109,7 +109,10 @@ class ExperimentMetricTests(unittest.TestCase):
             "s1": SimpleNamespace(flows=[MagicMock(), MagicMock()], groups={1: MagicMock()}),
             "s2": SimpleNamespace(flows=[MagicMock()], groups={}),
         }
-        net = SimpleNamespace(switches=[SimpleNamespace(name="s1"), SimpleNamespace(name="s2")])
+        net = SimpleNamespace(
+            switches=[SimpleNamespace(name="s1"), SimpleNamespace(name="s2")],
+            links=[],
+        )
         with patch.object(spraypoint, "SpraypointDeployer") as deployer_class, patch.object(
             spraypoint_routing.ecmp, "_configure_bridges"
         ), patch.object(spraypoint_routing.ecmp, "_run") as run, patch.object(
