@@ -56,9 +56,12 @@ protocol's documented OVS/OpenFlow support and `arp` utility.
 The runner supports `Clos fat-tree`, `Azure Clos`, `Rail-optimized`, and
 `Jupiter direct-connect` topologies; `Uniform random host pairs`, `Matching
 host pairs`, `Hub`, and `Clique` traffic; and `UDP per-flow probe`, `Load
-sweep`, and `Static topology analysis` experiments. Omitted fields use
-the same defaults as the interactive menus (4-ary topology, 8 flows at
-1 Mbps, seed 1, and 5-second iperf duration). Every run gets its own results
+sweep`, `Static topology analysis`, `Static failure test`, and `Failure sweep`
+experiments. Omitted fields use the same defaults as the interactive menus
+(4-ary topology, 8 flows at
+1 Mbps, seed 1, and 5-second iperf duration). See
+[RESULTS-GUIDE.md](./RESULTS-GUIDE.md) for which field is the primary result
+for each experiment. Every run gets its own results
 directory; if a run fails, the runner records the error and continues with
 later runs, then exits with a non-zero status. See
 [expected-test-results.md](./expected-test-results.md) for the smoke test's
@@ -107,8 +110,9 @@ aggregate host-link capacity is divided among its outgoing leaf pairs and then
 among its attached hosts. Host endpoints are chosen on different leaves.
 `oversubscription_ratio` is the inverse of the minimum delivered/offered rate
 fraction across leaf pairs; this worst-pair metric is the one closest to the
-paper's worst-flow measure. Zero delivered throughput for a pair is reported
-as `inf`. `aggregate_offered_to_delivered_ratio` is total offered Mbps divided
+paper's worst-flow measure. A pair with a failed flow is excluded and the row
+is marked invalid; ratio columns are left empty, never `inf`.
+`aggregate_offered_to_delivered_ratio` is total offered Mbps divided
 by total delivered Mbps for the matrix; it can hide an individual pair that
 gets very little service. Both metrics are reported in the CSV and results.
 `matrix_repetitions` can be increased to report the mean, minimum, and maximum
@@ -129,6 +133,47 @@ rate; intervals are aggregated because some iperf3 versions report an empty
 final receiver summary.
 This is an empirical estimate using iperf and the selected routing, not the
 paper's exact multicommodity-flow LP.
+
+### Failure tests
+
+`Static failure test` needs no Mininet. It removes the selected links or
+switches from a topology copy and reports pair reachability, edge-disjoint
+paths, and aggregate pair-capacity loss. `experiment-config.failure-static.json`
+runs it for RNG, Azure, Jupiter, and Clos with one ToR uplink and one ToR switch
+per topology.
+
+`Failure sweep` applies one failure set before routing and runs the load sweep
+on the surviving topology. `experiment-config.failure-sweep.json` pairs each
+topology's failed run with an identical no-failure `Load sweep` run. After the
+batch completes, compare each pair with:
+
+```bash
+python3 compare_failure_sweep.py test-results/batch-...-experiment-config.failure-sweep
+```
+
+It writes `failure-comparison.csv` in the batch directory with
+`oversubscription_ratio_base`, `oversubscription_ratio_failed`, and
+`degradation_factor = failed / base` per active fraction. See
+[FAILURE-EXPERIMENTS.md](./FAILURE-EXPERIMENTS.md) for the failure model and
+caveats.
+
+### Real Mininet integration tests
+
+The normal `unittest discover -s tests` suite mocks Mininet, so it checks the
+logic but not an actual network build. To exercise the real runners:
+
+```bash
+sudo env RUN_REAL_MININET=1 ~/mininet-env/bin/python3 \
+    -m unittest tests.test_real_experiments -v
+```
+
+That module always runs the 8-run static failure config without root. With root
+and `RUN_REAL_MININET=1` it also runs one real `Load sweep`, one real
+`Failure sweep`, and one real `UDP per-flow probe` on a small RNG topology. It
+checks completed status, flow counts, required columns, valid flags, and the
+absence of `inf`; it does not assert exact Mbps because throughput is timing-
+and hash-dependent. Without root or without the environment variable, those
+three tests are reported as skipped, so the normal suite stays safe and fast.
 
 ### Static topology analysis
 

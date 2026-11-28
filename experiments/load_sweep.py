@@ -369,7 +369,7 @@ def run(
                 log_file.write(message + "\n")
                 log_file.flush()
             measurements.append(result)
-            writer.writerow(result)
+            writer.writerow({**result, "valid": int(result["valid"])})
             csv_file.flush()
 
     return {

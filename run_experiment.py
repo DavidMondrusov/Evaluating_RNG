@@ -16,7 +16,14 @@ from mininet.clean import cleanup as cleanup_mininet
 from mininet.link import TCIntf, TCLink
 from mininet.net import Mininet
 
-from experiments import iperf, load_sweep, path_length, static_experiment
+from experiments import (
+    failure_static,
+    failure_sweep,
+    iperf,
+    load_sweep,
+    path_length,
+    static_experiment,
+)
 from experiments.status import StatusLog
 from routing import (
     DEFAULT_ROUTING,
@@ -129,6 +136,19 @@ EXPERIMENTS = {
         },
         "requires_network": False,
     },
+    "Static failure test": {
+        "runner": failure_static.run,
+        "parameters": dict(failure_static.DEFAULT_PARAMETERS),
+        "requires_network": False,
+    },
+    "Failure sweep": {
+        "runner": failure_sweep.run,
+        "topology_transform": failure_sweep.transform_topology,
+        "parameters": dict(failure_sweep.DEFAULT_PARAMETERS),
+        "requires_network": True,
+        "needs_topology": True,
+        "needs_traffic_model": True,
+    },
     "Spraypoint path length distribution": {
         "runner": path_length.run,
         "parameters": {},
@@ -145,6 +165,8 @@ EXPERIMENTS = {
 EXPERIMENT_LABELS = {
     "Load sweep": "sweep",
     "Static topology analysis": "static",
+    "Static failure test": "fail",
+    "Failure sweep": "fsweep",
     "Spraypoint path length distribution": "paths",
     "UDP per-flow probe": "iperf",
 }
@@ -817,6 +839,24 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
         topology = TOPOLOGIES[topology_config["name"]]["builder"](
             **topology_config["parameters"]
         )
+    transforms = [
+        experiment
+        for experiment in config["experiments"]
+        if EXPERIMENTS[experiment["name"]].get("topology_transform")
+    ]
+    if transforms:
+        if len(config["experiments"]) > 1:
+            raise ValueError(
+                "an experiment with a topology transform must be the only "
+                "experiment in the run"
+            )
+        transform_experiment = transforms[0]
+        with status.phase(
+            "topology transform", name=transform_experiment["name"]
+        ):
+            topology = EXPERIMENTS[transform_experiment["name"]][
+                "topology_transform"
+            ](topology, transform_experiment["parameters"])
     network_required = any(
         EXPERIMENTS[experiment["name"]]["requires_network"]
         for experiment in config["experiments"]

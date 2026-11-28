@@ -30,6 +30,7 @@ from experiments.static_experiment import analyze, run
 from experiments import path_length
 from run_experiment import (
     DEFAULT_TRAFFIC,
+    EXPERIMENTS,
     interactive_config,
     normalize_run_config,
     to_mininet_topology,
@@ -42,6 +43,11 @@ from routing import (
 from routing import spraypoint as spraypoint_routing
 from topologies import azure_clos, clos, rng
 from traffic.matching import build_traffic as build_matching_traffic
+
+
+def _experiment_choice(name):
+    """Menu number for an experiment, independent of registry order."""
+    return str(list(EXPERIMENTS).index(name) + 1)
 
 
 class ExperimentMetricTests(unittest.TestCase):
@@ -360,7 +366,12 @@ class ExperimentMetricTests(unittest.TestCase):
 
     def test_interactive_path_length_pins_spraypoint(self):
         config, asked = self._asked_interactive(
-            {"Choose experiments to run": "3", "Choose a topology": "1"}
+            {
+                "Choose experiments to run": _experiment_choice(
+                    "Spraypoint path length distribution"
+                ),
+                "Choose a topology": "1",
+            }
         )
 
         self.assertEqual(
@@ -380,7 +391,9 @@ class ExperimentMetricTests(unittest.TestCase):
         config, asked = self._asked_interactive(
             {
                 "Choose a topology": "1",
-                "Choose experiments to run": "4",
+                "Choose experiments to run": _experiment_choice(
+                    "UDP per-flow probe"
+                ),
                 "Choose a routing option": "2",
                 "Choose a traffic model": "4",
             }
@@ -443,7 +456,9 @@ class ExperimentMetricTests(unittest.TestCase):
         config, _asked = self._asked_interactive(
             {
                 "Choose a topology": "1",
-                "Choose experiments to run": "4",
+                "Choose experiments to run": _experiment_choice(
+                    "UDP per-flow probe"
+                ),
                 "Choose a routing option": "1",
                 "Choose a traffic model": "1",
                 "UDP iperf duration": "2",
