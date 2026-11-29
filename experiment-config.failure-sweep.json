@@ -57,7 +57,7 @@
     {
       "name": "az-base",
       "topology": {
-        "name": "Azure Clos",
+        "name": "Leaf-spine Clos",
         "parameters": {
           "leaves": 12,
           "spines": 4,
@@ -81,7 +81,7 @@
     {
       "name": "az-fail",
       "topology": {
-        "name": "Azure Clos",
+        "name": "Leaf-spine Clos",
         "parameters": {
           "leaves": 12,
           "spines": 4,
@@ -163,10 +163,8 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "k": 4,
-          "host_link_mbps": 10,
-          "edge_uplink_mbps": 10,
-          "aggregation_uplink_mbps": 3.3333333333333335
+          "radix": 4,
+          "tors": 12
         }
       },
       "routing": {"name": "ECMP shortest path"},
@@ -185,10 +183,8 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "k": 4,
-          "host_link_mbps": 10,
-          "edge_uplink_mbps": 10,
-          "aggregation_uplink_mbps": 3.3333333333333335
+          "radix": 4,
+          "tors": 12
         }
       },
       "routing": {"name": "ECMP shortest path"},

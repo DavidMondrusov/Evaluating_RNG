@@ -36,7 +36,14 @@ from routing import (
 )
 from mininet_batch import BatchedOVSSwitch, stop_network
 from tc_batch import BatchedTCIntf, batched_tc, flush_tc
-from topologies import azure_clos, clos, jupiter, rail_optimized, rng
+from topologies import (
+    azure_clos,
+    generalized_fat_tree,
+    jupiter,
+    leaf_spine,
+    rail_optimized,
+    rng,
+)
 from traffic import _support, clique, hub, matching, uniform_random
 
 
@@ -50,20 +57,28 @@ TOPOLOGIES = {
         "prompts": ("n", "d", "hosts_per_switch"),
     },
     "Clos fat-tree": {
-        "builder": clos.build_topology,
-        "parameters": {
-            "k": 4,
-            "host_link_mbps": 10,
-            "edge_uplink_mbps": 10,
-            "aggregation_uplink_mbps": 10,
-        },
-        "validator": clos.validate_parameters,
-        "prompts": ("k",),
+        "builder": generalized_fat_tree.build_topology,
+        "parameters": dict(generalized_fat_tree.DEFAULT_PARAMETERS),
+        "validator": generalized_fat_tree.validate_parameters,
+        "prompts": ("radix", "tors"),
     },
     "Azure Clos": {
         "builder": azure_clos.build_topology,
         "parameters": dict(azure_clos.DEFAULT_PARAMETERS),
         "validator": azure_clos.validate_parameters,
+        "prompts": (
+            "podsets",
+            "pods_per_podset",
+            "tors_per_pod",
+            "servers_per_tor",
+            "tier1_per_pod",
+            "spines_per_podset",
+        ),
+    },
+    "Leaf-spine Clos": {
+        "builder": leaf_spine.build_topology,
+        "parameters": dict(leaf_spine.DEFAULT_PARAMETERS),
+        "validator": leaf_spine.validate_parameters,
         "prompts": (
             "leaves",
             "spines",
@@ -192,6 +207,7 @@ TOPOLOGY_LABELS = {
     "RNG random graph": "rng",
     "Clos fat-tree": "clos",
     "Azure Clos": "az",
+    "Leaf-spine Clos": "lsp",
     "Jupiter direct-connect": "jup",
     "Rail-optimized": "rail",
 }
@@ -410,7 +426,7 @@ def normalize_run_config(config, location):
     if traffic_scope not in ("host", "tor"):
         raise ValueError(f"{location}.traffic.scope must be 'host' or 'tor'")
     stub_for_tor_traffic = (
-        topology_name == "Azure Clos"
+        "host_mode" in TOPOLOGIES[topology_name]["parameters"]
         and traffic_scope == "tor"
         and not explicit_host_mode
     )
@@ -762,13 +778,7 @@ def interactive_config():
     for parameter_name in TOPOLOGIES[topology_name].get("prompts", ()):
         default = topology_parameters[parameter_name]
         label = parameter_name.replace("_", " ").capitalize()
-        if parameter_name == "k":
-            while True:
-                value = prompt_positive_int("Clos k (even, >= 2)", default)
-                if value % 2 == 0:
-                    break
-                print("k must be an even integer.")
-        elif parameter_name == "leaf_oversubscription":
+        if parameter_name == "leaf_oversubscription":
             value = prompt_positive_float(
                 "Leaf host-to-uplink oversubscription ratio", default
             )
@@ -801,7 +811,7 @@ def interactive_config():
     if network_required:
         traffic_name = choose_one("Choose a traffic model", TRAFFIC_MODELS)
         traffic_scope = TRAFFIC_MODELS[traffic_name]["scope"]
-        if topology_name == "Azure Clos":
+        if "host_mode" in TOPOLOGIES[topology_name]["parameters"]:
             topology_parameters["host_mode"] = (
                 "stub" if traffic_scope == "tor" else "server"
             )

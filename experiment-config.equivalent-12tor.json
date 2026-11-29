@@ -27,7 +27,7 @@
     {
       "name": "az-ecmp",
       "topology": {
-        "name": "Azure Clos",
+        "name": "Leaf-spine Clos",
         "parameters": {
           "leaves": 12,
           "spines": 4,
@@ -99,7 +99,7 @@
     {
       "name": "az-spray",
       "topology": {
-        "name": "Azure Clos",
+        "name": "Leaf-spine Clos",
         "parameters": {
           "leaves": 12,
           "spines": 4,

@@ -6,7 +6,7 @@ This repo has a wiki where we can place our research, finding, and any considera
 ## Running a network experiment
 
 The interactive runner lets you choose a topology, traffic model, and one or
-more experiments. The starter setup provides a 4-ary FNSS fat-tree,
+more experiments. The starter setup provides a 4-ary fat-tree (12 ToRs, 24 hosts),
 reproducible random host-pair traffic, a UDP per-flow probe (sequential by
 default, concurrent on request), and concurrent ICMP latency measurements.
 FNSS builds both the topology and traffic matrix;
@@ -34,7 +34,7 @@ automatically when the runner is started.
 
 ### Running the quick JSON smoke test
 
-The example config is a single, quick smoke test: a 2-ary Clos topology, one
+The example config is a single, quick smoke test: a 4-ary Clos topology, one
 1 Mbps flow, and a one-second UDP iperf measurement. Run it without answering
 the menus:
 
@@ -42,6 +42,11 @@ the menus:
 sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py \
   --config /home/rng/Evaluating_RNG/experiment-config.example.json
 ```
+
+For a broader smoke test over RNG, Clos fat-tree and Azure Clos at small
+sizes, every experiment once per topology, use experiment-config.smoke.json
+(root) or experiment-config.smoke-static.json (no root). The expected
+numbers are in [SMOKE-CHECKLIST.md](./SMOKE-CHECKLIST.md).
 
 The config format supports a `runs` array; each run can set a `name`, topology
 name and parameters, a routing option, traffic model and parameters, and a
@@ -53,11 +58,12 @@ OpenFlow rules after Mininet starts. Its parameters are `p`, `h`, `l` (use
 `null` to derive automatically), and `hash_key`. Spraypoint also requires the
 protocol's documented OVS/OpenFlow support and `arp` utility.
 
-The runner supports `Clos fat-tree`, `Azure Clos`, `Rail-optimized`, and
-`Jupiter direct-connect` topologies; `Uniform random host pairs`, `Matching
-host pairs`, `Hub`, and `Clique` traffic; and `UDP per-flow probe`, `Load
-sweep`, `Static topology analysis`, `Static failure test`, and `Failure sweep`
-experiments. Omitted fields use the same defaults as the interactive menus
+The runner supports `Clos fat-tree`, `Azure Clos`, `Leaf-spine Clos`,
+`Rail-optimized`, and `Jupiter direct-connect` topologies (size presets for
+RNG, Azure Clos and Clos fat-tree: TOPOLOGY-SIZES.txt); `Uniform random
+host pairs`, `Matching host pairs`, `Hub`, and `Clique` traffic; and
+`UDP per-flow probe`, `Load sweep`, `Static topology analysis`, `Static
+failure test`, and `Failure sweep` experiments. Omitted fields use the same defaults as the interactive menus
 (4-ary topology, 8 flows at
 1 Mbps, seed 1, and 5-second iperf duration). See
 [RESULTS-GUIDE.md](./RESULTS-GUIDE.md) for which field is the primary result
@@ -76,22 +82,58 @@ per-flow probe adds one phase per flow (or one concurrent-flows phase when
 the slow phase in a large run. HTB quantum warnings from `tc` are suppressed by
 sizing the queue quantum near 100 KB.
 
-`Azure Clos` is a scaled two-tier leaf-spine model of Azure's fabric:
-uniform link capacity, 1:1 leaf oversubscription by default (set
-`leaf_oversubscription` for 4:1 and similar), one ECMP path per spine, deep
-buffers, and DC-scale 50 us link delay. For ToR traffic it defaults to
-`host_mode: "stub"`: one stub host per leaf whose link carries the whole leaf
-rate.
+`Azure Clos` is the paper-shaped three-tier fabric: Tier0 (ToR) -> Tier1
+(row aggregation) -> Tier2 (spine), with the datacenter split into podsets
+that are joined spine-to-spine. The structure follows Microsoft's published
+description (modified Clos, commodity L3 switches, ECMP on every tier, tier
+names Rack/Row/Data center) and the SIGCOMM'16 scale point (two podsets of
+500+ servers at 40 Gb/s, about 4:1 across the podset cut). Microsoft does not
+publish radix or the per-tier port split, so ports fall out of the counts:
+`podsets`, `pods_per_podset`, `tors_per_pod`, `servers_per_tor`,
+`tier1_per_pod` (ToR uplinks), `spines_per_podset` (Tier1 uplinks) and
+`inter_podset_links`. Every link has the same capacity. Ratios: ToR tier
+`servers/tier1`, Tier1 tier `tors/spines`, podset cut
+`pods*tors*servers / (spines*inter)`, which is recorded as
+`podset_oversubscription` on the topology graph because the per-switch static
+ratio cannot see a spine-to-spine cut. The default is 2 podsets x 2 pods x
+4 ToRs x 2 servers: 16 ToRs, 32 servers, 100 links, 1:1 per tier, 4:1 cut.
+The published scale is `podsets=2, pods_per_podset=3, tors_per_pod=24,
+servers_per_tor=8, tier1_per_pod=8, spines_per_podset=24,
+inter_podset_links=5` (1152 servers, 3576 links, ~4.8:1 cut).
+
+`Leaf-spine Clos` is the scaled two-tier fabric for large sweeps: leaves and
+spines are independent, `leaf_oversubscription` sets aggregate host capacity
+per leaf against its uplinks (each spine link carries its share), and stub
+mode gives one host per leaf carrying the whole leaf rate. Use it when you
+want many ToRs and many ECMP paths per link; use Azure Clos when you want the
+three-tier paper shape.
 
 The interactive prompt accepts `leaf_oversubscription`; for example, enter
 `3` to make aggregate host-link capacity per leaf three times its aggregate
 leaf-to-spine capacity. This is a local leaf ratio, not the paper's network-wide
 worst-case oversubscription ratio.
 
+`Clos fat-tree` is the fat tree the RNG paper compares against
+(section 9.3): one uniform switch radix, ToRs non-oversubscribed
+(`radix/2` server ports and `radix/2` uplinks), a 3:1 aggregation tier
+(`3*radix/4` ToR-facing ports, `radix/4` spine-facing) and spines that
+only face aggregation switches. Every link has the same capacity, so the
+1:1 and 3:1 ratios come from port counts, not from shrunken link rates.
+This replaced the earlier k-ary builder, which used a 1:1 aggregation tier
+and had to shrink aggregation-uplink rates to reach 3:1.
+Size is a radix plus a whole, even number of pods:
+`tors = pods * 3*radix/4`, `aggregation = pods * radix/2`,
+`spines = pods * radix/8`, and `tors * radix/2` servers. The paper
+instance is `radix=128, tors=960` (64 servers per ToR, 640 aggregation
+switches, 160 spines, 1,760 switches against RNG's 960 routers); the
+default `radix=4, tors=12` is the paper's Figure 1a shape (12 ToRs,
+24 hosts) and stays small enough to build quickly.
+
 `traffic.scope` comes from the traffic model: `Uniform random host pairs` uses
 `host`; `Matching`, `Hub` and `Clique` use `tor`, applying the pattern to the
 leaf graph and expanding each leaf flow into host flows at the leaf's full
-rate. Azure Clos then defaults to stub hosts for those patterns. Both settings
+rate. Azure Clos and Leaf-spine Clos then default to stub hosts for those
+patterns. Both settings
 can be overridden in a config file.
 
 The UDP per-flow probe runs the selected flows one at a time by default. Each
@@ -139,7 +181,8 @@ paper's exact multicommodity-flow LP.
 `Static failure test` needs no Mininet. It removes the selected links or
 switches from a topology copy and reports pair reachability, edge-disjoint
 paths, and aggregate pair-capacity loss. `experiment-config.failure-static.json`
-runs it for RNG, Azure, Jupiter, and Clos with one ToR uplink and one ToR switch
+runs it for RNG, Leaf-spine, Jupiter, and Clos with one ToR uplink and one ToR
+switch
 per topology.
 
 `Failure sweep` applies one failure set before routing and runs the load sweep
@@ -193,7 +236,8 @@ ratio) and `tor-pairs.csv` (per ToR pair), and reports in `results.json`:
   capacity, and `single_path_oversubscription_ratio` = offered ToR rate /
   single-path bottleneck. The second is the ceiling single-path hashing (ECMP)
   leaves a flow with; the first is what spraying across disjoint paths can
-  reach. A 128x32 Azure Clos with 0.625 Mbps spine links has 32 disjoint paths,
+  reach. A 128x32 Leaf-spine Clos with 0.625 Mbps spine links has 32 disjoint
+paths,
   aggregate ratio 1.0, and single-path ratio 32.0.
 * `topology_summary`: node and link counts by type/layer, host and fabric
   capacity, link capacity distribution, hosts per ToR, connectivity.
@@ -393,7 +437,8 @@ python3 -m unittest tests/test_rng_topology.py -v
 ## Running large topologies
 
 Large fabrics create tens of thousands of virtual interfaces in the root
-network namespace. For example, `Azure Clos` with 256 leaves, 64 spines and
+network namespace. For example, `Leaf-spine Clos` with 256 leaves, 64 spines
+and
 2 hosts per leaf creates about 34k. Several host daemons react to every one
 of them. Without mitigation this can starve DNS and keep the machine busy for
 hours. Before a large experiment, quiet them with
@@ -433,6 +478,6 @@ Teardown briefly stops and restarts `ovs-vswitchd`, which removes all bridges
 and ports at once, but only when every OVS bridge on the host belongs to the
 experiment. Otherwise it removes them through the running daemon.
 
-For scale, the full 256x64 Azure Clos run with ECMP and a load sweep took
+For scale, the full 256x64 Leaf-spine Clos run with ECMP and a load sweep took
 92 min originally and about 27 min with these changes. Most of the remaining
 time (about 15 min) is OVS adding the 34k switch ports at startup.

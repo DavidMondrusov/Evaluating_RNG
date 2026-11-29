@@ -1,0 +1,325 @@
+{
+  "runs": [
+    {
+      "name": "rng-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 3,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.333333,
+          "seed": 1
+        }
+      },
+      "routing": {"name": "Spraypoint"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {"name": "Static topology analysis", "pair_sample": 128, "pair_seed": 1},
+        {
+          "name": "Static failure test",
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 3,
+          "failure_seed": 1,
+          "link_scope": "fabric",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {"name": "Spraypoint path length distribution"}
+      ]
+    },
+    {
+      "name": "fat-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {"radix": 16, "tors": 24, "host_link_mbps": 10}
+      },
+      "routing": {"name": "Spraypoint"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {"name": "Static topology analysis", "pair_sample": 128, "pair_seed": 1},
+        {
+          "name": "Static failure test",
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 3,
+          "failure_seed": 1,
+          "link_scope": "fabric",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {"name": "Spraypoint path length distribution"}
+      ]
+    },
+    {
+      "name": "az-static",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 1,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 1,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {"name": "Spraypoint"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {"name": "Static topology analysis", "pair_sample": 128, "pair_seed": 1},
+        {
+          "name": "Static failure test",
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 3,
+          "failure_seed": 1,
+          "link_scope": "fabric",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {"name": "Spraypoint path length distribution"}
+      ]
+    },
+    {
+      "name": "rng-udp",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 3,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.333333,
+          "seed": 1
+        }
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {
+        "name": "Uniform random host pairs",
+        "flow_count": 6,
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {"name": "UDP per-flow probe", "duration_seconds": 2, "concurrent": true}
+      ]
+    },
+    {
+      "name": "fat-udp",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {"radix": 16, "tors": 24, "host_link_mbps": 10}
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {
+        "name": "Uniform random host pairs",
+        "flow_count": 6,
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {"name": "UDP per-flow probe", "duration_seconds": 2, "concurrent": true}
+      ]
+    },
+    {
+      "name": "az-udp",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 1,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 1,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {
+        "name": "Uniform random host pairs",
+        "flow_count": 6,
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {"name": "UDP per-flow probe", "duration_seconds": 2, "concurrent": true}
+      ]
+    },
+    {
+      "name": "fat-udp-spray",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {"radix": 16, "tors": 24, "host_link_mbps": 10}
+      },
+      "routing": {"name": "Spraypoint"},
+      "traffic": {
+        "name": "Uniform random host pairs",
+        "flow_count": 6,
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {"name": "UDP per-flow probe", "duration_seconds": 2, "concurrent": true}
+      ]
+    },
+    {
+      "name": "rng-sweep",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 3,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.333333,
+          "seed": 1
+        }
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 2,
+          "active_fractions": [0.5, 1.0],
+          "matrix_repetitions": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-sweep",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {"radix": 16, "tors": 24, "host_link_mbps": 10}
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 2,
+          "active_fractions": [0.5, 1.0],
+          "matrix_repetitions": 1
+        }
+      ]
+    },
+    {
+      "name": "az-sweep",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 1,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 1,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 2,
+          "active_fractions": [0.5, 1.0],
+          "matrix_repetitions": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-fail",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 3,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.333333,
+          "seed": 1
+        }
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {
+          "name": "Failure sweep",
+          "duration_seconds": 2,
+          "active_fractions": [1.0],
+          "matrix_repetitions": 1,
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 1,
+          "failure_set_index": 0,
+          "failure_seed": 1,
+          "link_scope": "fabric"
+        }
+      ]
+    },
+    {
+      "name": "fat-fail",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {"radix": 16, "tors": 24, "host_link_mbps": 10}
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {
+          "name": "Failure sweep",
+          "duration_seconds": 2,
+          "active_fractions": [1.0],
+          "matrix_repetitions": 1,
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 1,
+          "failure_set_index": 0,
+          "failure_seed": 1,
+          "link_scope": "fabric"
+        }
+      ]
+    },
+    {
+      "name": "az-fail",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 1,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 1,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {"name": "ECMP shortest path"},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [
+        {
+          "name": "Failure sweep",
+          "duration_seconds": 2,
+          "active_fractions": [1.0],
+          "matrix_repetitions": 1,
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 1,
+          "failure_set_index": 0,
+          "failure_seed": 1,
+          "link_scope": "fabric"
+        }
+      ]
+    }
+  ]
+}

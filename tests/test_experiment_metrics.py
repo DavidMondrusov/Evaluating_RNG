@@ -41,7 +41,7 @@ from routing import (
     get_controller_class,
 )
 from routing import spraypoint as spraypoint_routing
-from topologies import azure_clos, clos, rng
+from topologies import generalized_fat_tree, leaf_spine, rng
 from traffic.matching import build_traffic as build_matching_traffic
 
 
@@ -134,7 +134,7 @@ class ExperimentMetricTests(unittest.TestCase):
         deployer, params_class = spraypoint_routing.load_protocol()
         from spraypoint import FabricGraph, HostAttachment, RuleCompiler
 
-        topology = clos.build_topology(k=4)
+        topology = generalized_fat_tree.build_topology()
         fabric = FabricGraph()
         switch_nodes = {
             node
@@ -185,7 +185,7 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertTrue(any(rules.groups for rules in installed.values()))
 
     def test_mininet_links_keep_fnss_buffer_as_queue_size(self):
-        topology = clos.build_topology(k=4)
+        topology = generalized_fat_tree.build_topology()
         mininet_topology = to_mininet_topology(topology)
 
         links = mininet_topology.links(withInfo=True)
@@ -196,7 +196,7 @@ class ExperimentMetricTests(unittest.TestCase):
             self.assertIn("delay", info)
 
     def test_queue_size_skipped_for_byte_buffers(self):
-        topology = clos.build_topology(k=2)
+        topology = generalized_fat_tree.build_topology()
         fnss.set_buffer_sizes_constant(topology, 15000, "bytes")
         mininet_topology = to_mininet_topology(topology)
 
@@ -253,7 +253,7 @@ class ExperimentMetricTests(unittest.TestCase):
             self.assertTrue(pair_path.is_file())
 
     def test_static_analysis_counts_edge_disjoint_tor_paths(self):
-        topology = azure_clos.build_topology(
+        topology = leaf_spine.build_topology(
             leaves=4, spines=2, hosts_per_leaf=2, host_mode="stub"
         )
         result = analyze(topology)
@@ -276,7 +276,7 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertEqual(result["maximum_oversubscription_ratio"], 1.0)
 
     def test_static_analysis_samples_pairs_deterministically(self):
-        topology = azure_clos.build_topology(
+        topology = leaf_spine.build_topology(
             leaves=8, spines=2, hosts_per_leaf=1, host_mode="stub"
         )
         first = analyze(topology, pair_sample=5)
@@ -339,7 +339,7 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertLess(result["mean_hops"], 3.5)
 
     def test_path_length_run_writes_csv_and_rejects_ecmp(self):
-        topology = azure_clos.build_topology(
+        topology = leaf_spine.build_topology(
             leaves=4, spines=4, hosts_per_leaf=2
         )
         routing = {
@@ -754,7 +754,7 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertIsNone(summary["aggregate_offered_to_delivered_ratio"])
 
     def test_load_sweep_selects_leaf_fraction_and_rebuilds_traffic(self):
-        topology = azure_clos.build_topology(
+        topology = leaf_spine.build_topology(
             leaves=4,
             spines=2,
             hosts_per_leaf=2,
@@ -903,8 +903,8 @@ class ExperimentMetricTests(unittest.TestCase):
                 "test config",
             )
 
-    def test_azure_leaf_oversubscription_sets_uplink_capacity(self):
-        topology = azure_clos.build_topology(
+    def test_leaf_spine_oversubscription_sets_uplink_capacity(self):
+        topology = leaf_spine.build_topology(
             leaves=2,
             spines=2,
             hosts_per_leaf=2,
@@ -922,7 +922,7 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertAlmostEqual(host_capacity / uplink_capacity, 3.0)
 
     def test_load_sweep_runs_leaf_level_matching_matrices(self):
-        topology = azure_clos.build_topology(
+        topology = leaf_spine.build_topology(
             leaves=4,
             spines=2,
             hosts_per_leaf=2,

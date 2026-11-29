@@ -10,7 +10,7 @@ On Friday 2026-11-20 this experiment slowed the VM to a crawl, broke DNS,
 and never finished building the topology:
 
 ```
-Topology: Azure Clos, 256 leaves x 64 spines x 2 hosts per leaf, oversubscription 1.0
+Topology: Leaf-spine Clos, 256 leaves x 64 spines x 2 hosts per leaf, oversubscription 1.0
 Routing:  ECMP shortest path
 Traffic:  Hub
 Experiment: Load sweep (5 s iperf per flow, 1 traffic matrix per active fraction)
@@ -79,7 +79,7 @@ So two separate problems were mixed together:
 Re-running the failing experiment would just hang the VM again. Instead:
 
 - **A staged probe** (`scale_probe.py`, kept outside the repo in
-  `~/scale-probe/`) built the same Azure Clos topology at growing sizes: 8x2,
+  `~/scale-probe/`) built the same Leaf-spine Clos topology at growing sizes: 8x2,
   16x4, 32x8, 64x16, then 128x32 leaves x spines. It timed each phase (build,
   start, ECMP flows, static ARP, stop) and recorded:
   - the CPU used by each host daemon;
@@ -349,7 +349,7 @@ check this, the same small experiment ran on both versions of the code:
 - **After:** this branch.
 
 Both ran with mitigations on, so host conditions were the same. The config
-was Azure Clos with 8 leaves, 2 spines and 2 hosts per leaf (16 hosts), with
+was Leaf-spine Clos with 8 leaves, 2 spines and 2 hosts per leaf (16 hosts), with
 ECMP, in four runs:
 
 - **hub-a, hub-b:** hub traffic with UDP iperf and a load sweep. 15 flows of

@@ -5,7 +5,8 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "k": 4
+          "radix": 4,
+          "tors": 12
         }
       },
       "traffic": {
@@ -27,7 +28,8 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "k": 4
+          "radix": 4,
+          "tors": 12
         }
       },
       "traffic": {

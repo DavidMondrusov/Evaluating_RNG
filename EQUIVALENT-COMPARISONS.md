@@ -1,6 +1,7 @@
 # Equivalent comparisons
 
-How to run Azure Clos, Jupiter, RNG and friends so that a difference in the
+How to run Azure Clos, Leaf-spine Clos, Jupiter, RNG and friends so that a
+difference in the
 result can only come from the thing you meant to vary.
 
 ## 0. The rule
@@ -26,19 +27,19 @@ routing-and-topology measurement, not Figure 13.
 
 | Quantity | Must match | Where it lives |
 |---|---|---|
-| Traffic nodes | same ToR count | RNG `n`, Azure `leaves`, Jupiter `blocks * tors_per_block` |
+| Traffic nodes | same ToR count | RNG `n`, Leaf-spine `leaves`, Jupiter `blocks * tors_per_block` |
 | Servers per ToR | same hosts/ToR | `hosts_per_switch`, `hosts_per_leaf`, `hosts_per_tor` |
 | Host link rate | same Mbps | `host_link_mbps` (Jupiter hardcodes 10) |
 | Host-facing capacity per ToR | `hosts_per_TOR * host_link_mbps` | derived |
-| Oversubscription target `r` | same ratio | RNG derived, Azure `leaf_oversubscription`, Jupiter derived |
+| Oversubscription target `r` | same ratio | RNG derived, Leaf-spine `leaf_oversubscription`, Jupiter derived, Clos fixed at 3, Azure from its counts |
 | Uplink per ToR | `host_capacity / r` Mbps | derived |
 | Traffic | same pattern, `f`, seed | `traffic.name`, `demand_mbps`, `seed` |
 | Repetitions | same `matrix_repetitions` (>= 10 for a spread) | experiment parameters |
-| Delay | same ms | Azure `delay_ms`; RNG/Jupiter/Clos fixed at 1 ms |
-| Buffer | same packets | Azure `buffer_packets`; others fixed at 50 |
+| Delay | same ms | Leaf-spine/Azure `delay_ms`; RNG/Jupiter/Clos fixed at 1 ms |
+| Buffer | same packets | Leaf-spine/Azure `buffer_packets`; RNG/Jupiter/Clos fixed at 50 |
 | Duration | same `duration_seconds` | experiment parameters |
 | Routing | same protocol and same `p`, `h`, `l` when it is a control | `routing` |
-| Host model | `server` for comparisons | Azure `host_mode` (not `stub`) |
+| Host model | `server` for comparisons | Leaf-spine/Azure `host_mode` (not `stub`) |
 
 Validation before any run: `Static topology analysis` must show the same ToR
 count, same host count, the intended oversubscription, and the same per-ToR
@@ -62,7 +63,7 @@ Oversubscription is derived, not entered: `r = hosts_per_switch *
 host_link_mbps / (d * fabric_link_mbps)`. Paths per ToR pair `= d`; switches
 `= n`. `n * d` must be even and `1 <= d < n`.
 
-### Azure Clos
+### Leaf-spine Clos
 
 ```
 leaves               = ToRs
@@ -97,11 +98,21 @@ needs a builder change.
 
 ### Clos fat-tree
 
-`hosts_per_leaf` is `k/2`, ToR count is `k^2/2` and host count is `k^3/4`, so
-12 ToRs is not buildable (k=4 gives 8 ToRs / 16 hosts, k=6 gives 18 / 54). For
-a 3:1 end-to-end fat tree at `host = 10`: `edge_uplink_mbps = 10`,
-`aggregation_uplink_mbps = 10 / r`. Do not set every tier to 3:1: per-switch
-ratio is not end-to-end ratio in a multi-tier fabric.
+One uniform radix: ToRs are `radix/2` server ports against `radix/2` uplinks
+(1:1) and the aggregation tier is `3*radix/4` down against `radix/4` up
+(3:1), so `r` is fixed at 3 and there is no rate knob. Hosts per ToR is
+`radix/2`, so a 3-hosts-per-ToR point would need `radix=6`, which the
+builder rejects (radix must be a multiple of 4). `radix=4, tors=12` gives
+12 ToRs / 24 hosts / 2 paths / 10 Mbps pair capacity; 12 ToRs is reachable
+now, 36 hosts is not. Do not set every tier to 3:1: per-switch ratio is not
+end-to-end ratio in a multi-tier fabric.
+
+`Azure Clos` is the three-tier podset fabric and is deliberately not in this
+set. Its per-ToR delivered rate is limited by the aggregate podset cut, not
+by one leaf uplink, so a single pair can use the full ToR rate while a
+full matching gets `1/podset_oversubscription` of it. Match ToR count and
+per-ToR host capacity, then compare the measured `r` at `f=1` rather than
+the static per-pair capacity.
 
 ### Rail-optimized
 
@@ -113,7 +124,7 @@ part of an equivalent set yet.
 Common point: 12 ToRs, 3 hosts/ToR, 10 Mbps host links, `H = 30` Mbps per ToR,
 uplink 10 Mbps per ToR, `r = 3`, matching traffic, ECMP or Spraypoint.
 
-| | RNG | Azure Clos | Jupiter |
+| | RNG | Leaf-spine Clos | Jupiter |
 |---|---|---|---|
 | parameters | `n=12, d=3, hosts_per_switch=3, host_link=10, fabric_link=10/3` | `leaves=12, spines=4, hosts_per_leaf=3, host_link=10, leaf_oversubscription=3, host_mode=server, delay_ms=1, buffer_packets=50` | `blocks=4, middle_blocks=1, tors_per_block=3, hosts_per_tor=3` |
 | ToRs / hosts | 12 / 36 | 12 / 36 | 12 / 36 |
@@ -195,20 +206,20 @@ ECMP numbers still differ:
 
 - RNG: 3 paths at 3.333 Mbps, 3 flows per pair -> best case about 10 Mbps
   delivered if the flows land on distinct paths.
-- Azure: 4 paths at 2.5 Mbps, 3 flows < 4 paths -> best case about 7.5 Mbps,
+- Leaf-spine: 4 paths at 2.5 Mbps, 3 flows < 4 paths -> best case about 7.5 Mbps,
   `r ~ 4`; hash collisions can idle more capacity.
 - Jupiter: 1 path at 10 Mbps, 3 flows share it -> 10 Mbps delivered.
 
 That difference is the treatment (topology), not a configuration error. If you
 want to remove the hashing artefact from a topology comparison, either put at
-least `max(paths)` flows per ToR pair (for example 4 hosts/ToR against Azure's
+least `max(paths)` flows per ToR pair (for example 4 hosts/ToR against Leaf-spine's
 4 spines) or compare the static/LP oversubscription instead of the measured
 one.
 
 ## 7. Pitfalls
 
 - Per-switch maximum ratio is end-to-end ratio only for single-tier fabrics
-  (RNG, 2-tier Azure). A 3-tier Clos needs the tier product checked.
+  (RNG, 2-tier Leaf-spine). A 3-tier Clos needs the tier product checked.
 - `host_mode="stub"` invents one host per leaf; use `server` for comparisons.
 - Jupiter and Rail hardcode 10 Mbps, so they only hit points where
   `hosts_per_TOR` and uplink count are in the target ratio.
@@ -219,7 +230,7 @@ one.
   routing is a control.
 - Our Spraypoint installs OVS `type=select` groups, so it selects one path per
   flow; it is not per-packet spraying. Flow count per pair therefore matters.
-- Builder defaults differ: Azure is 0.05 ms / 1000 packets; RNG, Jupiter, Clos
+- Builder defaults differ: Leaf-spine is 0.05 ms / 1000 packets; RNG, Jupiter, Clos
   are 1 ms / 50 packets. Match them explicitly.
 
 ## 8. Adding another topology or routing

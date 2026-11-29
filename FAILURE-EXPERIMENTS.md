@@ -10,7 +10,7 @@ scenarios, and an implementation plan. Nothing here is implemented yet.
 
 ## 0. Recommendation
 
-- Four topologies: RNG, Azure Clos, Jupiter, Clos fat-tree. Rail-optimized is
+- Four topologies: RNG, Leaf-spine Clos, Jupiter, Clos fat-tree. Rail-optimized is
   excluded for now because its links are hardcoded at 10 Mbps and it has no
   oversubscription knob.
 - Primary mode: **pre-planned failure**. Remove the element from the FNSS
@@ -39,11 +39,11 @@ Prioritise failures that test blast radius:
 2. **k random fabric links** (k = 1, 2, 3, 5, 10% of links) - the graceful
    degradation curve. This is where edge expansion is supposed to show up.
 3. **Single random switch** - a ToR/leaf failure isolates its hosts in every
-   topology; a spine/core failure removes capacity in Azure/Clos; a Jupiter
+   topology; a spine/core failure removes capacity in Leaf-spine/Clos; a Jupiter
    middle switch isolates a whole block. Compare blast radius, not just
    connectivity.
 4. **Single upper-tier switch** (spine, core, aggregation, Jupiter middle) -
-   the paper's explicit fat-tree counterexample. In a 4-spine Azure fabric one
+   the paper's explicit fat-tree counterexample. In a 4-spine Leaf-spine fabric one
    spine is 25% of uplink capacity, not 50%; to reproduce the paper's "halves
    capacity" scenario, compare against a 2-spine fat tree or fail 2 of 4.
 5. **Adversarial min cut / all links of one switch** - the worst case. Use
@@ -62,34 +62,34 @@ Do not prioritise:
   independent failures, not for a single large correlated one.
 
 Important scale caveat: the paper's default is `d=64`; the current RNG point is
-`d=3`, min cut 3, versus 4 spines in Azure and 2 in Clos. At that size RNG may
+`d=3`, min cut 3, versus 4 spines in Leaf-spine and 2 in Clos. At that size RNG may
 not beat the structured fabrics. Add a `d=6` or `d=8` RNG point (same ToR
 count, adjusted fabric link rate) before concluding the claim fails.
 
 ## 0.2 One identical failure across all four topologies
 
-Two events have the same meaning in RNG, Azure Clos, Jupiter and Clos:
+Two events have the same meaning in RNG, Leaf-spine Clos, Jupiter and Clos:
 
 1. **One ToR uplink link down** - a switch-to-switch link carrying a ToR's
    traffic. This is the primary comparable failure. In RNG it removes one of
-   three fabric links; in Azure one of four leaf-spine links; in Clos one of two
+   three fabric links; in Leaf-spine one of four leaf-to-spine links; in Clos one of two
    edge-aggregation links; in Jupiter the ToR has only one uplink, so the ToR
    becomes isolated. That asymmetry is a result, not a flaw in the test.
 2. **One ToR switch down** - the ToR and its hosts disappear. This is the same
-   event everywhere, but its meaning differs: in Azure, Clos and Jupiter a ToR
+   event everywhere, but its meaning differs: in Leaf-spine, Clos and Jupiter a ToR
    is not a transit switch, so pairs between the remaining ToRs keep the same
    paths and capacity as baseline; in RNG every switch is also a transit
    switch, so the failure removes fabric capacity as well. It measures endpoint
-   blast radius (one ToR, `h` hosts; Clos has 2 hosts at `k=4`, the other three
-   have 3) plus, for RNG only, transit loss. Report it as availability/blast
-   radius, not as a like-for-like `r` comparison.
+   blast radius (one ToR, `h` hosts; Clos radix 4 has 2 hosts per ToR, the
+   other three have 3) plus, for RNG only, transit loss. Report it as
+   availability/blast radius, not as a like-for-like `r` comparison.
 
 Recommended setup:
 
 - Primary: one ToR uplink failure, same count and seed for every topology.
 - Secondary: one ToR switch failure, reported as hosts/ToRs lost, availability,
   and for RNG the transit capacity loss; not a like-for-like `r` degradation.
-- Separate, not identical: one upper-tier switch failure per topology (Azure
+- Separate, not identical: one upper-tier switch failure per topology (Leaf-spine
   spine, Clos core or aggregation, Jupiter middle block). RNG has no upper
   tier, so this cannot be made identical; it is the paper's fat-tree
   counterexample and belongs in its own scenario.
@@ -105,7 +105,7 @@ baseline on the surviving ToR set, because the offered endpoints change.
 |---|---|---|
 | Fabric link | one switch-to-switch edge | none |
 | ToR uplink | one edge from a ToR/leaf to the fabric | that ToR loses one path |
-| Spine / middle switch | one spine (Azure/Clos) or middle-block switch (Jupiter) | none directly, but capacity drops |
+| Spine / middle switch | one spine (Leaf-spine/Clos) or middle-block switch (Jupiter) | none directly, but capacity drops |
 | ToR / leaf switch | the switch and its host links | all hosts on that ToR |
 | Host | one host and its host link | that host only |
 | Correlated | all links of one switch, or a whole block/room | same as switch failure |
@@ -209,17 +209,17 @@ a second phase, not the primary comparison.
 
 ## 4. What each topology does under a single failure
 
-Computed on the matched point (RNG 12 ToRs / d=3 / 3 hosts; Azure 12 leaves x
+Computed on the matched point (RNG 12 ToRs / d=3 / 3 hosts; Leaf-spine 12 leaves x
 4 spines / 3 hosts; Jupiter blocks=4, middle_blocks=1, tors_per_block=3, 3
-hosts; Clos k=4, which has 8 ToRs, not 12). "Connectivity" is on the switch
-graph.
+hosts; Clos radix 4, 12 ToRs but 2 hosts per ToR). "Connectivity" is on the
+switch graph.
 
 | Topology | Switch node/edge connectivity | ToR/leaf switch down | Fabric link down | Spine/middle down |
 |---|---|---|---|---|
 | RNG n=12, d=3 | 3 / 3 | isolates its 3 hosts; the other 11 ToRs stay fully connected (0 pairs lost) | 0 ToR pairs disconnected; shortest path can stretch by up to 3 hops | same as any switch: isolates its 3 hosts |
-| Azure 12x4 | 4 / 4 | isolates its 3 hosts; other 11 ToRs fully connected | 0 pairs disconnected; no path stretch (equal-length alternative spine) | 0 pairs disconnected; 25% of each leaf's uplink capacity lost |
+| Leaf-spine 12x4 | 4 / 4 | isolates its 3 hosts; other 11 ToRs fully connected | 0 pairs disconnected; no path stretch (equal-length alternative spine) | 0 pairs disconnected; 25% of each leaf's uplink capacity lost |
 | Jupiter B=4, M=1, T=3 | **1 / 1** | ToR's only uplink: removing it isolates that ToR (11 pairs lost); removing the ToR isolates 3 hosts | ToR uplink down isolates that ToR; a DCNI link keeps connectivity via another block but adds 1 hop | middle switch down isolates its whole block: 3 ToRs and 9 hosts, 30 of 66 ToR pairs |
-| Clos k=4 | 2 / 2 | edge switch down isolates its 2 hosts; other ToRs connected | 0 pairs disconnected; no stretch | core or aggregation switch down: 0 pairs disconnected |
+| Clos radix 4 | 2 / 2 | edge switch down isolates its 2 hosts; other ToRs connected | 0 pairs disconnected; no stretch | core or aggregation switch down: 0 pairs disconnected |
 
 Consequences for the experiment:
 
@@ -232,8 +232,12 @@ Consequences for the experiment:
 - RNG d=3 loses no connectivity under one link failure, but paths can get much
   longer, so capacity and latency, not reachability, are the interesting
   effects.
-- Azure and Clos are built so that one spine/core/aggregation failure does not
+- Leaf-spine and Clos are built so that one spine/core/aggregation failure does not
   disconnect ToRs; the effect is capacity loss and hash redistribution.
+- Azure Clos adds a third failure domain: each podset's spine plane. A
+  spine failure inside a podset removes that podset's share of the
+  inter-podset capacity but leaves the other podset intact; report
+  cross-podset availability separately from intra-podset pairs.
 - ToR/leaf failures change the set of endpoints. Handle them at `f=1` or
   rebuild the active set on the surviving ToRs; do not silently shrink `f`.
 
@@ -397,7 +401,7 @@ topology. Reuse the existing `normalize_run_config` style.
 
 Minimum useful set for the four topologies:
 
-| Scenario | Azure 12x4 | Jupiter B4/M1/T3 | RNG n=12/d=3 | Clos k=4 |
+| Scenario | Leaf-spine 12x4 | Jupiter B4/M1/T3 | RNG n=12/d=3 | Clos radix 4 |
 |---|---|---|---|---|
 | 1 fabric link | leaf-spine link | DCNI link | random fabric link | core-aggregation link |
 | 1 ToR uplink | leaf uplink | ToR uplink (single) | one of 3 | edge-aggregation link |
@@ -435,12 +439,13 @@ from the static analysis.
   path; measured `r` is `r_design * P / K` where `K` is the number of paths
   hash actually uses. More paths lost -> larger apparent `r`, even if the
   surviving capacity is adequate. Compare static pair capacity alongside.
-- **Buffer and delay defaults differ** (Azure 0.05 ms / 1000 packets, others
+- **Buffer and delay defaults differ** (Leaf-spine 0.05 ms / 1000 packets, others
   1 ms / 50). Equalize for cross-topology RTT comparison.
 - **Jupiter M=1 is single-homed.** Its failure results are dominated by that
   design choice; state it or use M=2 and a different point.
-- **ToR counts differ.** Clos k=4 has 8 ToRs, the other three have 12. Compare
-  at equal ToR count or report per-ToR capacity and cost, not raw totals.
+- **Host counts differ.** Clos radix 4 matches the other three at 12 ToRs but
+  carries 2 hosts per ToR, not 3 (24 vs 36 hosts). Report per-ToR capacity
+  and cost, not raw totals, or accept the smaller host count explicitly.
 
 ## 10. Phased plan
 
@@ -457,7 +462,7 @@ from the static analysis.
 
 ## 11. Open questions
 
-- Confirm the four topologies: RNG, Azure Clos, Jupiter, Clos fat-tree (Rail
+- Confirm the four topologies: RNG, Leaf-spine Clos, Jupiter, Clos fat-tree (Rail
   excluded)?
 - Primary failure type: one element, random k elements, or both?
 - Jupiter: keep M=1 and report single-homing, or switch to M=2 for the
