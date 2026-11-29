@@ -3,7 +3,7 @@
 ## Symptom
 
 `mininet build` appears to hang. It is not hung — it is creating links one at a
-time, about 0.35 s per link. A 128 leaf x 32 spine Azure Clos (4096 leaf-spine
+time, about 0.35 s per link. A 128 leaf x 32 spine Leaf-spine Clos (4096 leaf-spine
 links + 128 host links = 4224 links) needs **~25 min** on this WSL2 box.
 
 ## Where the time goes

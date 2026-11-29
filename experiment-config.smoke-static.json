@@ -1,0 +1,129 @@
+{
+  "runs": [
+    {
+      "name": "rng-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 3,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.333333,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint"
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {
+          "name": "Static failure test",
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 3,
+          "failure_seed": 1,
+          "link_scope": "fabric",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 16,
+          "tors": 24,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "Spraypoint"
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {
+          "name": "Static failure test",
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 3,
+          "failure_seed": 1,
+          "link_scope": "fabric",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-static",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 1,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 1,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "Spraypoint"
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {
+          "name": "Static failure test",
+          "failure_mode": "random_links",
+          "failure_count": 1,
+          "failure_sets": 3,
+          "failure_seed": 1,
+          "link_scope": "fabric",
+          "pair_sample": 128,
+          "pair_seed": 1
+        },
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    }
+  ]
+}

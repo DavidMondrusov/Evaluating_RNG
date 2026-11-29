@@ -56,6 +56,9 @@ Primary result:
 - `pair_analysis.pair_capacity_mbps.{min,median,mean}` — aggregate max-flow
   capacity per pair, in Mbps.
 - `pair_analysis.worst_pair` — the pair with the lowest capacity and path count.
+- `podset_oversubscription` — for a podset fabric (Azure Clos) the aggregate
+  spine-to-spine cut ratio; `null` for flat and two-tier topologies. This is
+  the ratio the per-switch fields cannot show.
 
 Supporting:
 

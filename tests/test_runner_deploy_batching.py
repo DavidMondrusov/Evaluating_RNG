@@ -42,7 +42,7 @@ class FakeNet:
 def network_config():
     return rx.normalize_run_config(
         {
-            "topology": {"name": "Clos fat-tree", "parameters": {"k": 2}},
+            "topology": {"name": "Clos fat-tree", "parameters": {"radix": 4, "tors": 12}},
             "routing": {"name": "ECMP shortest path"},
             "traffic": {
                 "name": "Uniform random host pairs",

@@ -1,0 +1,240 @@
+TOPOLOGY SIZE PRESETS - RNG, Azure Clos, Clos fat-tree
+======================================================================
+Generated 2026-11-28 from the builders in topologies/.
+Every preset below was built successfully, so it passes its validator.
+
+How to use
+  Copy a topology block into a run of your --config JSON:
+
+    {"name": "my-run",
+     "topology": {"name": "Clos fat-tree", "parameters": {...}},
+     "routing": {"name": "ECMP shortest path"},
+     "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+     "experiments": [{"name": "Load sweep", "duration_seconds": 5,
+                      "active_fractions": [0.25, 0.5, 0.75, 1.0],
+                      "matrix_repetitions": 3},
+                     {"name": "Static topology analysis"}]}
+
+  Static topology analysis and Static failure test need no root or Mininet.
+  UDP per-flow probe, Load sweep and Failure sweep build Mininet and need
+  root: sudo ~/mininet-env/bin/python3 run_experiment.py --config <file>
+  Primary result fields per experiment: RESULTS-GUIDE.md.
+
+Conventions
+  links      FNSS edges; paths = equal-cost paths per ToR pair (ECMP fan-out).
+  ratio      per-tier downstream/upstream from the static analysis; a flat
+             fabric has one ratio, Clos has a tier product, Azure also has a
+             spine-to-spine podset cut.
+  rates      every preset uses 10 Mbps host links for Mininet; only ratios
+             matter for static analysis. Multiply all rates by 1000 for the
+             paper generation (40 Gb/s Azure, 100 Gb/s RNG and fat tree).
+  budget     ~0.35 s per link on this machine; see the class tags.
+
+======================================================================
+
+1. RNG random graph  (parameters: n, d, hosts_per_switch)
+   Every preset is built for r = 3: fabric_link = h*host/(3*d).
+----------------------------------------------------------------------
+[RNG-01] 12 ToRs / 36 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
+  derived:   ToRs 12 | hosts 36 | switches 12 | links 54 (light)
+             paths per ToR pair 3 | hosts/ToR 3 | host capacity/ToR 30 Mbps
+             oversubscription: r = 3.00
+
+[RNG-02] 24 ToRs / 96 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 24, "d": 4, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
+  derived:   ToRs 24 | hosts 96 | switches 24 | links 144 (light)
+             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: r = 3.00
+
+[RNG-03] 48 ToRs / 192 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 48, "d": 4, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
+  derived:   ToRs 48 | hosts 192 | switches 48 | links 288 (light)
+             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: r = 3.00
+
+[RNG-04] 48 ToRs / 288 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 48, "d": 6, "hosts_per_switch": 6, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
+  derived:   ToRs 48 | hosts 288 | switches 48 | links 432 (light)
+             paths per ToR pair 6 | hosts/ToR 6 | host capacity/ToR 60 Mbps
+             oversubscription: r = 3.00
+
+[RNG-05] 96 ToRs / 384 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 96, "d": 6, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 2.222222, "seed": 1}}
+  derived:   ToRs 96 | hosts 384 | switches 96 | links 672 (moderate)
+             paths per ToR pair 6 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: r = 3.00
+
+[RNG-06] 96 ToRs / 768 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 96, "d": 8, "hosts_per_switch": 8, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
+  derived:   ToRs 96 | hosts 768 | switches 96 | links 1152 (moderate)
+             paths per ToR pair 8 | hosts/ToR 8 | host capacity/ToR 80 Mbps
+             oversubscription: r = 3.00
+
+[RNG-07] 192 ToRs / 768 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 192, "d": 8, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 1.666667, "seed": 1}}
+  derived:   ToRs 192 | hosts 768 | switches 192 | links 1536 (moderate)
+             paths per ToR pair 8 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: r = 3.00
+
+[RNG-08] 192 ToRs / 960 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 192, "d": 10, "hosts_per_switch": 5, "host_link_mbps": 10, "fabric_link_mbps": 1.666667, "seed": 1}}
+  derived:   ToRs 192 | hosts 960 | switches 192 | links 1920 (heavy (mitigate.sh))
+             paths per ToR pair 10 | hosts/ToR 5 | host capacity/ToR 50 Mbps
+             oversubscription: r = 3.00
+
+[RNG-09] 1000 ToRs / 64000 hosts
+  "topology": {"name": "RNG random graph", "parameters": {"n": 1000, "d": 64, "hosts_per_switch": 64, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
+  derived:   ToRs 1000 | hosts 64000 | switches 1000 | links 96000 (static only)
+             paths per ToR pair 64 | hosts/ToR 64 | host capacity/ToR 640 Mbps
+             oversubscription: r = 3.00
+
+2. Clos fat-tree  (parameters: radix, tors)
+   radix is the port count per switch and sets hosts/ToR = radix/2;
+   tors must be an even number of pods of 3*radix/4 ToRs.
+   ToR tier is 1:1, aggregation tier is 3:1 by port count (product 3:1).
+----------------------------------------------------------------------
+[FAT-01] 12 ToRs / 24 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 4, "tors": 12, "host_link_mbps": 10}}
+  derived:   ToRs 12 | hosts 24 | switches 22 | links 56 (light)
+             paths per ToR pair 2 | hosts/ToR 2 | host capacity/ToR 20 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-02] 24 ToRs / 48 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 4, "tors": 24, "host_link_mbps": 10}}
+  derived:   ToRs 24 | hosts 48 | switches 44 | links 112 (light)
+             paths per ToR pair 2 | hosts/ToR 2 | host capacity/ToR 20 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-03] 24 ToRs / 96 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 24, "host_link_mbps": 10}}
+  derived:   ToRs 24 | hosts 96 | switches 44 | links 224 (light)
+             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-04] 48 ToRs / 192 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 48, "host_link_mbps": 10}}
+  derived:   ToRs 48 | hosts 192 | switches 88 | links 448 (light)
+             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-05] 24 ToRs / 192 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 16, "tors": 24, "host_link_mbps": 10}}
+  derived:   ToRs 24 | hosts 192 | switches 44 | links 448 (light)
+             paths per ToR pair 8 | hosts/ToR 8 | host capacity/ToR 80 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-06] 48 ToRs / 384 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 16, "tors": 48, "host_link_mbps": 10}}
+  derived:   ToRs 48 | hosts 384 | switches 88 | links 896 (moderate)
+             paths per ToR pair 8 | hosts/ToR 8 | host capacity/ToR 80 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-07] 48 ToRs / 768 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 32, "tors": 48, "host_link_mbps": 10}}
+  derived:   ToRs 48 | hosts 768 | switches 88 | links 1792 (heavy (mitigate.sh))
+             paths per ToR pair 16 | hosts/ToR 16 | host capacity/ToR 160 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-08] 96 ToRs / 1536 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 32, "tors": 96, "host_link_mbps": 10}}
+  derived:   ToRs 96 | hosts 1536 | switches 176 | links 3584 (heavy (mitigate.sh))
+             paths per ToR pair 16 | hosts/ToR 16 | host capacity/ToR 160 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+[FAT-09] 960 ToRs / 61440 hosts
+  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 128, "tors": 960, "host_link_mbps": 10}}
+  derived:   ToRs 960 | hosts 61440 | switches 1760 | links 143360 (static only)
+             paths per ToR pair 64 | hosts/ToR 64 | host capacity/ToR 640 Mbps
+             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+
+3. Azure Clos  (three tiers, podsets joined spine-to-spine)
+   Ports are derived: ToR = servers+tier1, Tier1 = tors+spines,
+   Tier2 = pods*tier1 + inter. All presets keep 1:1 at the ToR and
+   Tier1 tiers; the podset cut is pods*tors*servers/(spines*inter).
+----------------------------------------------------------------------
+[AZ-01] 12 ToRs / 24 hosts
+  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 1, "tors_per_pod": 6, "servers_per_tor": 2, "tier1_per_pod": 2, "spines_per_podset": 6, "inter_podset_links": 1, "host_link_mbps": 10}}
+  derived:   ToRs 12 | hosts 24 | switches 28 | links 78 (light)
+             paths per ToR pair 2 | hosts/ToR 2 | host capacity/ToR 20 Mbps
+             oversubscription: ToR 1:1, Tier1 1:1, podset cut 2:1
+
+[AZ-02] 16 ToRs / 32 hosts
+  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 2, "tors_per_pod": 4, "servers_per_tor": 2, "tier1_per_pod": 2, "spines_per_podset": 4, "inter_podset_links": 1, "host_link_mbps": 10}}
+  derived:   ToRs 16 | hosts 32 | switches 32 | links 100 (light)
+             paths per ToR pair 2 | hosts/ToR 2 | host capacity/ToR 20 Mbps
+             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+
+[AZ-03] 32 ToRs / 128 hosts
+  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 2, "tors_per_pod": 8, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 8, "inter_podset_links": 2, "host_link_mbps": 10}}
+  derived:   ToRs 32 | hosts 128 | switches 64 | links 400 (light)
+             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+
+[AZ-04] 48 ToRs / 192 hosts
+  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 2, "tors_per_pod": 12, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 12, "inter_podset_links": 2, "host_link_mbps": 10}}
+  derived:   ToRs 48 | hosts 192 | switches 88 | links 600 (light)
+             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
+             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+
+[AZ-05] 96 ToRs / 768 hosts
+  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 2, "tors_per_pod": 24, "servers_per_tor": 8, "tier1_per_pod": 8, "spines_per_podset": 24, "inter_podset_links": 4, "host_link_mbps": 10}}
+  derived:   ToRs 96 | hosts 768 | switches 176 | links 2400 (heavy (mitigate.sh))
+             paths per ToR pair 8 | hosts/ToR 8 | host capacity/ToR 80 Mbps
+             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+
+[AZ-06] 144 ToRs / 1152 hosts
+  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 3, "tors_per_pod": 24, "servers_per_tor": 8, "tier1_per_pod": 8, "spines_per_podset": 24, "inter_podset_links": 5, "host_link_mbps": 10}}
+  derived:   ToRs 144 | hosts 1152 | switches 240 | links 3576 (heavy (mitigate.sh))
+             paths per ToR pair 8 | hosts/ToR 8 | host capacity/ToR 80 Mbps
+             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4.8:1
+
+
+======================================================================
+Summary
+  preset                  ToRs   hosts   links   class
+----------------------------------------------------------------------
+  RNG n=12   d=3  h=3       12      36      54   light
+  RNG n=24   d=4  h=4       24      96     144   light
+  RNG n=48   d=4  h=4       48     192     288   light
+  RNG n=48   d=6  h=6       48     288     432   light
+  RNG n=96   d=6  h=4       96     384     672   moderate
+  RNG n=96   d=8  h=8       96     768    1152   moderate
+  RNG n=192  d=8  h=4      192     768    1536   moderate
+  RNG n=192  d=10 h=5      192     960    1920   heavy (mitigate.sh)
+  RNG n=1000 d=64 h=64    1000   64000   96000   static only
+  FAT r=4    t=12        12      24      56   light
+  FAT r=4    t=24        24      48     112   light
+  FAT r=8    t=24        24      96     224   light
+  FAT r=8    t=48        48     192     448   light
+  FAT r=16   t=24        24     192     448   light
+  FAT r=16   t=48        48     384     896   moderate
+  FAT r=32   t=48        48     768    1792   heavy (mitigate.sh)
+  FAT r=32   t=96        96    1536    3584   heavy (mitigate.sh)
+  FAT r=128  t=960      960   61440  143360   static only
+  AZ  2x1x6   s=2       12      24      78   light
+  AZ  2x2x4   s=2       16      32     100   light
+  AZ  2x2x8   s=4       32     128     400   light
+  AZ  2x2x12  s=4       48     192     600   light
+  AZ  2x2x24  s=8       96     768    2400   heavy (mitigate.sh)
+  AZ  2x3x24  s=8      144    1152    3576   heavy (mitigate.sh)
+
+Notes
+  - 12-ToR points exist in all three families: RNG-01, FAT-01 and AZ-01.
+    Use them for the smallest cross-topology comparison;
+    EQUIVALENT-COMPARISONS.md covers matched points in more detail.
+  - Paper-scale anchors: RNG-09 (1000 ToRs, d=64, 64 servers per ToR),
+    FAT-09 (radix 128, 960 ToRs, 61.4K servers) and AZ-06 (two podsets,
+    500+ servers each, 24 spines per podset, 5 inter-podset links).
+    RNG-09 and FAT-09 are static-only here; AZ-06 is a long Mininet build.
+  - The fat tree cannot change hosts/ToR without changing radix, and radix
+    must stay a multiple of 4; Azure changes hosts/ToR freely via
+    servers_per_tor.
+  - Spraypoint works on all presets: use
+    "routing": {"name": "Spraypoint"} and its p/h/l parameters.
+  - Leaf-spine Clos (two-tier, leaves/spines/leaf_oversubscription) is not
+    listed here because you asked for the three fabrics; see README.md for it.
+  - These are a starting ladder, not the only sizes: RNG takes any n with
+    n*d even, the fat tree any radix multiple of 4 with tors a whole even
+    number of pods of 3*radix/4 ToRs, and Azure any counts with
+    inter_podset_links <= spines_per_podset.

@@ -319,6 +319,11 @@ def analyze(
             "link capacities for each edge and aggregation switch"
         ),
         "capacity_unit": "Mbps",
+        # Spine-to-spine cut a podset fabric records on its graph; the
+        # per-switch ratio above cannot see it.
+        "podset_oversubscription": topology.graph.get(
+            "podset_oversubscription"
+        ),
         "maximum_oversubscription_ratio": maximum_ratio,
         "max_oversubscription_switch": next(
             str(switch["node"])
