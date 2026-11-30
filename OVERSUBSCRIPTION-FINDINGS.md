@@ -144,7 +144,7 @@ worst of 3 matchings, 5 s tests, failed flows ignored.
 | | 600 | 3.49 | 3.60 | 16.0 | 15.2 |
 | | 650 | 3.53 | 3.64 | 15.75 | 13.5 |
 | d (n=500) | 30 | 3.29 | 3.37 | 11.25 | 13.8 |
-| | 40 | 3.19 | (running) | 11.25 | 13.6 |
+| | 40 | 3.19 | 3.23 | 11.25 | 13.6 |
 | | 50 | 3.11 | (running) | 12.0 | 15.4 |
 | p (n=500) | 1 | 4.16 | 4.00 | 21.5 | 18.9 |
 | | 8 | 3.31 | 3.40 | 13.75 | 13.3 |
@@ -157,7 +157,7 @@ What it shows:
 
 - **The gap holds everywhere:** Mininet is 3.4x (n=250) to 5.8x (p=23) above
   the LP, the true best case for the same paths (3.5x to 6.5x above the model).
-- **The LP confirms the model** within about 4% at 9 of 11 points (n=500: LP
+- **The LP confirms the model** within about 4% at 10 of 12 points (n=500: LP
   3.52 worst of 3 matchings, all three 3.51-3.52, vs model 3.41). Two points
   differ more, both where the model is optimistic: p=23 (LP 3.30 vs 2.93,
   +12%) and h=1 (4.31 vs 3.97, +9%). The model's trends (better with more p,
@@ -175,6 +175,47 @@ What it shows:
 
 Plot: `~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py docs/fig11-oversubscription.png`
 (matplotlib is in its own venv, not the Mininet one).
+
+**Comparison with Clos topologies (calculation).** Same even-split
+calculation, same random ToR matchings, but each topology with its own
+realistic routing: plain ECMP over shortest paths for the Clos fabrics.
+Worst of 3 matchings; "LP" = best possible routing over any path (small
+sizes only, it gets slow).
+
+| Topology | Size | Design ratio | LP | Plain ECMP, even split |
+|---|---|---|---|---|
+| Fat tree (paper's shape) | radix 8, 12 ToRs | 3:1 | 2.0 | 2.0 |
+| Fat tree | radix 16, 48 ToRs | 3:1 | 3.0 | 3.0 |
+| Fat tree | radix 32, 96 ToRs | 3:1 | - | 2.75 |
+| Fat tree | radix 64, 480 ToRs | 3:1 | - | 3.25 |
+| **Fat tree, paper's instance** | radix 128, 960 ToRs | 3:1 | - | **3.10** |
+| Azure Clos | 32 ToRs | podset cut 4:1 | 2.0 | 2.0 |
+| Azure Clos | 96 ToRs | 4:1 | - | 2.17 |
+| Azure Clos | 144 ToRs | 4.8:1 | - | 2.67 |
+| RNG + Spraypoint | n=500, d=23, p=4, h=2 | model 3.41 | 3.52 | 13.25 (Mininet 14.0) |
+| RNG + Spraypoint | n=1000, d=64, p=4, h=2 | model 3.27 | - | 12.5 |
+| RNG + plain shortest-path ECMP | n=210, d=21 | - | - | 31.5 |
+
+(Clos ratios below the design value are matchings where few pairs cross the
+oversubscribed tier.)
+
+What it shows:
+
+- **The Clos fabrics get their best case with plain ECMP.** Where we could
+  solve the LP, even-split ECMP equals it exactly; at the paper's fat-tree
+  size it is 3.10 for a 3:1 design. Their paths are symmetric, so an even
+  split is already the best split.
+- **RNG does not.** Its best case (model/LP about 3.3-3.5) is close to the
+  fat tree's 3, which is the paper's argument. With the same plain ECMP it
+  is about 4x worse than the fat tree (12.5-14 vs 3.1).
+- So the paper's comparison holds only if RNG gets the smart (latency-aware,
+  multipath) sender of §8; the Clos fabrics need no such thing.
+- Without Spraypoint (shortest paths only) RNG is far worse still (23-31),
+  which is why Spraypoint exists.
+
+Script: `extra_scripts/even_split_topologies.py "<menu topology name>" '<builder parameters JSON>' [--lp]`
+(Mininet venv, no root). A Mininet rate search on the radix-16 fat tree is
+the real-traffic check: `experiment-config.fattree-rate-search.json`.
 
 ## 3. Why even splitting is so much worse
 
@@ -247,18 +288,18 @@ it."*
 - Mininet runs cover n=210 to n=650 (machine limit). The n=1000 numbers are
   calculations, not runs. The LP was solved only at n=210 and n=250 (n=500
   needs over 15 min per matching).
-  Update: the overnight LP covers 11 of the 13 Figure 11 points (1 matching
-  each, 3 at the default point); d=40 and d=50 were still unsolved after 8 h.
+  Update: the overnight LP covers 12 of the 13 Figure 11 points (1 matching
+  each, 3 at the default point); d=50 was still unsolved after 14 h (d=40 took 9 h).
 - Real traffic is open-loop UDP (iperf3) at fixed rates. We did not test an
   adaptive sender.
 - Link speeds are scaled down about 10,000x but Mininet keeps its default
   queue of about 1000 packets, so queues are unrealistically deep (seconds,
   not milliseconds). The headline ratio is insensitive to this (duration
   check above), but pass/fail at light load is optimistic in 5 s tests.
-- We have not yet applied the same even-split check to the other topologies.
-  A fat tree with ECMP should lose much less under even splitting, because
-  its paths are symmetric. Measuring that is the next step, so the
-  comparison reads "RNG loses X with plain ECMP, a fat tree loses Y".
+- The Clos comparison is a calculation so far; the fat-tree Mininet rate
+  search (`experiment-config.fattree-rate-search.json`) is the real-traffic
+  check. Each topology is at its own size (RNG n=500 vs fat tree 48 ToRs in
+  Mininet); the ratio does not depend much on size for either.
 
 ## 7. How we measured real traffic (and what went wrong first)
 
