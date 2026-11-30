@@ -24,6 +24,7 @@ from experiments import (
     max_concurrent_flow,
     oversubscription_model,
     path_length,
+    rate_search,
     static_experiment,
 )
 from experiments.status import StatusLog
@@ -142,6 +143,7 @@ EXPERIMENTS = {
             "duration_seconds": 5,
             "active_fractions": [index / 10 for index in range(1, 11)],
             "matrix_repetitions": 1,
+            "streams_per_flow": 1,
         },
         "requires_network": True,
         "needs_topology": True,
@@ -192,9 +194,17 @@ EXPERIMENTS = {
         "requires_network": True,
         "uses_traffic_demand": True,
     },
+    "Oversubscription rate search": {
+        "runner": rate_search.run,
+        "parameters": dict(rate_search.DEFAULT_PARAMETERS),
+        "requires_network": True,
+        "needs_topology": True,
+        "needs_traffic_model": True,
+    },
 }
 EXPERIMENT_LABELS = {
     "Load sweep": "sweep",
+    "Oversubscription rate search": "rate",
     "Static topology analysis": "static",
     "Static failure test": "fail",
     "Failure sweep": "fsweep",
@@ -539,6 +549,20 @@ def normalize_run_config(config, location):
                 raise ValueError(
                     f"{experiment_location}.matrix_repetitions must be a "
                     "positive integer"
+                )
+        if experiment_name == "Oversubscription rate search":
+            rate_search.validate_parameters(parameters, experiment_location)
+        if "streams_per_flow" in parameters:
+            streams = parameters["streams_per_flow"]
+            # iperf3 accepts at most 128 parallel streams (-P).
+            if (
+                not isinstance(streams, int)
+                or isinstance(streams, bool)
+                or not 1 <= streams <= 128
+            ):
+                raise ValueError(
+                    f"{experiment_location}.streams_per_flow must be an "
+                    "integer from 1 to 128"
                 )
         experiments.append(
             {"name": experiment_name, "parameters": parameters}

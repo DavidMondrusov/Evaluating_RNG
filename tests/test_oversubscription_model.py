@@ -12,7 +12,7 @@ from pathlib import Path
 
 from experiments import oversubscription_model as model
 from run_experiment import EXPERIMENTS
-from topologies import clos, rng
+from topologies import generalized_fat_tree, rng
 
 
 PAPER_DEFAULT = {"n": 1000, "d": 64, "p": 4, "h": 2}
@@ -123,7 +123,7 @@ class RunnerTests(unittest.TestCase):
     def test_run_rejects_non_rng_topology(self):
         with tempfile.TemporaryDirectory() as output_dir:
             with self.assertRaises(ValueError):
-                model.run(clos.build_topology(), output_dir, SPRAYPOINT)
+                model.run(generalized_fat_tree.build_topology(), output_dir, SPRAYPOINT)
 
 
 if __name__ == "__main__":
