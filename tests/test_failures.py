@@ -309,6 +309,16 @@ class ConfigTests(unittest.TestCase):
                 [{"name": "UDP per-flow probe", "concurrent": False}],
             )
 
+    def test_experiments_with_their_own_failure_are_rejected(self):
+        for name in ("Static failure test", "Failure sweep"):
+            with self.assertRaisesRegex(ValueError, name):
+                run_config(
+                    {"name": "Clos fat-tree"},
+                    "ECMP shortest path",
+                    {"mode": "link"},
+                    [{"name": name}],
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

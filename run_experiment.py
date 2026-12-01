@@ -681,6 +681,13 @@ def normalize_failure(failure, topology_name, routing_name, experiments, locatio
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise ValueError(f"{location}.seed must be an integer")
     for experiment in experiments:
+        if experiment["name"] in ("Static failure test", "Failure sweep"):
+            raise ValueError(
+                f"{location}: remove either the \"failure\" block or the "
+                f"{experiment['name']} experiment. That experiment removes "
+                "failed links or switches of its own, so the run would "
+                "have both failures."
+            )
         if (
             experiment["name"] == "UDP per-flow probe"
             and not experiment["parameters"]["concurrent"]
