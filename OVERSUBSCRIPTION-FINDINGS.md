@@ -407,7 +407,9 @@ it."*
    For Spraypoint the spray hop is unaffected (first hash), h=1 pointing too
    (one next hop), but h>=2 pointing choices were fixed by the spray choice.
    Fix: routing parameter `"per_switch_hash": true` (ECMP and Spraypoint,
-   off by default): each switch gets its own dp_hash basis over OpenFlow 1.5,
+   off by default): each switch gets its own hash basis over OpenFlow 1.5
+   (`selection_method=hash` on the IP addresses and UDP ports; the results in
+   this document were measured with `dp_hash` and the same basis),
    and the runner reads the groups back and stops if a basis is missing,
    because OpenFlow 1.3/1.4 accept the setting but silently drop it. The
    Spraypoint library is unchanged; its own OpenFlow 1.3 loader (`ovs.py`,

@@ -85,13 +85,14 @@ class PerSwitchHashTests(unittest.TestCase):
         self.assertNotEqual(hash_basis("s1"), hash_basis("s2"))
         self.assertTrue(0 < hash_basis("s1") < 2 ** 32)
 
-    def test_seeded_group_adds_dp_hash_basis_once(self):
+    def test_seeded_group_adds_hash_basis_once(self):
         spec = "group_id=1,type=select,bucket=actions=output:1"
         seeded = seeded_group(spec, 7)
         self.assertEqual(
             seeded,
-            "group_id=1,type=select,selection_method=dp_hash,"
-            "selection_method_param=7,bucket=actions=output:1",
+            "group_id=1,type=select,selection_method=hash,"
+            "selection_method_param=7,fields(ip_src,ip_dst,udp_src,udp_dst),"
+            "bucket=actions=output:1",
         )
         self.assertEqual(seeded_group(seeded, 9), seeded)
         indirect = "group_id=2,type=indirect,bucket=actions=output:1"

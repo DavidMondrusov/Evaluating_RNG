@@ -39,22 +39,25 @@ OFCTL_BUNDLE_15 = "ovs-ofctl -O OpenFlow15 bundle"
 
 
 def hash_basis(switch_name):
-    """Deterministic, per-switch, non-zero 32-bit dp_hash basis."""
+    """Deterministic, per-switch, non-zero 32-bit hash basis."""
     digest = hashlib.sha256(switch_name.encode()).digest()
     return int.from_bytes(digest[:4], "big") | 1
 
 
 def seeded_group(spec, basis):
-    """Add a per-switch dp_hash basis to a select group spec.
+    """Make a select group hash each flow with the switch's own basis.
 
-    The upper 32 bits of selection_method_param pick the hash algorithm
-    (0 = IP 5-tuple); the lower 32 bits are the basis.
+    The group hashes on the IP addresses and UDP ports, so a flow takes the
+    same path in every run. With selection_method=dp_hash, the same flow took
+    a different path in every run. TCP ports are not hashed, so all TCP flows
+    between two hosts take the same path.
     """
     if "type=select," not in spec or "selection_method" in spec:
         return spec
     return spec.replace(
         "type=select,",
-        f"type=select,selection_method=dp_hash,selection_method_param={basis},",
+        f"type=select,selection_method=hash,selection_method_param={basis},"
+        "fields(ip_src,ip_dst,udp_src,udp_dst),",
         1,
     )
 
