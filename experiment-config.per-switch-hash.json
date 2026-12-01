@@ -1,0 +1,94 @@
+{
+  "runs": [
+    {
+      "name": "fattree-r16-t48-ecmp-perswitchhash",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 16,
+          "tors": 48,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "fig11-n500-d23-p4-h2-perswitchhash",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 500,
+          "d": 23,
+          "hosts_per_switch": 1,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.43478260869565216,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "RNG oversubscription model"
+        },
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            6,
+            8,
+            10,
+            12,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    }
+  ]
+}

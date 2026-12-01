@@ -256,6 +256,159 @@ To try Spraypoint on the same measurement path, run
 the `--config` command. It uses a 4-ary Clos topology, one flow, and a
 three-second throughput test.
 
+### RNG oversubscription model
+
+**Why it exists.** For a Clos, oversubscription is a per-switch ratio
+(downstream / upstream capacity), which is what `Static topology analysis`
+reports. RNG has no tree, so that ratio is only its ToR access layer
+(`hosts_per_switch * host_link_mbps / (d * fabric_link_mbps)`), and the
+per-pair max flow in `tor-pairs.csv` solves one pair at a time with the rest
+of the fabric idle, so it always gives `d` paths and the same ToR ratio. The
+paper (§7.3, §9.1, Appendix G) instead defines oversubscription as `r` such
+that, for a matching where every ToR sends at full rate to one other ToR, every
+source can get at least `1/r` of its rate *at the same time* without exceeding
+any link capacity. It gives a closed-form model (Model 7.3) for a random
+matching; this experiment implements it.
+
+**What it computes.** Model 7.3 (§7.3, Appendix G.2): the mesh-layer
+(switch-to-switch) ratio `(mu2 + mu3 + mu4 + mu5)^-1`, where `mu_i` is the
+share of a source's uplink capacity carried on `i`-hop paths. Inputs are `n`
+and `d` (read from the `RNG random graph` topology) and Spraypoint's `p` and
+`h` (read from the routing config, `l = 1` only). No Mininet, no root. It
+writes `oversubscription-model.json` with:
+
+* `mesh_oversubscription_ratio` -- the model's prediction, plus every `mu_i`
+  and intermediate term (`phi3`, `kappa3`, `sigma4`, `sigma5`, `beta`) for
+  checking by hand, and `flow_fraction_by_hops`;
+* `tor_oversubscription_ratio` -- host capacity / fabric uplink capacity per
+  switch, and `end_to_end_oversubscription_ratio` = ToR x mesh (floored at 1),
+  following §7.4;
+* `regime` -- whether `d >= 2(ln n + 5)` and `n/d^2 <= p <= d` hold, plus
+  `d/n <= 0.1` (our threshold for Appendix G.2's unstated `2d << n`
+  assumption; the stated bounds alone accept e.g. `n=20, d=16`). The model is
+  derived only inside that regime; values outside it are still computed and
+  only flagged, never rejected.
+
+**Running it.** Interactively, select `RNG oversubscription model` and the
+`RNG random graph` topology; routing is set to Spraypoint and the runner asks
+for `p` and `h` (Enter keeps the defaults `p=2, h=1`). The interactive menu
+does not ask for link speeds, so the ToR and end-to-end ratios use the default
+`host_link_mbps` / `fabric_link_mbps`; use a config to set them. In a config,
+list it next to `Load sweep` to get the prediction and the measurement in the
+same results folder:
+
+```json
+{"runs": [{
+  "name": "rng-model",
+  "topology": {"name": "RNG random graph",
+               "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3,
+                              "host_link_mbps": 10,
+                              "fabric_link_mbps": 3.3333333333333335,
+                              "seed": 1}},
+  "routing": {"name": "Spraypoint", "parameters": {"p": 2, "h": 1}},
+  "experiments": [{"name": "RNG oversubscription model"},
+                  {"name": "Load sweep"}]
+}]}
+```
+
+Without the runner:
+`python3 -m experiments.oversubscription_model -n 1000 -d 64 -p 4 -H 2`
+(add `--tor-ratio R` for the end-to-end value). Tests:
+`python3 -m unittest tests/test_oversubscription_model.py -v`.
+
+**Validation and caveats.**
+
+* It reproduces the paper's default (`n=1000, d=64, p=4, h=2`): 3.27 vs the
+  stated 3.25 (§9.1). Fig. 11's data is not in the PDF text, so the tests
+  check its trends (rises with `n`, falls with `d`, `h` flattens out) and
+  footnote 7's `log_d(n/p) + 2` approximation for `h = 2`.
+* Appendix G.2 writes `sigma4` in the `mu5` term but §7.3 writes
+  `exp(-p d^2 / n)` (`sigma5`). `sigma5` is used: it gives 3.27, while
+  `sigma4` gives 2.84.
+* Every RNG config in this repo (`d = 3`) is outside the regime. For example
+  `n=12, d=3, p=2, h=1` predicts mesh 3.53 (ToR 3.0, end-to-end 10.6), but
+  the degree bound needs `d >= 15`. Read small-fabric predictions as
+  indicative only.
+
+**How it fits the comparison.** Three numbers for the same RNG fabric:
+
+| Number | Source | Meaning |
+|---|---|---|
+| Model 7.3 | this experiment | the paper's formula |
+| Max-concurrent-flow LP | `Max-concurrent-flow LP` | the paper's own evaluation method (§9.1, Fig. 11): best fluid split of a random matching over Spraypoint paths (plus an any-path bound) |
+| Measured ratio | `Load sweep` (`oversubscription_ratio`) | real packets in Mininet; the paper does not measure this |
+
+Model vs LP tests the formula's accuracy; LP vs measured shows what routing
+and transport lose. For cross-topology comparisons the paper's Fig. 13 runs
+the same LP with each topology's own routing (RNG on Spraypoint paths, fat
+tree on shortest paths); an any-path LP for RNG would add a routing-free
+upper bound.
+
+### Max-concurrent-flow LP
+
+`Max-concurrent-flow LP` is the paper's own oversubscription evaluation
+(§9.1, Fig. 11). For each random matching it solves a multi-commodity flow
+linear program for `lambda`, the largest fraction of **every** ToR's demand
+that can be carried **at the same time** without exceeding any link capacity.
+The matching's oversubscription ratio is `1 / lambda`; the paper reports the
+worst ratio over 100 matchings. It is a fluid model: flows split in any
+proportion, with no packets, queues, TCP or hashing. No Mininet, no root.
+**Requires scipy** in the runner's environment
+(`/home/rng/mininet-env/bin/python -m pip install scipy`); the solver is
+HiGHS interior point (`linprog(method="highs-ipm")`).
+
+Each ToR's demand is its full host-link capacity, as in the load sweep. Each
+LP is solved twice: first for the largest `lambda`, then, with `lambda`
+fixed, for the smallest total link usage, so `mean_hops` is not inflated by
+detours.
+
+Parameters (config `experiments[i]`):
+
+* `modes` (default both):
+  * `spraypoint` -- the paper's LP. Flow from `s` to `t` may go from `s` to
+    any fabric neighbour (spraying), then only along Spraypoint's pointing
+    next hops toward `t`.
+  * `any_path` -- every fabric link: the best any routing could do on this
+    graph. The gap to `spraypoint` is what Spraypoint's path restriction
+    costs.
+* `traffic`: `permutation` (default; every ToR sends to one ToR and receives
+  from one, the paper's "perfect unidirectional matching") or `pairs` (ToRs
+  exchange traffic in pairs, like the load sweep's ToR matching).
+* `matchings` (default 10; the paper used 100) and `seed` (matching `i` uses
+  `seed + i`).
+
+Outputs: `max-concurrent-flow.csv` (one row per matching and mode) and
+`max-concurrent-flow.json`. Per row: `concurrent_flow_fraction` (`lambda`),
+`end_to_end_ratio_raw` (`1/lambda`, below 1 when uplinks exceed host
+capacity), `end_to_end_oversubscription_ratio` (floored at 1; compare with the
+load sweep's `oversubscription_ratio`), `mesh_oversubscription_ratio` (raw /
+ToR ratio; compare with Model 7.3), `mean_hops`, `solve_seconds`, and `valid`
+(false when a source has no Spraypoint path to its destination; that
+commodity is left out and counted in `unreachable_commodities`). The summary
+gives the **worst** (paper-style) and the spread per mode, and for RNG with
+`l = 1` the Model 7.3 prediction next to it (`model`).
+
+```json
+{"runs": [{
+  "name": "rng-lp",
+  "topology": {"name": "RNG random graph",
+               "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3,
+                              "host_link_mbps": 10,
+                              "fabric_link_mbps": 3.3333333333333335,
+                              "seed": 1}},
+  "routing": {"name": "Spraypoint", "parameters": {"p": 2, "h": 1}},
+  "experiments": [{"name": "RNG oversubscription model"},
+                  {"name": "Max-concurrent-flow LP", "matchings": 100}]
+}]}
+```
+
+Like the other Spraypoint experiments it requires `routing.name =
+"Spraypoint"` in the runner (the `any_path` mode alone does not need it when
+`analyze()` is called directly). Cost: one LP has about `n^2 * d` variables.
+`n=12, d=3` solves in milliseconds, `n=64, d=8` in about 2 s and
+`n=128, d=16` in about 35 s per matching (the `any_path` LP dominates).
+Tests: `python3 -m unittest tests/test_max_concurrent_flow.py -v`.
+
 ### RNG topology
 
 `RNG random graph` builds the flat, quasi-random fabric from
@@ -266,8 +419,10 @@ wired as a uniformly random, connected, simple `d`-regular graph, and
 wiring is reproducible per seed; `n * d` must be even). This v1 builds the
 logical switch-to-switch graph directly; the paper's optical ShuffleBoxes are
 not modelled. The graph has cycles, so use it with `Spraypoint` routing: the
-default `OVS controller` learning switch floods ARP around loops. The
-oversubscription experiment only supports Clos layers and rejects RNG.
+default `OVS controller` learning switch floods ARP around loops.
+`Static topology analysis` accepts RNG, but its per-switch ratio is only the
+ToR access layer; use `RNG oversubscription model` for the paper's ratio.
+Interactive runs with Spraypoint prompt for `p` and `h`.
 
 ```bash
 # Full runner path: RNG + Spraypoint + UDP iperf

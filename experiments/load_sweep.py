@@ -210,6 +210,7 @@ def run(
     output_dir,
     traffic_scope="tor",
     status=None,
+    streams_per_flow=1,
 ):
     """Estimate worst-flow oversubscription for active leaf fractions."""
     del traffic_matrix
@@ -331,6 +332,8 @@ def run(
                     "iperf", flows=len(flows), duration=duration_seconds
                 ):
                     run_kwargs = {"status": status} if status else {}
+                    if streams_per_flow != 1:
+                        run_kwargs["streams_per_flow"] = streams_per_flow
                     measured = iperf.run_flows_concurrently(
                         net,
                         flows,
@@ -375,6 +378,7 @@ def run(
     return {
         "active_fractions": [count / len(leaves) for count in active_counts],
         "matrix_repetitions": matrix_repetitions,
+        "streams_per_flow": streams_per_flow,
         "traffic_scope": traffic_scope,
         "leaf_count": len(leaves),
         "log_file": log_path.name,

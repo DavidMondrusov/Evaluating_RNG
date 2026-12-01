@@ -1,0 +1,44 @@
+{
+  "runs": [
+    {
+      "name": "rng210-p4h2-duration-300s",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 210,
+          "d": 21,
+          "hosts_per_switch": 1,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.47619047619047616,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 300,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "rate_divisors": [
+            8,
+            12,
+            16
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    }
+  ]
+}

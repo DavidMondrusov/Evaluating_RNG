@@ -21,7 +21,10 @@ from experiments import (
     failure_sweep,
     iperf,
     load_sweep,
+    max_concurrent_flow,
+    oversubscription_model,
     path_length,
+    rate_search,
     static_experiment,
 )
 from experiments.status import StatusLog
@@ -140,6 +143,7 @@ EXPERIMENTS = {
             "duration_seconds": 5,
             "active_fractions": [index / 10 for index in range(1, 11)],
             "matrix_repetitions": 1,
+            "streams_per_flow": 1,
         },
         "requires_network": True,
         "needs_topology": True,
@@ -172,19 +176,41 @@ EXPERIMENTS = {
         "requires_network": False,
         "needs_routing": True,
     },
+    "RNG oversubscription model": {
+        "runner": oversubscription_model.run,
+        "parameters": {},
+        "requires_network": False,
+        "needs_routing": True,
+    },
+    "Max-concurrent-flow LP": {
+        "runner": max_concurrent_flow.run,
+        "parameters": dict(max_concurrent_flow.DEFAULT_PARAMETERS_LP),
+        "requires_network": False,
+        "needs_routing": True,
+    },
     "UDP per-flow probe": {
         "runner": iperf.run,
         "parameters": {"duration_seconds": 5, "concurrent": False},
         "requires_network": True,
         "uses_traffic_demand": True,
     },
+    "Oversubscription rate search": {
+        "runner": rate_search.run,
+        "parameters": dict(rate_search.DEFAULT_PARAMETERS),
+        "requires_network": True,
+        "needs_topology": True,
+        "needs_traffic_model": True,
+    },
 }
 EXPERIMENT_LABELS = {
     "Load sweep": "sweep",
+    "Oversubscription rate search": "rate",
     "Static topology analysis": "static",
     "Static failure test": "fail",
     "Failure sweep": "fsweep",
     "Spraypoint path length distribution": "paths",
+    "RNG oversubscription model": "osmodel",
+    "Max-concurrent-flow LP": "mcf",
     "UDP per-flow probe": "iperf",
 }
 TOPOLOGY_LABELS = {
@@ -325,15 +351,30 @@ def normalize_run_config(config, location):
             f"{location}.routing.name must be one of: "
             + ", ".join(ROUTING_METHODS)
         )
+    # Optional keys (e.g. per_switch_hash) are accepted but only appear in
+    # the normalized parameters when given, so existing results keep their shape.
+    optional_routing_parameters = getattr(
+        ROUTING_METHODS[routing_name], "OPTIONAL_PARAMETERS", ()
+    )
     routing_parameters = require_mapping(
         routing_config.get("parameters", {}),
         f"{location}.routing.parameters",
-        default_routing_parameters(routing_name),
+        {
+            *default_routing_parameters(routing_name),
+            *optional_routing_parameters,
+        },
     )
     routing_parameters = {
         **default_routing_parameters(routing_name),
         **routing_parameters,
     }
+    if "per_switch_hash" in routing_parameters and not isinstance(
+        routing_parameters["per_switch_hash"], bool
+    ):
+        raise ValueError(
+            f"{location}.routing.parameters.per_switch_hash must be true or "
+            "false"
+        )
     if routing_name == "Spraypoint":
         for parameter in ("p", "h"):
             value = routing_parameters[parameter]
@@ -524,6 +565,20 @@ def normalize_run_config(config, location):
                     f"{experiment_location}.matrix_repetitions must be a "
                     "positive integer"
                 )
+        if experiment_name == "Oversubscription rate search":
+            rate_search.validate_parameters(parameters, experiment_location)
+        if "streams_per_flow" in parameters:
+            streams = parameters["streams_per_flow"]
+            # iperf3 accepts at most 128 parallel streams (-P).
+            if (
+                not isinstance(streams, int)
+                or isinstance(streams, bool)
+                or not 1 <= streams <= 128
+            ):
+                raise ValueError(
+                    f"{experiment_location}.streams_per_flow must be an "
+                    "integer from 1 to 128"
+                )
         experiments.append(
             {"name": experiment_name, "parameters": parameters}
         )
@@ -536,8 +591,12 @@ def normalize_run_config(config, location):
         and routing_name != "Spraypoint"
     ):
         raise ValueError(
-            f"{location}.routing.name must be 'Spraypoint' when the "
-            "'Spraypoint path length distribution' experiment is selected"
+            f"{location}.routing.name must be 'Spraypoint' when any of these "
+            "experiments is selected: "
+            + ", ".join(
+                name for name, definition in EXPERIMENTS.items()
+                if definition.get("needs_routing")
+            )
         )
 
     # Stub hosts exist to represent a leaf's aggregate traffic as one host,
@@ -734,6 +793,19 @@ def to_mininet_topology(topology):
     return mininet_topology
 
 
+def prompt_spraypoint_parameters(defaults):
+    """Ask for Spraypoint's p and h; Enter keeps the default shown."""
+    print(
+        "Spraypoint parameters (press Enter to keep the default):\n"
+        "  p = waypoints each node picks per level\n"
+        "  h = next hops kept per pointing decision"
+    )
+    parameters = dict(defaults)
+    parameters["p"] = prompt_positive_int("Spraypoint p", defaults["p"])
+    parameters["h"] = prompt_positive_int("Spraypoint h", defaults["h"])
+    return parameters
+
+
 def interactive_config():
     print("Network experiment runner")
     # Experiments come first: the selected ones decide which follow-up menus
@@ -768,10 +840,11 @@ def interactive_config():
     traffic = None
     if needs_spraypoint:
         routing_name = "Spraypoint"
-        print(
-            "\nRouting: Spraypoint "
-            "(required by the path length distribution experiment)"
+        required_by = ", ".join(
+            name for name in experiment_names
+            if EXPERIMENTS[name].get("needs_routing")
         )
+        print(f"\nRouting: Spraypoint (required by {required_by})")
     elif network_required:
         routing_name = choose_one("Choose a routing option", ROUTING_METHODS)
     if network_required:
@@ -804,6 +877,10 @@ def interactive_config():
                 "Random seed", traffic_defaults["seed"]
             )
 
+    routing_parameters = default_routing_parameters(routing_name)
+    if routing_name == "Spraypoint":
+        routing_parameters = prompt_spraypoint_parameters(routing_parameters)
+
     experiments = []
     for experiment_name in experiment_names:
         parameters = EXPERIMENTS[experiment_name]["parameters"]
@@ -829,7 +906,7 @@ def interactive_config():
         },
         "routing": {
             "name": routing_name,
-            "parameters": default_routing_parameters(routing_name),
+            "parameters": routing_parameters,
         },
         "experiments": experiments,
     }

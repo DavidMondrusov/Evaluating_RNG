@@ -1,0 +1,42 @@
+{
+  "runs": [
+    {
+      "name": "rng-oversubscription-in-regime-traffic",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 210,
+          "d": 21,
+          "hosts_per_switch": 1,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.47619047619047616,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "RNG oversubscription model"
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            1.0
+          ],
+          "matrix_repetitions": 3
+        }
+      ]
+    }
+  ]
+}

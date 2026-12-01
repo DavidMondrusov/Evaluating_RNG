@@ -165,6 +165,26 @@ def _iperf_rates(data):
     )
 
 
+def _received_bytes(data):
+    """Bytes that reached the server, from packet counts (None if unknown).
+
+    iperf3 3.9 reports bytes=0 in the UDP server's end summary, and its
+    receive rate divides by the server's own clock, which runs longer than
+    the test when parallel streams start a little apart. Packet counts are
+    exact: packets is the highest sequence number seen, so packets minus
+    lost_packets is what arrived. Each datagram is the client's -l size.
+    """
+    try:
+        server = data["server_output_json"]["end"]["sum"]
+        client = data["end"]["sum"]
+        arrived = server["packets"] - server["lost_packets"]
+        if not client["packets"]:
+            return None
+        return max(0, arrived) * client["bytes"] / client["packets"]
+    except (KeyError, TypeError, ZeroDivisionError):
+        return None
+
+
 def _run_idle_ping(client, destination_ip, log_file, flow_id):
     process = client.popen(
         [
@@ -335,6 +355,14 @@ def _block_size(demand_mbps):
     return int(min(1460, max(200, demand_mbps * 1e6 / 800)))
 
 
+def _start_at(start_time, command):
+    """Wrap command so it starts at start_time (time.monotonic) or at once."""
+    if start_time is None:
+        return command
+    delay = max(0.0, start_time - time.monotonic())
+    return ["sh", "-c", 'sleep "$0"; exec "$@"', f"{delay:.3f}", *command]
+
+
 def _ping_command(destination_ip, duration_seconds=None):
     command = ["ping", "-n", "-i", "0.1"]
     if duration_seconds is None:
@@ -359,9 +387,22 @@ def measure_idle(net, flows, host_names):
 
 def run_flows_concurrently(
     net, flows, host_names, duration_seconds, log_file, idle_latency=None,
-    status=None,
+    status=None, streams_per_flow=1,
 ):
-    """Run every flow at once, one port per flow, and return per-flow results."""
+    """Run every flow at once, one port per flow, and return per-flow results.
+
+    streams_per_flow > 1 splits each flow into that many parallel iperf3
+    streams (-P) sharing the flow's demand. Each stream has its own source
+    port, so per-flow hashing (ECMP, Spraypoint) can spread one host pair
+    over several paths; the flow's result is the sum of its streams.
+    Datagram size stays sized for the whole flow, so splitting a flow does
+    not multiply the packet rate the host has to generate.
+
+    With several streams, every client waits for one common start time.
+    iperf3 3.9 opens each UDP stream with a single handshake datagram and no
+    retry (30 s timeout), so clients launched one after another would lose
+    their handshakes in queues already filled by the earlier clients.
+    """
     if idle_latency is None:
         idle_latency = measure_idle(net, flows, host_names)
 
@@ -380,6 +421,12 @@ def run_flows_concurrently(
     server_output = {}
     try:
         time.sleep(0.2)
+        # Launching takes about 6 ms per flow; leave room for all of them.
+        start_time = (
+            time.monotonic() + 1.0 + 0.01 * len(flows)
+            if streams_per_flow > 1
+            else None
+        )
         for flow_id, (source, destination, demand_mbps) in flows.items():
             if servers[flow_id].poll() is not None:
                 raise RuntimeError(
@@ -388,7 +435,7 @@ def run_flows_concurrently(
             client = net.get(host_names[source])
             destination_ip = net.get(host_names[destination]).IP()
             clients[flow_id] = client.popen(
-                [
+                _start_at(start_time, [
                     "iperf3",
                     "-c",
                     destination_ip,
@@ -398,16 +445,20 @@ def run_flows_concurrently(
                     "-t",
                     str(duration_seconds),
                     "-b",
-                    f"{demand_mbps * 1e6:.0f}",
+                    f"{demand_mbps * 1e6 / streams_per_flow:.0f}",
                     "-l",
                     str(_block_size(demand_mbps)),
+                    "-P",
+                    str(streams_per_flow),
                     "-J",
                     "--get-server-output",
-                ],
+                ]),
                 **PROCESS_KWARGS,
             )
             pings[flow_id] = client.popen(
-                _ping_command(destination_ip, duration_seconds),
+                _start_at(
+                    start_time, _ping_command(destination_ip, duration_seconds)
+                ),
                 **PROCESS_KWARGS,
             )
         if status:
@@ -469,10 +520,11 @@ def run_flows_concurrently(
         )
         log_file.flush()
         failure_reason = client_read_errors.get(flow_id)
+        received_bytes = None
         try:
-            server_rate, client_rate = _iperf_rates(
-                _iperf_json(client_output, flow_id, log_file.name)
-            )
+            data = _iperf_json(client_output, flow_id, log_file.name)
+            server_rate, client_rate = _iperf_rates(data)
+            received_bytes = _received_bytes(data)
         except IperfResultError as error:
             if client_exit_code in (None, 0) and flow_id not in client_read_errors:
                 raise
@@ -500,12 +552,14 @@ def run_flows_concurrently(
                 f"reason={ping_read_errors.get(flow_id, str(error))}\n"
             )
             log_file.flush()
+        # Index 5 (received_bytes) is extra; older callers use 0-4 only.
         measured[flow_id] = (
             server_rate,
             client_rate,
             idle_latency[flow_id],
             loaded_latency,
             failure_reason,
+            received_bytes if failure_reason is None else None,
         )
     return measured
 
@@ -535,7 +589,7 @@ def _result(flow_id, source, destination, host_names, demand_mbps, measured):
         idle_latency,
         loaded_latency,
         failure_reason,
-    ) = measured
+    ) = measured[:5]
     return {
         "flow_id": flow_id,
         "source_node": str(source),
