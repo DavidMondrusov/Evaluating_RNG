@@ -3,8 +3,8 @@
 Lines: Model 7.3 (paper's formula), our even-split (plain ECMP) calculator,
 and Mininet real traffic (rate search, worst of 3 matchings, failed flows
 ignored). LP = solved max-concurrent-flow, worst matching
-(3 matchings at the default point n=500 d=23 p=4 h=2, 1 elsewhere; LP for
-d=50 still missing: over 14 h). Lower is better.
+(3 matchings at the default point n=500 d=23 p=4 h=2, 1 elsewhere; d=50
+took 25 h). Lower is better.
 
 LP results: ~/rng-oversubscription/lp-n<n>-d<d>-p<p>-h<h>.json
 
@@ -42,7 +42,7 @@ PANELS = [
         "model": [3.41, 3.29, 3.19, 3.11],
         "calc": [13.25, 11.25, 11.25, 12.0],
         "mininet": [11.89, 11.24, 13.17, 13.72],
-        "lp": {23: 3.52, 30: 3.37, 40: 3.23},
+        "lp": {23: 3.52, 30: 3.37, 40: 3.23, 50: 3.14},
     },
     {
         "x": "p", "title": "Vary p (n=500, d=23, h=2)",
