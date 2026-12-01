@@ -132,6 +132,93 @@ class CompareTests(unittest.TestCase):
         self.assertEqual([row["stale_class"] for row in rows], ["fabric_dead", "unaffected"])
 
 
+class SummarizeTests(unittest.TestCase):
+    def summarize(self, phases, lost=frozenset()):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "summary.csv"
+            rows = failures.summarize(phases, lost, path)
+            written = list(csv.DictReader(path.open()))
+        self.assertEqual(len(written), len(rows))
+        return rows
+
+    def probe(self, *flows):
+        return [{"name": "UDP per-flow probe", "flows": list(flows)}]
+
+    def test_probe_totals_and_fraction_of_intact(self):
+        rows = self.summarize(
+            {
+                "intact": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
+                "stale": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 0.5)),
+                "rerouted": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
+            }
+        )
+        self.assertEqual([row["phase"] for row in rows], ["intact", "stale", "rerouted"])
+        stale = rows[1]
+        self.assertEqual(stale["flow_count"], 2)
+        self.assertEqual(stale["failed_flow_count"], 1)
+        self.assertEqual(stale["offered_mbps"], 2.0)
+        self.assertEqual(stale["delivered_mbps"], 0.5)
+        self.assertEqual(stale["delivered_fraction_of_intact"], 0.25)
+        self.assertEqual(rows[2]["delivered_fraction_of_intact"], 1.0)
+
+    def test_attached_totals_leave_out_flows_of_lost_hosts(self):
+        rows = self.summarize(
+            {
+                "intact": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
+                "stale": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 1.0)),
+                "rerouted": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 1.0)),
+            },
+            lost={"h2"},
+        )
+        rerouted = rows[2]
+        self.assertEqual(rerouted["delivered_fraction_of_intact"], 0.5)
+        self.assertEqual(rerouted["attached_flow_count"], 1)
+        self.assertEqual(rerouted["attached_failed_flow_count"], 0)
+        self.assertEqual(rerouted["attached_delivered_fraction_of_intact"], 1.0)
+
+    def test_load_sweep_gets_one_row_per_active_fraction(self):
+        def sweep(*delivered):
+            return [
+                {
+                    "name": "Load sweep",
+                    "measurements": [
+                        {
+                            "active_fraction": fraction,
+                            "flow_count": 4,
+                            "failed_flow_count": 0 if rate else 4,
+                            "offered_mbps": 40.0,
+                            "delivered_mbps": rate,
+                            "valid": bool(rate),
+                        }
+                        for fraction, rate in zip((0.5, 1.0), delivered)
+                    ],
+                }
+            ]
+
+        rows = self.summarize(
+            {"intact": sweep(20.0, 40.0), "stale": sweep(5.0, 0.0), "rerouted": sweep(20.0, 30.0)}
+        )
+        fractions = {
+            (row["phase"], row["active_fraction"]): row["delivered_fraction_of_intact"]
+            for row in rows
+        }
+        self.assertEqual(fractions["stale", 0.5], 0.25)
+        self.assertEqual(fractions["stale", 1.0], 0.0)
+        self.assertEqual(fractions["rerouted", 1.0], 0.75)
+        self.assertNotIn("attached_flow_count", rows[0])
+
+    def test_no_fraction_when_nothing_was_delivered_while_intact(self):
+        dead = self.probe(flow(1, "h1", "h2", 0.0, True))
+        rows = self.summarize({"intact": dead, "stale": dead, "rerouted": dead})
+        self.assertIsNone(rows[1]["delivered_fraction_of_intact"])
+
+    def test_experiment_without_traffic_gets_no_rows(self):
+        static = [{"name": "Static topology analysis"}]
+        self.assertEqual(
+            self.summarize({"intact": static, "stale": static, "rerouted": static}), []
+        )
+
+
 class ConnectFailedTests(unittest.TestCase):
     # The JSON result that an iperf3 client prints when it did not get as far
     # as sending traffic (shortened). iperf3 says what went wrong only on the

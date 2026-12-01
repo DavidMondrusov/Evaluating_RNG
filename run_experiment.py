@@ -1275,6 +1275,9 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                         run_dir / csv_name,
                     )
                 )
+            summary["failure"]["summary"] = failures.summarize(
+                summary["phases"], lost, run_dir / "failure-summary.csv"
+            )
             write_summary(summary_path, summary)
         experiments_completed = True
     finally:
