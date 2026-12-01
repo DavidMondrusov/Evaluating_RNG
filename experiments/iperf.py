@@ -498,19 +498,21 @@ def run_flows_concurrently(
             )
         if status:
             status.note(f"clients started ({len(clients)})")
-        # Give all clients one shared deadline. A client can hang if its
-        # traffic is lost, and a separate timeout for each client would add up.
-        # A client that has already exited is read without a timeout, so its
-        # output is collected even after the deadline has passed.
-        deadline = time.monotonic() + duration_seconds + 15
+        # TODO: make this wait faster. The clients are read one after
+        # another, and a client that never exits is stopped only after
+        # duration_seconds + 15 seconds, so every such client adds that long
+        # to the run. In failure runs with selection_method=dp_hash, up to 2
+        # of 24 clients never exited. With selection_method=hash and a field
+        # list, none did: the slowest ones were waiting for a UDP stream to
+        # open, and iperf3 gives up on that after 30 seconds.
+        # Do not use one deadline for all clients unless their output is read
+        # while waiting. A finished client whose output is larger than the
+        # pipe buffer stays alive until it is read, so that deadline would
+        # stop it too.
         for flow_id in flows:
-            client_process = clients[flow_id]
             try:
                 client_output = _read_output(
-                    client_process,
-                    None
-                    if client_process.poll() is not None
-                    else max(0, deadline - time.monotonic()),
+                    clients[flow_id], duration_seconds + 15
                 )
             except subprocess.TimeoutExpired as error:
                 client_output = error.output or ""
