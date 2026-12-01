@@ -9,12 +9,11 @@ d=50 still missing: over 14 h). Lower is better.
 LP results: ~/rng-oversubscription/lp-n<n>-d<d>-p<p>-h<h>.json
 
 Values come from these result folders (see OVERSUBSCRIPTION-FINDINGS.md):
-  p: test-results/batch-20261129T212624155076Z-experiment-config.fig11-p
-  h: test-results/batch-20261129T222405757485Z-experiment-config.fig11-h
-  n: test-results/batch-20261129T232632407895Z-experiment-config.fig11-n
-  d: test-results/batch-20261130T020315630016Z-experiment-config.fig11-d
+Mininet runs use the per-switch ECMP hash fix ("per_switch_hash": true):
+  all panels: test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash
   default point n=500 d=23 p=4 h=2:
-     test-results/batch-20261129T191221393455Z-experiment-config.rng-rate-search-n500
+     test-results/batch-20261130T200059443040Z-experiment-config.per-switch-hash
+Pre-fix values (hash polarization, ~5-15% higher): docs/fig11-oversubscription-before.png
 
 Needs matplotlib (not in the Mininet env):
     ~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py out.png
@@ -34,7 +33,7 @@ PANELS = [
         "values": [250, 400, 500, 600, 650],
         "model": [3.14, 3.31, 3.41, 3.49, 3.53],
         "calc": [10.0, 13.0, 13.25, 16.0, 15.75],
-        "mininet": [10.87, 13.29, 14.0, 15.23, 13.51],
+        "mininet": [10.89, 11.42, 11.89, 13.25, 12.55],
         "lp": {250: 3.21, 400: 3.40, 500: 3.52, 600: 3.60, 650: 3.64},
     },
     {
@@ -42,7 +41,7 @@ PANELS = [
         "values": [23, 30, 40, 50],
         "model": [3.41, 3.29, 3.19, 3.11],
         "calc": [13.25, 11.25, 11.25, 12.0],
-        "mininet": [14.0, 13.76, 13.59, 15.4],
+        "mininet": [11.89, 11.24, 13.17, 13.72],
         "lp": {23: 3.52, 30: 3.37, 40: 3.23},
     },
     {
@@ -50,7 +49,7 @@ PANELS = [
         "values": [1, 4, 8, 23],
         "model": [4.16, 3.41, 3.31, 2.93],
         "calc": [21.5, 13.25, 13.75, 19.5],
-        "mininet": [18.9, 14.0, 13.3, 19.0],
+        "mininet": [17.26, 11.89, 12.06, 16.09],
         "lp": {1: 4.00, 4: 3.52, 8: 3.40, 23: 3.30},
     },
     {
@@ -58,7 +57,7 @@ PANELS = [
         "values": [1, 2, 3, 8],
         "model": [3.97, 3.41, 3.37, 3.36],
         "calc": [17.0, 13.25, 12.44, 12.34],
-        "mininet": [16.3, 14.0, 13.1, 13.05],
+        "mininet": [13.72, 11.89, 11.86, 12.37],
         "lp": {1: 4.31, 2: 3.52, 3: 3.41, 8: 3.37},
     },
 ]
@@ -110,7 +109,7 @@ def main():
     fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
                bbox_to_anchor=(0.5, 0.97))
     fig.suptitle(
-        "RNG + Spraypoint: plain ECMP is 3.4-5.8x above the LP best case "
+        "RNG + Spraypoint: plain ECMP is 3.2-4.9x above the LP best case "
         "(Mininet: worst of 3 matchings, 5 s tests)",
         y=1.03, fontsize=11,
     )

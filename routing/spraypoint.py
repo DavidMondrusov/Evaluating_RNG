@@ -18,6 +18,16 @@ DEFAULT_PARAMETERS = {
     "l": None,
     "hash_key": "spraypoint",
 }
+# Accepted but not passed to the protocol (see routing/ecmp.py).
+OPTIONAL_PARAMETERS = ecmp.OPTIONAL_PARAMETERS
+
+
+def protocol_parameters(parameters):
+    """Routing parameters without the runner-only options, for SpraypointParams."""
+    return {
+        key: value for key, value in (parameters or {}).items()
+        if key not in OPTIONAL_PARAMETERS
+    }
 
 
 def controller_class():
@@ -106,31 +116,44 @@ def load_simulator():
 def configure(net, parameters):
     SpraypointDeployer, SpraypointParams = load_protocol()
 
-    params = SpraypointParams(**parameters)
+    params = SpraypointParams(**protocol_parameters(parameters))
     deployer = SpraypointDeployer(net, params, static_arp=False)
     installed = deployer.compiler.compile_full_mesh()
+    seeded = bool(parameters.get(ecmp.PER_SWITCH_HASH))
     # Same fast path as ECMP: one ovs-vsctl transaction for all bridges, one
     # OpenFlow bundle per switch, and batched static ARP.
-    ecmp._configure_bridges(sorted(installed))
+    ecmp._configure_bridges(
+        sorted(installed),
+        protocols=ecmp.PROTOCOLS_WITH_15 if seeded else ecmp.PROTOCOLS,
+    )
     for switch in net.switches:
         rules = installed.get(switch.name)
         if rules is None:
             continue
         lines = ["flow delete", "group delete group_id=all"]
-        lines += [f"group add {rules.groups[g].to_ofctl()}" for g in sorted(rules.groups)]
+        basis = ecmp.hash_basis(switch.name) if seeded else None
+        for g in sorted(rules.groups):
+            spec = f"{rules.groups[g].to_ofctl()}"
+            if seeded:
+                spec = ecmp.seeded_group(spec, basis)
+            lines.append(f"group add {spec}")
         lines += [f"flow add {flow.to_ofctl()}" for flow in rules.flows]
         fd, path = tempfile.mkstemp()
         try:
             with os.fdopen(fd, "w") as bundle_file:
                 bundle_file.write("\n".join(lines) + "\n")
+            bundle = ecmp.OFCTL_BUNDLE_15 if seeded else ecmp.OFCTL_BUNDLE
             ecmp._run(
                 switch,
-                f"{ecmp.OFCTL_BUNDLE} {shlex.quote(switch.name)} {shlex.quote(path)}",
+                f"{bundle} {shlex.quote(switch.name)} {shlex.quote(path)}",
             )
         finally:
             os.unlink(path)
+        if seeded:
+            ecmp.check_seeded(switch)
     static_arp(net)
     return {
+        **({ecmp.PER_SWITCH_HASH: True} if seeded else {}),
         "deployed": True,
         "switch_count": len(installed),
         "flow_count": sum(len(rules.flows) for rules in installed.values()),

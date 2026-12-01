@@ -4,7 +4,7 @@ Short version: the paper's oversubscription ratio for RNG is a **best-case**
 number. It assumes traffic is split across Spraypoint paths in the best
 possible way. Spraypoint itself uses plain ECMP, which splits traffic
 **evenly**. With even splitting, our real-traffic measurement and our
-calculation both give a ratio about **3.4-5.8x worse** than the best-case LP (3.5-6.5x worse than the model)
+calculation both give a ratio about **3.2-4.9x worse** than the best-case LP (3.4-5.5x worse than the model)
 across every n, d, p and h we tried (Figure 11 below). The paper does not say this, and it never measures the ratio with real
 traffic.
 
@@ -121,9 +121,9 @@ degree), p=4 h=2, same method:
 | n=500, d=23, p=4, h=2 | Ratio |
 |---|---|
 | Model 7.3 | 3.41 |
-| LP | not run yet (over 15 min per matching; overnight job) |
+| LP | 3.52 (worst of 3 matchings, overnight job) |
 | Even split, calculated | 12.0-13.25 |
-| **Real traffic in Mininet** | **12.9-14.0**; 2 of 3 matchings pass at 1/20, 1 fails even at 1/20 |
+| **Real traffic in Mininet** | **12.9-14.0** before the hash fix; **11.5-11.9** with it |
 
 The gap grows with size: about 3.4x at n=210 and about 4x at n=500. The
 calculation matches Mininet again. The run took 15 min (build 1.2, start
@@ -132,46 +132,51 @@ calculation matches Mininet again. The run took 15 min (build 1.2, start
 **Figure 11, our version.** The paper's Figure 11 shows the model as n, d, p
 and h vary. We swept the same four parameters around a default point
 n=500, d=23, p=4, h=2 (all in the model's regime). Mininet = rate search,
-worst of 3 matchings, 5 s tests, failed flows ignored.
+worst of 3 matchings, 5 s tests, failed flows ignored, with the per-switch
+ECMP hash fix (`"per_switch_hash": true`, section 7 item 6). The values
+measured before the fix (5-20% higher) are in
+`docs/fig11-oversubscription-before.png`.
 
 ![Figure 11, our version](docs/fig11-oversubscription.png)
 
 | Panel | Value | Model 7.3 | LP | Even split (calc) | Mininet |
 |---|---|---|---|---|---|
 | n (d=23) | 250 | 3.14 | 3.21 | 10.0 | 10.9 |
-| | 400 | 3.31 | 3.40 | 13.0 | 13.3 |
-| | 500 | 3.41 | 3.52 | 13.25 | 14.0 |
-| | 600 | 3.49 | 3.60 | 16.0 | 15.2 |
-| | 650 | 3.53 | 3.64 | 15.75 | 13.5 |
-| d (n=500) | 30 | 3.29 | 3.37 | 11.25 | 13.8 |
-| | 40 | 3.19 | 3.23 | 11.25 | 13.6 |
-| | 50 | 3.11 | (running) | 12.0 | 15.4 |
-| p (n=500) | 1 | 4.16 | 4.00 | 21.5 | 18.9 |
-| | 8 | 3.31 | 3.40 | 13.75 | 13.3 |
-| | 23 | 2.93 | 3.30 | 19.5 | 19.0 |
-| h (n=500) | 1 | 3.97 | 4.31 | 17.0 | 16.3 |
-| | 3 | 3.37 | 3.41 | 12.4 | 13.1 |
-| | 8 | 3.36 | 3.37 | 12.3 | 13.05 |
+| | 400 | 3.31 | 3.40 | 13.0 | 11.4 |
+| | 500 | 3.41 | 3.52 | 13.25 | 11.9 |
+| | 600 | 3.49 | 3.60 | 16.0 | 13.3 |
+| | 650 | 3.53 | 3.64 | 15.75 | 12.6 |
+| d (n=500) | 30 | 3.29 | 3.37 | 11.25 | 11.2 |
+| | 40 | 3.19 | 3.23 | 11.25 | 13.2 |
+| | 50 | 3.11 | (running) | 12.0 | 13.7 |
+| p (n=500) | 1 | 4.16 | 4.00 | 21.5 | 17.3 |
+| | 8 | 3.31 | 3.40 | 13.75 | 12.1 |
+| | 23 | 2.93 | 3.30 | 19.5 | 16.1 |
+| h (n=500) | 1 | 3.97 | 4.31 | 17.0 | 13.7 |
+| | 3 | 3.37 | 3.41 | 12.4 | 11.9 |
+| | 8 | 3.36 | 3.37 | 12.3 | 12.4 |
 
 What it shows:
 
-- **The gap holds everywhere:** Mininet is 3.4x (n=250) to 5.8x (p=23) above
-  the LP, the true best case for the same paths (3.5x to 6.5x above the model).
+- **The gap holds everywhere:** Mininet is 3.2x (h=1) to 4.9x (p=23) above
+  the LP, the true best case for the same paths (3.4x to 5.5x above the model).
 - **The LP confirms the model** within about 4% at 10 of 12 points (n=500: LP
   3.52 worst of 3 matchings, all three 3.51-3.52, vs model 3.41). Two points
   differ more, both where the model is optimistic: p=23 (LP 3.30 vs 2.93,
   +12%) and h=1 (4.31 vs 3.97, +9%). The model's trends (better with more p,
   flat after h=3, slowly worse with n) also hold in the LP.
-- **Mininet follows the even-split calculation**, within about 15% in the n, p and h panels.
-  At larger d Mininet is 15-30% above it (fabric links get slower as d grows,
-  10/d Mbps each).
+- **Mininet follows the even-split calculation**, within about 20%. In the
+  n, p and h panels Mininet is mostly 5-20% below it (the calculation splits
+  every flow perfectly evenly; real flows can get lucky hashes). At d=40-50
+  Mininet is about 15% above it (fabric links get slower as d grows, 10/d
+  Mbps each).
 - **p goes the other way.** The model improves with more pointing (larger p);
   with even splitting p=23 is as bad as p=1. The best p for plain ECMP is
   4-8. With h the shape matches the model (flat after h=3), only higher.
 - **Failed flows** (iperf control timeouts, heavy load only, 0 from 1/16 on):
-  up to 7 of 500 at n=500, up to 35 of 650 at n=650. If rounds with any
-  failed flow were skipped instead of ignored, the n=600-650 values would be
-  18-20, so the plotted values are the favourable ones.
+  up to 7 of 500 at n=500, up to 32 of 650 at n=650. Counting failed flows
+  as lost traffic, n=600 and n=650 would be 17.6 and 18.4 instead of 13.3 and
+  12.6, so the plotted values are the favourable ones.
 
 Plot: `~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py docs/fig11-oversubscription.png`
 (matplotlib is in its own venv, not the Mininet one).
@@ -192,7 +197,7 @@ sizes only, it gets slow).
 | Azure Clos | 32 ToRs | podset cut 4:1 | 2.0 | 2.0 |
 | Azure Clos | 96 ToRs | 4:1 | - | 2.17 |
 | Azure Clos | 144 ToRs | 4.8:1 | - | 2.67 |
-| RNG + Spraypoint | n=500, d=23, p=4, h=2 | model 3.41 | 3.52 | 13.25 (Mininet 14.0) |
+| RNG + Spraypoint | n=500, d=23, p=4, h=2 | model 3.41 | 3.52 | 13.25 (Mininet 11.9) |
 | RNG + Spraypoint | n=1000, d=64, p=4, h=2 | model 3.27 | - | 12.5 |
 | RNG + plain shortest-path ECMP | n=210, d=21 | - | - | 31.5 |
 
@@ -214,8 +219,61 @@ What it shows:
   which is why Spraypoint exists.
 
 Script: `extra_scripts/even_split_topologies.py "<menu topology name>" '<builder parameters JSON>' [--lp]`
-(Mininet venv, no root). A Mininet rate search on the radix-16 fat tree is
-the real-traffic check: `experiment-config.fattree-rate-search.json`.
+(Mininet venv, no root).
+
+**Real traffic on both sides (Mininet, same plain ECMP, per-switch hash
+seeds on, see section 7 item 6).** Rate search, 3 matchings, 5 s tests:
+
+| Topology | Best case | Mininet, plain ECMP | Matchings |
+|---|---|---|---|
+| Fat tree, radix 16, 48 ToRs, 384 hosts | 3:1 design, LP 2.5-3.0 | **2.8** | 2.80 / 2.55 / 2.51 |
+| RNG + Spraypoint, n=500, d=23, p=4, h=2 | model 3.41, LP 3.52 | **11.9** | 11.89 / 11.48 / 10.0 |
+
+The fat tree reaches its best case with plain ECMP; RNG stays 3.4x above
+its LP and about 4x above the fat tree. Config:
+`experiment-config.per-switch-hash.json`.
+
+**Other traffic patterns: our Figure 13 (calculation).** The paper's
+Figure 13 (section 9.3) compares RNG and the fat tree on clique, hub and
+matching traffic at active fraction f, with the LP (best split), and finds
+RNG better by up to 30% for clique and hubs. We repeat it with even splits:
+960 ToRs, both designed for worst-case 3:1 (fat tree radix 128 = the paper's
+instance; RNG d=64, p=4, h=2), paper's pattern definitions (ToR level, rows
+and columns sum to the ToR rate), worst of 3 matrices per point.
+
+![Figure 13 with even splits](docs/fig13-even-split.png)
+
+| Pattern | f | Fat tree, ECMP | RNG, Spraypoint ECMP | RNG / fat tree |
+|---|---|---|---|---|
+| clique | 0.05 | 1.07 | 3.59 | 3.3x |
+| clique | 0.4 | 1.39 | 4.49 | 3.2x |
+| clique | 1.0 | 2.90 | 6.07 | 2.1x |
+| hubs | 0.05 | 1.07 | 3.40 | 3.2x |
+| hubs | 0.4 | 2.00 | 4.91 | 2.5x |
+| hubs | 1.0 | 2.90 | 6.07 | 2.1x |
+| matching | 0.05 | 1.08 | 7.00 | 6.5x |
+| matching | 0.4 | 1.41 | 9.50 | 6.8x |
+| matching | 1.0 | 3.10 | 11.00 | 3.6x |
+
+What it shows:
+
+- With plain ECMP, **RNG is worse than the fat tree for every pattern and
+  every f**: 2-3.6x for clique and hubs, 3.6-8x for matchings. The paper's
+  Figure 13 conclusion (RNG better by up to 30%) needs the best split.
+- The gap is largest when few ToRs are active. The fat tree then has spare
+  capacity and stays near 1; RNG under even splits still overloads the last
+  links into each destination (section 3).
+- Matching f=1 here (11.0) agrees with the n=1000 calculation (11.25-12.5)
+  and Mininet at n=500 (11.9 with the hash fix).
+- Limits: calculation only; the LP for these patterns at 960 ToRs is out of
+  reach, so we compare with the paper's statement, not its exact numbers.
+  The fat tree's 1.07 at small f (not 1.0) comes from the even split over
+  its spine wiring. Our runner's Hub and Clique traffic builders differ
+  from the paper's definitions (one hub; one direction per pair), so a
+  Mininet check would need new builders.
+
+Scripts: `extra_scripts/even_split_patterns.py` (results in
+`~/rng-oversubscription/fig13-*-960.json`), plot `extra_scripts/plot_fig13.py`.
 
 ## 3. Why even splitting is so much worse
 
@@ -296,10 +354,13 @@ it."*
   queue of about 1000 packets, so queues are unrealistically deep (seconds,
   not milliseconds). The headline ratio is insensitive to this (duration
   check above), but pass/fail at light load is optimistic in 5 s tests.
-- The Clos comparison is a calculation so far; the fat-tree Mininet rate
-  search (`experiment-config.fattree-rate-search.json`) is the real-traffic
-  check. Each topology is at its own size (RNG n=500 vs fat tree 48 ToRs in
-  Mininet); the ratio does not depend much on size for either.
+- Each topology is at its own size in Mininet (RNG n=500 vs fat tree 48
+  ToRs); the ratio does not depend much on size for either (calculation).
+- **Hash polarization (section 7 item 6):** Figure 11 was rerun with the
+  per-switch hash fix (all 13 points; the values dropped 0-20%, e.g. n=500
+  p4h2 14.0 to 11.9, h=1 16.3 to 13.7). The n=210 tables were measured
+  before the fix and are probably 5-20% too high. The calculation and the
+  model/LP are not affected.
 
 ## 7. How we measured real traffic (and what went wrong first)
 
@@ -334,6 +395,23 @@ it."*
    about 120 s and about half of the iperf reports were lost. Not fixed; tests
    of 30 s or less are unaffected. A fix would read outputs while the test
    runs and/or pass iperf3 `-i 0` (no per-second reports).
+
+6. **ECMP hash polarization in our OVS setup.** OVS select groups pick a
+   bucket with dp_hash, and the hash basis defaults to 0, so every switch
+   computes the same hash. A switch after the first then makes the choice
+   the previous switch already fixed. Measured on the radix-16 fat tree
+   (`extra_scripts/check_hash_polarization.py`): every aggregation switch
+   sent 100% of its spine traffic on 1 of its 4 spine links (e.g.
+   [2983, 0, 0, 0]); with a per-switch basis, 25-32% each. The first fat-tree
+   rate search lost 30-65% even at 1/6 (same-pod pairs 100%, cross-pod 47%).
+   For Spraypoint the spray hop is unaffected (first hash), h=1 pointing too
+   (one next hop), but h>=2 pointing choices were fixed by the spray choice.
+   Fix: routing parameter `"per_switch_hash": true` (ECMP and Spraypoint,
+   off by default): each switch gets its own dp_hash basis over OpenFlow 1.5,
+   and the runner reads the groups back and stops if a basis is missing,
+   because OpenFlow 1.3/1.4 accept the setting but silently drop it. The
+   Spraypoint library is unchanged; its own OpenFlow 1.3 loader (`ovs.py`,
+   not used by the runner) would still be polarized.
 
 The final runs had 0 failed flows.
 
@@ -371,7 +449,10 @@ Results used here:
 - Rerun of the three n=210 settings (fixed code): `test-results/batch-20261129T192948058461Z-experiment-config.rng-rate-search-recheck/`
 - Duration check, 15 s and 30 s: `test-results/batch-20261129T202651297236Z-experiment-config.rng-rate-search-duration/`
 - Duration check, 300 s (partial): `test-results/batch-20261130T011559126034Z-experiment-config.rng-rate-search-duration-5min/`
-- Figure 11 p panel: `test-results/batch-20261129T212624155076Z-experiment-config.fig11-p/`
-- Figure 11 h panel: `test-results/batch-20261129T222405757485Z-experiment-config.fig11-h/`
-- Figure 11 n panel: `test-results/batch-20261129T232632407895Z-experiment-config.fig11-n/`
-- Figure 11 d panel: `test-results/batch-20261130T020315630016Z-experiment-config.fig11-d/`
+- Figure 11 (before the fix) p panel: `test-results/batch-20261129T212624155076Z-experiment-config.fig11-p/`
+- Figure 11 (before the fix) h panel: `test-results/batch-20261129T222405757485Z-experiment-config.fig11-h/`
+- Figure 11 (before the fix) n panel: `test-results/batch-20261129T232632407895Z-experiment-config.fig11-n/`
+- Figure 11 (before the fix) d panel: `test-results/batch-20261130T020315630016Z-experiment-config.fig11-d/`
+- Fat tree before the fix (polarized): `test-results/batch-20261130T180013021383Z-experiment-config.fattree-rate-search/`
+- Fat tree and RNG n=500 with per-switch hash: `test-results/batch-20261130T200059443040Z-experiment-config.per-switch-hash/`
+- Figure 11, all 13 points with per-switch hash (the plotted values): `test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash/`

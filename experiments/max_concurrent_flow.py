@@ -66,6 +66,7 @@ from routing.spraypoint import (
     DEFAULT_PARAMETERS,
     fabric_from_topology,
     load_protocol,
+    protocol_parameters,
 )
 
 from . import oversubscription_model
@@ -314,7 +315,10 @@ def analyze(topology, routing, matchings=10, seed=1, traffic="permutation",
         from spraypoint.levels import check_loop_free, compute_levels
 
         params = SpraypointParams(
-            **{**DEFAULT_PARAMETERS, **(routing.get("parameters") or {})}
+            **{
+                **DEFAULT_PARAMETERS,
+                **protocol_parameters(routing.get("parameters")),
+            }
         )
         fabric = fabric_from_topology(topology)
         levels = {}

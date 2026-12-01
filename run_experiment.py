@@ -351,15 +351,30 @@ def normalize_run_config(config, location):
             f"{location}.routing.name must be one of: "
             + ", ".join(ROUTING_METHODS)
         )
+    # Optional keys (e.g. per_switch_hash) are accepted but only appear in
+    # the normalized parameters when given, so existing results keep their shape.
+    optional_routing_parameters = getattr(
+        ROUTING_METHODS[routing_name], "OPTIONAL_PARAMETERS", ()
+    )
     routing_parameters = require_mapping(
         routing_config.get("parameters", {}),
         f"{location}.routing.parameters",
-        default_routing_parameters(routing_name),
+        {
+            *default_routing_parameters(routing_name),
+            *optional_routing_parameters,
+        },
     )
     routing_parameters = {
         **default_routing_parameters(routing_name),
         **routing_parameters,
     }
+    if "per_switch_hash" in routing_parameters and not isinstance(
+        routing_parameters["per_switch_hash"], bool
+    ):
+        raise ValueError(
+            f"{location}.routing.parameters.per_switch_hash must be true or "
+            "false"
+        )
     if routing_name == "Spraypoint":
         for parameter in ("p", "h"):
             value = routing_parameters[parameter]

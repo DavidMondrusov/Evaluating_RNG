@@ -33,6 +33,7 @@ from routing.spraypoint import (
     DEFAULT_PARAMETERS,
     fabric_from_topology,
     load_protocol,
+    protocol_parameters,
 )
 
 
@@ -130,7 +131,9 @@ def analyze(topology, parameters=None):
             "Spraypoint path length analysis needs at least two ToR switches"
         )
 
-    params = SpraypointParams(**{**DEFAULT_PARAMETERS, **(parameters or {})})
+    params = SpraypointParams(
+        **{**DEFAULT_PARAMETERS, **protocol_parameters(parameters)}
+    )
 
     pairs = 0
     unreachable_pairs = 0
