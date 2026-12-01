@@ -67,10 +67,33 @@ class AzurePodsetTests(unittest.TestCase):
         for switch in static_experiment._switch_table(topology):
             ratios[switch["layer"]].add(switch["oversubscription_ratio"])
 
-        self.assertEqual(ratios["edge"], {1.0})
+        self.assertEqual(ratios["edge"], {None})
         self.assertEqual(ratios["aggregation"], {1.0})
         self.assertAlmostEqual(topology.graph["podset_oversubscription"], 4.8)
         self.assertEqual(topology.graph["hosts_per_leaf"], 8)
+
+    def test_fabric_ratio_does_not_depend_on_servers_per_tor(self):
+        fewer_hosts = azure_clos.build_topology(
+            servers_per_tor=2, tier1_per_pod=2, inter_podset_links=1
+        )
+        more_hosts = azure_clos.build_topology(
+            servers_per_tor=8, tier1_per_pod=2, inter_podset_links=1
+        )
+
+        fewer_result = static_experiment.analyze(fewer_hosts)
+        more_result = static_experiment.analyze(more_hosts)
+
+        self.assertEqual(
+            fewer_result["maximum_oversubscription_ratio"],
+            more_result["maximum_oversubscription_ratio"],
+        )
+        self.assertEqual(
+            fewer_result["maximum_oversubscription_ratio"], 1.0
+        )
+        self.assertNotEqual(
+            fewer_result["podset_oversubscription"],
+            more_result["podset_oversubscription"],
+        )
 
     def test_published_scale_counts(self):
         topology = azure_clos.build_topology(

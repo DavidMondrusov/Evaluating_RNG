@@ -239,7 +239,7 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertEqual(result["switch_count"], 2)
         self.assertEqual(
             [switch["oversubscription_ratio"] for switch in result["switches"]],
-            [4, 4],
+            [None, 4],
         )
 
     def test_oversubscription_run_writes_csv(self):
@@ -273,7 +273,9 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertEqual(
             {row["single_path_oversubscription_ratio"] for row in pairs}, {2.0}
         )
-        self.assertEqual(result["maximum_oversubscription_ratio"], 1.0)
+        self.assertIsNone(result["maximum_oversubscription_ratio"])
+        self.assertIsNone(result["max_oversubscription_switch"])
+        self.assertEqual(result["switch_count"], 4)
 
     def test_static_analysis_samples_pairs_deterministically(self):
         topology = leaf_spine.build_topology(

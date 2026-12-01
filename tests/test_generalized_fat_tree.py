@@ -91,7 +91,7 @@ class GeneralizedFatTreeTests(unittest.TestCase):
         ratios = collections.defaultdict(set)
         for switch in static_experiment._switch_table(topology):
             ratios[switch["layer"]].add(switch["oversubscription_ratio"])
-        self.assertEqual(ratios["edge"], {1.0})
+        self.assertEqual(ratios["edge"], {None})
         self.assertEqual(ratios["aggregation"], {3.0})
 
     def test_static_analysis_reports_one_path_per_tor_uplink(self):

@@ -42,17 +42,16 @@ Expected: Static topology analysis  (exact, deterministic)
   tor_count                      12         24         12
   switch_count                   12         40         16
   link_count                     54         448        78
-  maximum_oversubscription_ratio 3.0        3.0        1.0
+  maximum_oversubscription_ratio null       3.0        1.0
   podset_oversubscription        null       null       2.0
   edge_disjoint_paths           3/3/3      8/8/8      2/2/2   (min/med/max)
   pair_capacity_mbps            10.0       80.0       20.0
   shortest_path_hops            1..4       2..4       2..5
 
-  RNG max ratio is the r = 3 design (host 10 Mbps, fabric 3.333 Mbps over d=3).
-  FAT is 1:1 at the ToR and 3:1 at aggregation, so the per-switch maximum is 3.0
-  and the product is 3:1. AZ is 1:1 at both switch tiers; its 2:1 podset cut is
-  in podset_oversubscription because the per-switch ratio cannot see a
-  spine-to-spine link.
+  RNG has no transit tier, so there is no fabric-facing downstream/upstream
+  ratio. FAT is 3:1 at aggregation, and AZ is 1:1 at Tier1; its 2:1 podset cut
+  remains in podset_oversubscription because the per-switch ratio cannot see
+  a spine-to-spine link.
 
 Expected: Static failure test (one fabric link, seed 1)
 

@@ -49,8 +49,10 @@ No Mininet, no traffic. Files: `oversubscription.csv`, `tor-pairs.csv`.
 Primary result:
 
 - `results.json.experiments[i].maximum_oversubscription_ratio` — the largest
-  per-switch downstream/upstream ratio. This is a per-switch access ratio, not
-  the end-to-end ratio for a ToR pair.
+  fabric-facing downstream/upstream ratio over transit switches. Access
+  switches without downstream fabric links are excluded, so this is
+  independent of host count. It is not the end-to-end ratio for a ToR pair;
+  it can be `null` when the topology has no transit tier to compare.
 - `pair_analysis.edge_disjoint_paths.{min,median,mean,max}` — path diversity per
   ToR pair; this is the natural static comparison to the paper's Fig. 12.
 - `pair_analysis.pair_capacity_mbps.{min,median,mean}` — aggregate max-flow

@@ -29,8 +29,8 @@ run from that config in one combined folder,
 (configuration, topology, software, and measurements) and
 `traffic-matrix.xml`, plus files produced by its selected experiment
 (`iperf.csv` and `iperf.log` for performance tests, or
-`oversubscription.csv` for ratio analysis). The results directory is created
-automatically when the runner is started.
+`oversubscription.csv` for transit-tier fabric ratio analysis). The results
+directory is created automatically when the runner is started.
 
 ### Running the quick JSON smoke test
 
@@ -222,13 +222,18 @@ three tests are reported as skipped, so the normal suite stays safe and fast.
 
 `Static topology analysis` needs no Mininet, no root, and no traffic pattern:
 it reads only the topology, so it is safe to run before any long build. It
-writes `oversubscription.csv` (per-switch downstream/upstream capacity and
-ratio) and `tor-pairs.csv` (per ToR pair), and reports in `results.json`:
+writes `oversubscription.csv` (per-switch fabric-facing capacity and ratio;
+access-switch ratios are blank) and `tor-pairs.csv` (per ToR pair), and
+reports in `results.json`:
 
-* `maximum_oversubscription_ratio` plus the switch that has it. For a Clos the
-  ratio at each switch is downstream link capacity divided by upstream link
-  capacity (1:1 uses 10 Mbps at every layer; 4:1 uses 10 Mbps host links,
-  2.5 Mbps edge uplinks, and 0.625 Mbps aggregation uplinks).
+* `maximum_oversubscription_ratio` plus the switch that has it. This compares
+  fabric-facing downstream capacity with fabric-facing upstream capacity at
+  transit switches; access switches with host-facing downlinks are excluded.
+  It is independent of host count. `podset_oversubscription`, when present,
+  remains a separate cut metric and can depend on server count.
+  Do not use this maximum for RNG: its flat fabric has no transit tiers with
+  distinct downstream and upstream fabric-facing capacities, so the metric is
+  inapplicable.
 * per ToR pair: the number of edge-disjoint paths (Menger), the shortest-path
   hop count, the aggregate pair capacity (max flow over the real link
   capacities), and the weakest and strongest single-path bottleneck.

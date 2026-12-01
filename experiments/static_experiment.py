@@ -3,7 +3,7 @@
 Everything here depends only on the topology, so it runs without root and
 without a network build. It answers, before spending minutes on net.build():
 
-* per-switch downstream/upstream oversubscription, and the maximum
+* per-transit-switch fabric-facing downstream/upstream ratio, and the maximum
 * ToR-pair path diversity: edge-disjoint path count, shortest-path hops,
   aggregate (max-flow) pair capacity, and per-path bottleneck
 * the implied single-path worst case: a ToR's full offered rate divided by
@@ -72,7 +72,7 @@ def _host_links(topology):
 
 
 def _switch_table(topology):
-    """Downstream/upstream capacity per non-spine switch."""
+    """Fabric-facing downstream/upstream capacity per non-spine switch."""
     switches = []
     for node, node_attributes in topology.nodes(data=True):
         if node_attributes.get("type") != "switch":
@@ -92,6 +92,10 @@ def _switch_table(topology):
         for source, target, link_attributes in topology.edges(
             node, data=True
         ):
+            neighbour = target if source == node else source
+            if _is_host(topology, neighbour):
+                continue
+
             link_type = link_attributes.get("type")
             capacity = _capacity_mbps(link_attributes, source, target)
             if link_type == downstream_type:
@@ -99,9 +103,9 @@ def _switch_table(topology):
             elif link_type == upstream_type:
                 upstream_capacity += capacity
 
-        if downstream_capacity <= 0 or upstream_capacity <= 0:
+        if downstream_capacity > 0 and upstream_capacity <= 0:
             raise ValueError(
-                f"Switch {node!r} is missing downstream or upstream links"
+                f"Switch {node!r} is missing upstream fabric links"
             )
 
         switches.append(
@@ -112,6 +116,8 @@ def _switch_table(topology):
                 "upstream_capacity_mbps": upstream_capacity,
                 "oversubscription_ratio": (
                     downstream_capacity / upstream_capacity
+                    if downstream_capacity > 0
+                    else None
                 ),
             }
         )
@@ -308,15 +314,31 @@ def analyze(
     worst_pair = min(pairs, key=_pair_rank) if pairs else None
     best_pair = max(pairs, key=_pair_rank) if pairs else None
     maximum_ratio = max(
-        switch["oversubscription_ratio"] for switch in switches
+        (
+            switch["oversubscription_ratio"]
+            for switch in switches
+            if switch["oversubscription_ratio"] is not None
+        ),
+        default=None,
+    )
+    max_oversubscription_switch = (
+        next(
+            str(switch["node"])
+            for switch in switches
+            if switch["oversubscription_ratio"] == maximum_ratio
+        )
+        if maximum_ratio is not None
+        else None
     )
     public_switches = [
         {**switch, "node": str(switch["node"])} for switch in switches
     ]
     return {
         "ratio_definition": (
-            "sum of downstream link capacities divided by sum of upstream "
-            "link capacities for each edge and aggregation switch"
+            "sum of fabric-facing downstream link capacities divided by "
+            "sum of fabric-facing upstream link capacities for each transit "
+            "switch; access switches without downstream fabric links have "
+            "no ratio"
         ),
         "capacity_unit": "Mbps",
         # Spine-to-spine cut a podset fabric records on its graph; the
@@ -325,11 +347,7 @@ def analyze(
             "podset_oversubscription"
         ),
         "maximum_oversubscription_ratio": maximum_ratio,
-        "max_oversubscription_switch": next(
-            str(switch["node"])
-            for switch in switches
-            if switch["oversubscription_ratio"] == maximum_ratio
-        ),
+        "max_oversubscription_switch": max_oversubscription_switch,
         "switch_count": len(switches),
         "switches": public_switches,
         "topology_summary": _topology_summary(topology, graph, tor_offer),
