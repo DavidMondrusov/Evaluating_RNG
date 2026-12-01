@@ -10,7 +10,6 @@ import fnss
 
 import failures
 import summarize_failures
-from experiments import iperf
 from experiments.iperf import source_ports
 from run_experiment import load_config, normalize_run_config
 from topologies import generalized_fat_tree
@@ -20,7 +19,7 @@ def switches(topology):
     return {n for n, a in topology.nodes(data=True) if a["type"] == "switch"}
 
 
-def flow(flow_id, source, destination, rate, failed=False, connect_failed=False):
+def flow(flow_id, source, destination, rate, failed=False):
     return {
         "flow_id": flow_id,
         "source_host": source,
@@ -28,7 +27,6 @@ def flow(flow_id, source, destination, rate, failed=False, connect_failed=False)
         "offered_mbps": 1.0,
         "server_received_rate": rate,
         "flow_failed": failed,
-        "connect_failed": connect_failed,
     }
 
 
@@ -118,20 +116,7 @@ class TopologyTests(unittest.TestCase):
         self.assertFalse(any(remaining.has_edge(u, v) for u, v in links))
 
 
-class CompareTests(unittest.TestCase):
-    def test_flow_classes(self):
-        intact = flow(1, "h1", "h2", 1.0)
-        self.assertEqual(failures.flow_class(intact, flow(1, "h1", "h2", 1.0), set()), "unaffected")
-        self.assertEqual(failures.flow_class(intact, flow(1, "h1", "h2", 0.5), set()), "degraded")
-        self.assertEqual(failures.flow_class(intact, flow(1, "h1", "h2", 0.0, True), set()), "fabric_dead")
-        self.assertEqual(
-            failures.flow_class(intact, flow(1, "h1", "h2", 0.0, True, connect_failed=True), set()),
-            "connect_failed",
-        )
-        self.assertEqual(failures.flow_class(intact, flow(1, "h1", "h2", 0.0, True), {"h2"}), "endpoint_lost")
-        dead = flow(1, "h1", "h2", 0.0, True)
-        self.assertEqual(failures.flow_class(dead, dead, set()), "failed_intact")
-
+class SourcePortTests(unittest.TestCase):
     def test_source_ports_depend_only_on_seed(self):
         ports = source_ports(range(1, 101), seed=7)
         self.assertEqual(ports, source_ports(range(1, 101), seed=7))
@@ -139,21 +124,11 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(len(set(ports.values())), 100)
         self.assertTrue(all(port < 32768 for port in ports.values()))
 
-    def test_compare_flows_writes_rows_and_counts(self):
-        phases = {
-            "intact": [flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)],
-            "stale": [flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 1.0)],
-            "rerouted": [flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)],
-        }
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "flows.csv"
-            counts = failures.compare_flows(phases, set(), path)
-            rows = list(csv.DictReader(path.open()))
-        self.assertEqual(counts, {"stale": {"fabric_dead": 1, "unaffected": 1}, "rerouted": {"unaffected": 2}})
-        self.assertEqual([row["stale_class"] for row in rows], ["fabric_dead", "unaffected"])
-
 
 class SummarizeTests(unittest.TestCase):
+    def test_a_run_is_measured_before_the_failure_and_after_rerouting(self):
+        self.assertEqual(failures.PHASES, ("intact", "rerouted"))
+
     def summarize(self, phases, lost=frozenset()):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "summary.csv"
@@ -169,29 +144,27 @@ class SummarizeTests(unittest.TestCase):
         rows = self.summarize(
             {
                 "intact": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
-                "stale": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 0.5)),
-                "rerouted": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
+                "rerouted": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 0.5)),
             }
         )
-        self.assertEqual([row["phase"] for row in rows], ["intact", "stale", "rerouted"])
-        stale = rows[1]
-        self.assertEqual(stale["flow_count"], 2)
-        self.assertEqual(stale["failed_flow_count"], 1)
-        self.assertEqual(stale["offered_mbps"], 2.0)
-        self.assertEqual(stale["delivered_mbps"], 0.5)
-        self.assertEqual(stale["delivered_fraction_of_intact"], 0.25)
-        self.assertEqual(rows[2]["delivered_fraction_of_intact"], 1.0)
+        self.assertEqual([row["phase"] for row in rows], ["intact", "rerouted"])
+        self.assertEqual(rows[0]["delivered_fraction_of_intact"], 1.0)
+        rerouted = rows[1]
+        self.assertEqual(rerouted["flow_count"], 2)
+        self.assertEqual(rerouted["failed_flow_count"], 1)
+        self.assertEqual(rerouted["offered_mbps"], 2.0)
+        self.assertEqual(rerouted["delivered_mbps"], 0.5)
+        self.assertEqual(rerouted["delivered_fraction_of_intact"], 0.25)
 
     def test_attached_totals_leave_out_flows_of_lost_hosts(self):
         rows = self.summarize(
             {
                 "intact": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
-                "stale": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 1.0)),
                 "rerouted": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 1.0)),
             },
             lost={"h2"},
         )
-        rerouted = rows[2]
+        rerouted = rows[1]
         self.assertEqual(rerouted["delivered_fraction_of_intact"], 0.5)
         self.assertEqual(rerouted["attached_flow_count"], 1)
         self.assertEqual(rerouted["attached_failed_flow_count"], 0)
@@ -216,32 +189,28 @@ class SummarizeTests(unittest.TestCase):
                 }
             ]
 
-        rows = self.summarize(
-            {"intact": sweep(20.0, 40.0), "stale": sweep(5.0, 0.0), "rerouted": sweep(20.0, 30.0)}
-        )
+        rows = self.summarize({"intact": sweep(20.0, 40.0), "rerouted": sweep(5.0, 0.0)})
         fractions = {
             (row["phase"], row["active_fraction"]): row["delivered_fraction_of_intact"]
             for row in rows
         }
-        self.assertEqual(fractions["stale", 0.5], 0.25)
-        self.assertEqual(fractions["stale", 1.0], 0.0)
-        self.assertEqual(fractions["rerouted", 1.0], 0.75)
+        self.assertEqual(fractions["intact", 1.0], 1.0)
+        self.assertEqual(fractions["rerouted", 0.5], 0.25)
+        self.assertEqual(fractions["rerouted", 1.0], 0.0)
         self.assertNotIn("attached_flow_count", rows[0])
 
     def test_no_fraction_when_nothing_was_delivered_while_intact(self):
         dead = self.probe(flow(1, "h1", "h2", 0.0, True))
-        rows = self.summarize({"intact": dead, "stale": dead, "rerouted": dead})
+        rows = self.summarize({"intact": dead, "rerouted": dead})
         self.assertIsNone(rows[1]["delivered_fraction_of_intact"])
 
     def test_experiment_without_traffic_gets_no_rows(self):
         static = [{"name": "Static topology analysis"}]
-        self.assertEqual(
-            self.summarize({"intact": static, "stale": static, "rerouted": static}), []
-        )
+        self.assertEqual(self.summarize({"intact": static, "rerouted": static}), [])
 
 
 class SeedSummaryTests(unittest.TestCase):
-    def write_run(self, batch, name, topology, seed, stale_fraction, failed):
+    def write_run(self, batch, name, topology, seed, rerouted_fraction, failed):
         """Write the results.json of a failure run with one load sweep."""
         rows = [
             {
@@ -250,10 +219,10 @@ class SeedSummaryTests(unittest.TestCase):
                 "active_fraction": 1.0,
                 "phase": phase,
                 "flow_count": 24,
-                "failed_flow_count": failed if phase == "stale" else 0,
+                "failed_flow_count": failed if phase == "rerouted" else 0,
                 "delivered_fraction_of_intact": fraction,
             }
-            for phase, fraction in (("intact", 1.0), ("stale", stale_fraction))
+            for phase, fraction in (("intact", 1.0), ("rerouted", rerouted_fraction))
         ]
         result = {
             "topology": {"name": topology, "parameters": {"tors": 12}},
@@ -277,8 +246,8 @@ class SeedSummaryTests(unittest.TestCase):
             written = list(csv.DictReader((batch / "failure-seeds.csv").open()))
         self.assertEqual(skipped, ["04-unfinished"])
         self.assertEqual(len(written), len(rows))
-        stale = {row["topology"]: row for row in rows if row["phase"] == "stale"}
-        fat_tree = stale["Clos fat-tree"]
+        rerouted = {row["topology"]: row for row in rows if row["phase"] == "rerouted"}
+        fat_tree = rerouted["Clos fat-tree"]
         self.assertEqual(fat_tree["runs"], 2)
         self.assertEqual(fat_tree["failure_seeds"], "1 2")
         self.assertEqual(fat_tree["failure_size"], "fraction 0.1")
@@ -287,7 +256,7 @@ class SeedSummaryTests(unittest.TestCase):
         self.assertEqual(fat_tree["delivered_fraction_of_intact_max"], 0.6)
         self.assertAlmostEqual(fat_tree["failed_flow_share_mean"], 0.375)
         self.assertIsNone(fat_tree["attached_delivered_fraction_of_intact_mean"])
-        self.assertEqual(stale["RNG random graph"]["runs"], 1)
+        self.assertEqual(rerouted["RNG random graph"]["runs"], 1)
 
     def test_example_config_is_valid(self):
         runs = load_config(
@@ -295,71 +264,6 @@ class SeedSummaryTests(unittest.TestCase):
         )
         self.assertEqual([run["failure"]["seed"] for run in runs], [1, 2, 3, 1, 2, 3])
         self.assertTrue(all(run["failure"]["fraction"] == 0.1 for run in runs))
-
-
-class ConnectFailedTests(unittest.TestCase):
-    # The JSON result that an iperf3 client prints when it did not get as far
-    # as sending traffic (shortened). iperf3 says what went wrong only on the
-    # line after it.
-    NO_TRAFFIC = '{"start": {"connected": [], "version": "iperf 3.9"}, "intervals": [], "end": {}}\n'
-
-    def probe_result(self, client_output):
-        """Run one flow whose iperf3 client prints `client_output` and fails."""
-
-        class Process:
-            def __init__(self, output, returncode=0, running=False):
-                self.output = output
-                self.returncode = returncode
-                self.running = running
-
-            def communicate(self, timeout=None):
-                return self.output, None
-
-            def poll(self):
-                return None if self.running else self.returncode
-
-            def send_signal(self, _signal):
-                self.running = False
-
-        class Host:
-            def IP(self):
-                return "10.0.0.2"
-
-            def popen(self, command, **_kwargs):
-                if command[:2] == ["iperf3", "-s"]:
-                    return Process("server output", running=True)
-                if command[0] == "iperf3":
-                    return Process(client_output, returncode=1)
-                return Process("1 packets transmitted, 0 received, 100% packet loss\n")
-
-        class Network:
-            def get(self, _name):
-                return Host()
-
-        flows = {1: ("source", "destination", 1.0)}
-        host_names = {"source": "h1", "destination": "h2"}
-        with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8") as log_file:
-            measured = iperf.run_flows_concurrently(
-                Network(), flows, host_names, 5, log_file, {1: {"avg_rtt_ms": 1.0}}
-            )
-        return iperf._result(1, "source", "destination", host_names, 1.0, measured[1])
-
-    def test_failed_control_connection_is_connect_failed(self):
-        result = self.probe_result(
-            self.NO_TRAFFIC
-            + "iperf3: error - unable to send control message: Bad file descriptor\n"
-        )
-        self.assertTrue(result["flow_failed"])
-        self.assertTrue(result["connect_failed"])
-
-    def test_unopened_udp_stream_is_not_connect_failed(self):
-        result = self.probe_result(
-            self.NO_TRAFFIC
-            + "iperf3: error - unable to read from stream socket: "
-            "Resource temporarily unavailable\n"
-        )
-        self.assertTrue(result["flow_failed"])
-        self.assertFalse(result["connect_failed"])
 
 
 class ConfigTests(unittest.TestCase):

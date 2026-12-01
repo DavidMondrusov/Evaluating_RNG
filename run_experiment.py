@@ -687,8 +687,8 @@ def normalize_failure(failure, topology_name, routing_name, experiments, locatio
         ):
             raise ValueError(
                 f"{location}: set \"concurrent\": true on the UDP per-flow "
-                "probe. Without it, the first flow that loses its path stops "
-                "the probe."
+                "probe. Without it, the probe stops at the first flow that "
+                "fails, for example a flow whose host lost its switch."
             )
     return {"mode": mode, **size, "seed": seed}
 
@@ -1264,10 +1264,9 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                 topology, failed_switches, failed_links
             )
             for phase in failures.PHASES:
-                if net is not None and phase == "stale":
+                if net is not None and phase == "rerouted":
                     with status.phase("failure apply", links=len(failed_links)):
                         failures.apply(net, topology, failed_links)
-                if net is not None and phase == "rerouted":
                     with status.phase(
                         "routing reconfigure", name=config["routing"]["name"]
                     ):
@@ -1282,21 +1281,6 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                     summary["phases"][phase],
                     phase_dir,
                     topology if phase == "intact" else remaining,
-                )
-            summary["failure"]["flow_classes"] = {}
-            for index, intact in enumerate(summary["phases"]["intact"], start=1):
-                if "flows" not in intact:
-                    continue
-                csv_name = f"failure-flows-{index}.csv"
-                summary["failure"]["flow_classes"][csv_name] = (
-                    failures.compare_flows(
-                        {
-                            phase: summary["phases"][phase][index - 1]["flows"]
-                            for phase in failures.PHASES
-                        },
-                        lost,
-                        run_dir / csv_name,
-                    )
                 )
             summary["failure"]["summary"] = failures.summarize(
                 summary["phases"], lost, run_dir / "failure-summary.csv"

@@ -25,11 +25,6 @@ class IperfResultError(RuntimeError):
     """Raised when iperf3 did not produce usable result counters."""
 
 
-# iperf3 prints this on a line after its JSON result when its TCP control
-# connection never reached the server. The JSON result then holds no error.
-CONNECT_FAILED = "unable to send control message: Bad file descriptor"
-
-
 def _read_output(process, timeout):
     try:
         stdout, _ = process.communicate(timeout=timeout)
@@ -503,17 +498,6 @@ def run_flows_concurrently(
             )
         if status:
             status.note(f"clients started ({len(clients)})")
-        # TODO: make this wait faster. The clients are read one after
-        # another, and a client that never exits is stopped only after
-        # duration_seconds + 15 seconds, so every such client adds that long
-        # to the run. In failure runs with selection_method=dp_hash, up to 2
-        # of 24 clients never exited. With selection_method=hash and a field
-        # list, none did: the slowest ones were waiting for a UDP stream to
-        # open, and iperf3 gives up on that after 30 seconds.
-        # Do not use one deadline for all clients unless their output is read
-        # while waiting. A finished client whose output is larger than the
-        # pipe buffer stays alive until it is read, so that deadline would
-        # stop it too.
         for flow_id in flows:
             try:
                 client_output = _read_output(
@@ -585,10 +569,6 @@ def run_flows_concurrently(
             failure_reason = failure_reason or (
                 f"iperf3 client exited with status {client_exit_code}"
             )
-        if failure_reason is not None and CONNECT_FAILED in client_output:
-            # The reason so far comes from the JSON result, which does not
-            # mention the failed control connection. Add iperf3's message.
-            failure_reason = f"{failure_reason}; {CONNECT_FAILED}"
         if failure_reason is not None:
             log_file.write(
                 f"--- Flow {flow_id} measurement failure ---\n"
@@ -629,7 +609,6 @@ COLUMNS = (
     "server_received_rate",
     "client_reported_rate",
     "flow_failed",
-    "connect_failed",
     *(
         f"{phase}_ping_{metric}"
         for phase in ("idle", "loaded")
@@ -656,11 +635,6 @@ def _result(flow_id, source, destination, host_names, demand_mbps, measured):
         "server_received_rate": server_rate,
         "client_reported_rate": client_rate,
         "flow_failed": failure_reason is not None,
-        # The TCP control connection of iperf3 never reached the server, so no
-        # UDP traffic was sent at all.
-        "connect_failed": (
-            failure_reason is not None and CONNECT_FAILED in failure_reason
-        ),
         "idle_latency": idle_latency,
         "loaded_latency": loaded_latency,
     }

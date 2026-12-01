@@ -1,14 +1,12 @@
 """Failure injection for experiment runs.
 
-A run with a failure configured measures its experiments three times on the
-same network: before the failure (intact), right after it while every switch
-still uses its old routes (stale), and after routing has been recomputed
-around the failure (rerouted).
+A run with a failure configured measures its experiments twice on the same
+network: before the failure (intact), and after the failure once routing has
+been recomputed around it (rerouted).
 """
 
 import csv
 import random
-from collections import Counter
 
 # Topology and routing combinations whose recovery after a failure we model.
 # ECMP recomputes shortest paths, as BGP data center fabrics do (RFC 7938).
@@ -19,10 +17,7 @@ SUPPORTED = {
     ("RNG random graph", "Spraypoint"),
 }
 MODES = ("node", "link")
-PHASES = ("intact", "stale", "rerouted")
-# A flow that still delivers traffic, but less than this fraction of its
-# intact rate, is counted as degraded.
-DEGRADED_FRACTION = 0.9
+PHASES = ("intact", "rerouted")
 
 
 def _of_type(topology, kind):
@@ -106,63 +101,6 @@ def apply(net, topology, failed_links):
 
 def _rate(flow):
     return 0.0 if flow["flow_failed"] else float(flow["server_received_rate"] or 0.0)
-
-
-def flow_class(intact, failed, lost):
-    """Describe how a failure changed one flow.
-
-    `intact` and `failed` are the flow's results before and after the failure,
-    and `lost` holds the Mininet names of hosts that lost their switch.
-    """
-    if _rate(intact) <= 0:
-        return "failed_intact"
-    if intact["source_host"] in lost or intact["destination_host"] in lost:
-        return "endpoint_lost"
-    after = _rate(failed)
-    if after <= 0:
-        # iperf3's TCP control connection takes its own path. If that path is
-        # down, iperf3 sends no test traffic for the flow at all.
-        return "connect_failed" if failed.get("connect_failed") else "fabric_dead"
-    if after < DEGRADED_FRACTION * _rate(intact):
-        return "degraded"
-    return "unaffected"
-
-
-def compare_flows(phase_flows, lost, csv_path):
-    """Write each flow's rate and class in every phase to a CSV file.
-
-    `phase_flows` maps each phase name to that phase's per-flow results.
-    Returns, for the stale and rerouted phases, how many flows fell into each
-    class.
-    """
-    by_id = {
-        phase: {flow["flow_id"]: flow for flow in flows}
-        for phase, flows in phase_flows.items()
-    }
-    counts = {phase: Counter() for phase in PHASES[1:]}
-    columns = ["flow_id", "source_host", "destination_host", "offered_mbps"]
-    for phase in PHASES:
-        columns.append(f"{phase}_mbps")
-        if phase != "intact":
-            columns.append(f"{phase}_class")
-    with open(csv_path, "w", newline="", encoding="utf-8") as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=columns)
-        writer.writeheader()
-        for flow_id, intact in sorted(by_id["intact"].items()):
-            row = {
-                "flow_id": flow_id,
-                "source_host": intact["source_host"],
-                "destination_host": intact["destination_host"],
-                "offered_mbps": intact["offered_mbps"],
-                "intact_mbps": _rate(intact),
-            }
-            for phase in PHASES[1:]:
-                failed = by_id[phase][flow_id]
-                row[f"{phase}_mbps"] = _rate(failed)
-                row[f"{phase}_class"] = flow_class(intact, failed, lost)
-                counts[phase][row[f"{phase}_class"]] += 1
-            writer.writerow(row)
-    return {phase: dict(counter) for phase, counter in counts.items()}
 
 
 SUMMARY_COLUMNS = (
