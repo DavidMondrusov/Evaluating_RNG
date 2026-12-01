@@ -13,6 +13,7 @@ import random
 # Spraypoint is a link-state protocol, so every router recomputes its routes
 # from the new topology (RNG paper).
 SUPPORTED = {
+    ("Azure Clos", "ECMP shortest path"),
     ("Clos fat-tree", "ECMP shortest path"),
     ("RNG random graph", "Spraypoint"),
 }

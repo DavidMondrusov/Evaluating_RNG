@@ -11,7 +11,7 @@ import fnss
 import failures
 import summarize_failures
 from experiments.iperf import source_ports
-from run_experiment import load_config, normalize_run_config
+from run_experiment import TOPOLOGIES, load_config, normalize_run_config
 from topologies import generalized_fat_tree
 
 
@@ -275,11 +275,27 @@ class ConfigTests(unittest.TestCase):
         config = normalize_run_config({"topology": {"name": "Clos fat-tree"}}, "test")
         self.assertIsNone(config["failure"])
 
+    def test_supported_pairs_are_accepted(self):
+        for topology, routing in sorted(failures.SUPPORTED):
+            config = run_config({"name": topology}, routing, {"mode": "link"})
+            self.assertEqual(config["failure"]["mode"], "link")
+
     def test_unsupported_pair_raises_not_implemented(self):
         with self.assertRaises(NotImplementedError):
-            run_config({"name": "Azure Clos"}, "ECMP shortest path", {"mode": "link"})
+            run_config({"name": "Leaf-spine Clos"}, "ECMP shortest path", {"mode": "link"})
         with self.assertRaises(NotImplementedError):
             run_config({"name": "Clos fat-tree"}, "Spraypoint", {"mode": "link"})
+
+    def test_failures_can_be_chosen_in_every_supported_topology(self):
+        for name in sorted({topology for topology, _ in failures.SUPPORTED}):
+            topology = TOPOLOGIES[name]["builder"](**TOPOLOGIES[name]["parameters"])
+            fabric = switches(topology)
+            _, links = failures.choose(topology, "link", 2, seed=1)
+            self.assertTrue(all(u in fabric and v in fabric for u, v in links))
+            nodes, _ = failures.choose(topology, "node", 1, seed=1)
+            self.assertTrue(set(nodes) <= fabric)
+            remaining = failures.surviving(topology, nodes, [])
+            self.assertFalse(set(failures.lost_hosts(topology, nodes)) & set(remaining))
 
     def test_invalid_values_are_rejected(self):
         for failure in (
