@@ -6,6 +6,7 @@ from pathlib import Path
 import fnss
 
 import failures
+from experiments import iperf
 from experiments.iperf import source_ports
 from run_experiment import normalize_run_config
 from topologies import generalized_fat_tree
@@ -129,6 +130,71 @@ class CompareTests(unittest.TestCase):
             rows = list(csv.DictReader(path.open()))
         self.assertEqual(counts, {"stale": {"fabric_dead": 1, "unaffected": 1}, "rerouted": {"unaffected": 2}})
         self.assertEqual([row["stale_class"] for row in rows], ["fabric_dead", "unaffected"])
+
+
+class ConnectFailedTests(unittest.TestCase):
+    # The JSON result that an iperf3 client prints when it did not get as far
+    # as sending traffic (shortened). iperf3 says what went wrong only on the
+    # line after it.
+    NO_TRAFFIC = '{"start": {"connected": [], "version": "iperf 3.9"}, "intervals": [], "end": {}}\n'
+
+    def probe_result(self, client_output):
+        """Run one flow whose iperf3 client prints `client_output` and fails."""
+
+        class Process:
+            def __init__(self, output, returncode=0, running=False):
+                self.output = output
+                self.returncode = returncode
+                self.running = running
+
+            def communicate(self, timeout=None):
+                return self.output, None
+
+            def poll(self):
+                return None if self.running else self.returncode
+
+            def send_signal(self, _signal):
+                self.running = False
+
+        class Host:
+            def IP(self):
+                return "10.0.0.2"
+
+            def popen(self, command, **_kwargs):
+                if command[:2] == ["iperf3", "-s"]:
+                    return Process("server output", running=True)
+                if command[0] == "iperf3":
+                    return Process(client_output, returncode=1)
+                return Process("1 packets transmitted, 0 received, 100% packet loss\n")
+
+        class Network:
+            def get(self, _name):
+                return Host()
+
+        flows = {1: ("source", "destination", 1.0)}
+        host_names = {"source": "h1", "destination": "h2"}
+        with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8") as log_file:
+            measured = iperf.run_flows_concurrently(
+                Network(), flows, host_names, 5, log_file, {1: {"avg_rtt_ms": 1.0}}
+            )
+        return iperf._result(1, "source", "destination", host_names, 1.0, measured[1])
+
+    def test_failed_control_connection_is_connect_failed(self):
+        result = self.probe_result(
+            self.NO_TRAFFIC
+            + "iperf3: error - unable to send control message: Bad file descriptor\n"
+        )
+        self.assertTrue(result["flow_failed"])
+        self.assertTrue(result["connect_failed"])
+
+    def test_unopened_udp_stream_is_not_connect_failed(self):
+        result = self.probe_result(
+            self.NO_TRAFFIC
+            + "iperf3: error - unable to read from stream socket: "
+            "Resource temporarily unavailable\n"
+        )
+        self.assertTrue(result["flow_failed"])
+        self.assertFalse(result["connect_failed"])
 
 
 class ConfigTests(unittest.TestCase):

@@ -25,6 +25,11 @@ class IperfResultError(RuntimeError):
     """Raised when iperf3 did not produce usable result counters."""
 
 
+# iperf3 prints this on a line after its JSON result when its TCP control
+# connection never reached the server. The JSON result then holds no error.
+CONNECT_FAILED = "unable to send control message: Bad file descriptor"
+
+
 def _read_output(process, timeout):
     try:
         stdout, _ = process.communicate(timeout=timeout)
@@ -580,6 +585,10 @@ def run_flows_concurrently(
             failure_reason = failure_reason or (
                 f"iperf3 client exited with status {client_exit_code}"
             )
+        if failure_reason is not None and CONNECT_FAILED in client_output:
+            # The reason so far comes from the JSON result, which does not
+            # mention the failed control connection. Add iperf3's message.
+            failure_reason = f"{failure_reason}; {CONNECT_FAILED}"
         if failure_reason is not None:
             log_file.write(
                 f"--- Flow {flow_id} measurement failure ---\n"
@@ -647,10 +656,10 @@ def _result(flow_id, source, destination, host_names, demand_mbps, measured):
         "server_received_rate": server_rate,
         "client_reported_rate": client_rate,
         "flow_failed": failure_reason is not None,
-        # iperf3 prints "unable to connect" when its TCP control connection
-        # never reached the server, so no UDP traffic was sent at all.
+        # The TCP control connection of iperf3 never reached the server, so no
+        # UDP traffic was sent at all.
         "connect_failed": (
-            failure_reason is not None and "unable to connect" in failure_reason
+            failure_reason is not None and CONNECT_FAILED in failure_reason
         ),
         "idle_latency": idle_latency,
         "loaded_latency": loaded_latency,
