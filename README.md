@@ -441,76 +441,88 @@ python3 -m unittest tests/test_rng_topology.py -v
 
 ### Failure modeling
 
-To see how a failure changes the results of the same experiments, add a
-`failure` block to a run in a JSON config:
+A `failure` block on a run in a JSON config measures the run's experiments
+twice on the same Mininet network: before a failure, and after the failure
+with the routes recomputed around it.
 
 ```json
-"failure": {"mode": "link", "count": 2, "seed": 1}
+"failure": {"mode": "link", "fraction": 0.1, "seed": 1}
 ```
 
-* `mode`: `"link"` takes down `count` links between two switches. `"node"`
-  takes down `count` switches, together with all of their links, including the
-  links to their hosts.
+* `mode`: `"link"` takes down links between two switches. `"node"` takes down
+  switches, together with all of their links, including the links to their
+  hosts.
+* `count` or `fraction` sets how many fail. `count` is a number of links or
+  switches and defaults to 1. `fraction` is a share of all links between
+  switches, or of all switches, rounded to a whole number and never less than
+  one. Use `fraction` to fail a comparable share in topologies of different
+  sizes.
 * `seed` decides which links or switches fail. The same seed on the same
   topology always fails the same ones.
 
-The run then measures every experiment three times on the same network:
+The two measurements are:
 
 1. `intact`: before the failure.
-2. `stale`: after the failure, while the switches still use their old routes.
-   Traffic sent toward a failed link or switch is lost.
-3. `rerouted`: after the routes are recomputed using only the links that still
-   work.
+2. `rerouted`: after the failure, with the routes recomputed using only the
+   links that still work.
 
-Each phase's files are saved in its own folder (`intact/`, `stale/`,
-`rerouted/`) inside the run's results folder. For the UDP per-flow probe,
-`failure-flows-<n>.csv` (`<n>` is the probe's position in the run's experiment
-list) shows each flow's rate in every phase, with one of these labels for the
-`stale` and `rerouted` phases:
+The run's results folder then holds:
 
-* `unaffected`: delivers at least 90% of its `intact` rate.
-* `degraded`: still delivers traffic, but less than 90% of its `intact` rate.
-* `fabric_dead`: both hosts still work, but no traffic gets through.
-* `connect_failed`: both hosts still work, but iperf3 could not set up the
-  test, because its TCP control connection was routed over a failed link. See
-  the caveat below.
-* `endpoint_lost`: the sending or receiving host was attached to a failed
-  switch. No topology can save such a flow, so compare topologies on
-  `fabric_dead`, not on this label.
-* `failed_intact`: the flow already failed before the failure.
+* `intact/` and `rerouted/`: each experiment's usual files for that
+  measurement.
+* `failure-summary.csv`: one row per experiment and measurement, and per
+  active fraction for the load sweep. Each row gives the number of flows, the
+  failed flows, the offered and delivered traffic, and the delivered traffic
+  as a fraction of `intact`. For the UDP per-flow probe, the `attached_`
+  columns count only the flows whose two hosts still have their switch; a flow
+  whose host was on a failed switch fails in any topology.
+* `results.json`: under `failure`, the failed switches and links (Mininet
+  names), the hosts that lost their switch, and the rows of
+  `failure-summary.csv`.
 
-`results.json` lists the failed switches and links (Mininet names), the hosts
-that lost their switch, and how many flows got each label.
+A flow counts as failed when iperf3 reports no result for it. After rerouting,
+that happens to flows whose host lost its switch. It can also happen when link
+queues are saturated: iperf3 opens each UDP stream with one packet, and reports
+nothing for the flow if that packet or the reply to it is dropped.
 
-Only two combinations are supported: `Clos fat-tree` with `ECMP shortest path`,
-and `RNG random graph` with `Spraypoint`. Any other combination stops with an
-error before Mininet starts. The UDP per-flow probe must use
-`"concurrent": true`.
+Restrictions:
 
-With `"per_switch_hash": true` in the routing parameters, running the same
-config twice gives the same `fabric_dead`, `connect_failed` and `endpoint_lost`
-flows. Each switch then chooses a flow's path from its IP addresses and UDP
-ports, and with `"concurrent": true` each flow's UDP source port is fixed by the
-traffic `seed`. Without `per_switch_hash`, a flow takes a different path in
-every run, so different flows fail.
+* The supported combinations are `Azure Clos` or `Clos fat-tree` with
+  `ECMP shortest path`, and `RNG random graph` with `Spraypoint`. Any other
+  combination stops with an error before Mininet starts.
+* The UDP per-flow probe must use `"concurrent": true`.
+* A run with a `failure` block cannot contain the `Static failure test` or the
+  `Failure sweep`, which remove failed links or switches of their own (see
+  "Failure tests" above).
 
-Caveats:
+For repeatable results, set `"per_switch_hash": true` in the routing
+parameters. Each switch then chooses a flow's path from its IP addresses and
+UDP ports. The UDP per-flow probe fixes each flow's UDP source port from the
+traffic `seed`, so a flow takes the same path in both measurements and in
+every run, unless the failure removed that path. The load sweep does not fix
+the source ports, so its flows can take different paths in the two
+measurements.
 
-* A `connect_failed` flow is not measured. iperf3 sets up each test over a TCP
-  control connection, which can be routed over different links than the UDP
-  test traffic. If that connection crosses a failed link, iperf3 sends no test
-  traffic, so the result does not show whether the flow's own path still works.
-* `degraded` and `unaffected` can swap between runs when links are saturated
-  before the failure. Flows that share a saturated link get a different share
-  of it in every run.
-
-To run the example, which fails links and switches in a fat-tree and in an RNG
-with 12 ToRs each (the same sizes as `experiment-config.failure-sweep.json`):
+To run the example, which fails links and a switch in a fat tree, an Azure
+Clos and an RNG:
 
 ```bash
 sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py \
   --config /home/rng/Evaluating_RNG/experiment-config.failure.json
 ```
+
+To average over several failures, give each failure seed its own run, as
+`experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
+the batch completes, combine the runs with:
+
+```bash
+python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+```
+
+It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
+that differ only in the failure seed, for one experiment, active fraction and
+measurement, and gives the seeds and the mean, lowest and highest delivered
+fraction and share of failed flows across them.
 
 ## Running large topologies
 
