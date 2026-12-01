@@ -45,12 +45,14 @@ def mininet_names(topology):
     return names
 
 
-def choose(topology, mode, count, seed):
+def choose(topology, mode, count=None, seed=1, fraction=None):
     """Randomly pick what fails, and return (failed switches, failed links).
 
     In node mode, `count` switches fail along with all of their links. In link
-    mode, `count` links between two switches fail. The same seed always picks
-    the same elements of the same topology.
+    mode, `count` links between two switches fail. Instead of `count`,
+    `fraction` gives the share of all switches or of all such links that
+    fails, rounded to a whole number and never less than one. The same seed
+    always picks the same elements of the same topology.
     """
     switches = _of_type(topology, "switch")
     if mode == "node":
@@ -61,6 +63,8 @@ def choose(topology, mode, count, seed):
             {_edge(u, v) for u, v in topology.edges() if u in fabric and v in fabric},
             key=str,
         )
+    if fraction is not None:
+        count = max(1, int(fraction * len(candidates) + 0.5))
     if count > len(candidates):
         raise ValueError(
             f"Cannot fail {count} {mode}s: the topology has only {len(candidates)}"

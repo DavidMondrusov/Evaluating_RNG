@@ -644,7 +644,9 @@ def normalize_run_config(config, location):
 
 
 def normalize_failure(failure, topology_name, routing_name, experiments, location):
-    failure = require_mapping(failure, location, {"mode", "count", "seed"})
+    failure = require_mapping(
+        failure, location, {"mode", "count", "fraction", "seed"}
+    )
     if (topology_name, routing_name) not in failures.SUPPORTED:
         supported = "; ".join(
             f"{topology} with {routing}"
@@ -657,9 +659,24 @@ def normalize_failure(failure, topology_name, routing_name, experiments, locatio
     mode = failure.get("mode")
     if mode not in failures.MODES:
         raise ValueError(f"{location}.mode must be \"node\" or \"link\"")
-    count = failure.get("count", 1)
-    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
-        raise ValueError(f"{location}.count must be a positive integer")
+    if "count" in failure and "fraction" in failure:
+        raise ValueError(f"{location}: give \"count\" or \"fraction\", not both")
+    if "fraction" in failure:
+        fraction = failure["fraction"]
+        if (
+            not isinstance(fraction, (int, float))
+            or isinstance(fraction, bool)
+            or not 0 < fraction <= 1
+        ):
+            raise ValueError(
+                f"{location}.fraction must be a number above 0 and at most 1"
+            )
+        size = {"fraction": float(fraction)}
+    else:
+        count = failure.get("count", 1)
+        if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+            raise ValueError(f"{location}.count must be a positive integer")
+        size = {"count": count}
     seed = failure.get("seed", 1)
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise ValueError(f"{location}.seed must be an integer")
@@ -673,7 +690,7 @@ def normalize_failure(failure, topology_name, routing_name, experiments, locatio
                 "probe. Without it, the first flow that loses its path stops "
                 "the probe."
             )
-    return {"mode": mode, "count": count, "seed": seed}
+    return {"mode": mode, **size, "seed": seed}
 
 
 def load_config(path):
@@ -1232,6 +1249,12 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
             }
             summary["failure"] = {
                 **config["failure"],
+                # With "fraction", this is the number that was chosen.
+                "count": len(
+                    failed_switches
+                    if config["failure"]["mode"] == "node"
+                    else failed_links
+                ),
                 "failed_switches": [names[node] for node in failed_switches],
                 "failed_links": [[names[u], names[v]] for u, v in failed_links],
                 "lost_hosts": sorted(lost),

@@ -74,6 +74,23 @@ class ChooseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             failures.choose(self.topology, "node", 1000, seed=1)
 
+    def test_fraction_is_a_share_of_the_candidates(self):
+        fabric = switches(self.topology)
+        fabric_links = [
+            (u, v) for u, v in self.topology.edges() if u in fabric and v in fabric
+        ]
+        _, links = failures.choose(self.topology, "link", fraction=0.25, seed=1)
+        self.assertEqual(len(links), round(0.25 * len(fabric_links)))
+        nodes, _ = failures.choose(self.topology, "node", fraction=0.5, seed=1)
+        self.assertEqual(len(nodes), round(0.5 * len(fabric)))
+        self.assertEqual(
+            links, failures.choose(self.topology, "link", fraction=0.25, seed=1)[1]
+        )
+
+    def test_fraction_fails_at_least_one(self):
+        _, links = failures.choose(self.topology, "link", fraction=0.0001, seed=1)
+        self.assertEqual(len(links), 1)
+
 
 class TopologyTests(unittest.TestCase):
     def setUp(self):
@@ -300,9 +317,23 @@ class ConfigTests(unittest.TestCase):
             run_config({"name": "Clos fat-tree"}, "Spraypoint", {"mode": "link"})
 
     def test_invalid_values_are_rejected(self):
-        for failure in ({"mode": "rack"}, {"mode": "link", "count": 0}, {"mode": "link", "seed": "x"}):
+        for failure in (
+            {"mode": "rack"},
+            {"mode": "link", "count": 0},
+            {"mode": "link", "seed": "x"},
+            {"mode": "link", "fraction": 0},
+            {"mode": "link", "fraction": 1.5},
+            {"mode": "link", "fraction": True},
+            {"mode": "link", "count": 1, "fraction": 0.1},
+        ):
             with self.assertRaises(ValueError):
                 run_config({"name": "Clos fat-tree"}, "ECMP shortest path", failure)
+
+    def test_fraction_replaces_count(self):
+        config = run_config(
+            {"name": "Clos fat-tree"}, "ECMP shortest path", {"mode": "link", "fraction": 0.05}
+        )
+        self.assertEqual(config["failure"], {"mode": "link", "fraction": 0.05, "seed": 1})
 
     def test_sequential_probe_is_rejected(self):
         with self.assertRaises(ValueError):
