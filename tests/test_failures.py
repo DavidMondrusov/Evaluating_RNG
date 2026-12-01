@@ -1,14 +1,18 @@
 import csv
+import io
+import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import fnss
 
 import failures
+import summarize_failures
 from experiments import iperf
 from experiments.iperf import source_ports
-from run_experiment import normalize_run_config
+from run_experiment import load_config, normalize_run_config
 from topologies import generalized_fat_tree
 
 
@@ -234,6 +238,63 @@ class SummarizeTests(unittest.TestCase):
         self.assertEqual(
             self.summarize({"intact": static, "stale": static, "rerouted": static}), []
         )
+
+
+class SeedSummaryTests(unittest.TestCase):
+    def write_run(self, batch, name, topology, seed, stale_fraction, failed):
+        """Write the results.json of a failure run with one load sweep."""
+        rows = [
+            {
+                "experiment_index": 1,
+                "experiment": "Load sweep",
+                "active_fraction": 1.0,
+                "phase": phase,
+                "flow_count": 24,
+                "failed_flow_count": failed if phase == "stale" else 0,
+                "delivered_fraction_of_intact": fraction,
+            }
+            for phase, fraction in (("intact", 1.0), ("stale", stale_fraction))
+        ]
+        result = {
+            "topology": {"name": topology, "parameters": {"tors": 12}},
+            "routing": {"name": "ECMP shortest path", "parameters": {}},
+            "traffic": {"name": "Matching host pairs", "seed": 1},
+            "failure": {"mode": "link", "fraction": 0.1, "count": 3, "seed": seed, "summary": rows},
+        }
+        (batch / name).mkdir()
+        (batch / name / "results.json").write_text(json.dumps(result))
+
+    def test_runs_that_differ_only_in_seed_are_combined(self):
+        with tempfile.TemporaryDirectory() as directory:
+            batch = Path(directory)
+            self.write_run(batch, "01-a", "Clos fat-tree", 1, 0.4, 12)
+            self.write_run(batch, "02-b", "Clos fat-tree", 2, 0.6, 6)
+            self.write_run(batch, "03-c", "RNG random graph", 1, 0.9, 0)
+            (batch / "04-unfinished").mkdir()
+            rows, skipped = summarize_failures.summarize(batch)
+            with redirect_stdout(io.StringIO()):
+                summarize_failures.main([str(batch)])
+            written = list(csv.DictReader((batch / "failure-seeds.csv").open()))
+        self.assertEqual(skipped, ["04-unfinished"])
+        self.assertEqual(len(written), len(rows))
+        stale = {row["topology"]: row for row in rows if row["phase"] == "stale"}
+        fat_tree = stale["Clos fat-tree"]
+        self.assertEqual(fat_tree["runs"], 2)
+        self.assertEqual(fat_tree["failure_seeds"], "1 2")
+        self.assertEqual(fat_tree["failure_size"], "fraction 0.1")
+        self.assertAlmostEqual(fat_tree["delivered_fraction_of_intact_mean"], 0.5)
+        self.assertEqual(fat_tree["delivered_fraction_of_intact_min"], 0.4)
+        self.assertEqual(fat_tree["delivered_fraction_of_intact_max"], 0.6)
+        self.assertAlmostEqual(fat_tree["failed_flow_share_mean"], 0.375)
+        self.assertIsNone(fat_tree["attached_delivered_fraction_of_intact_mean"])
+        self.assertEqual(stale["RNG random graph"]["runs"], 1)
+
+    def test_example_config_is_valid(self):
+        runs = load_config(
+            Path(__file__).resolve().parent.parent / "experiment-config.failure-seeds.json"
+        )
+        self.assertEqual([run["failure"]["seed"] for run in runs], [1, 2, 3, 1, 2, 3])
+        self.assertTrue(all(run["failure"]["fraction"] == 0.1 for run in runs))
 
 
 class ConnectFailedTests(unittest.TestCase):

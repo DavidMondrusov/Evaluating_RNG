@@ -1,0 +1,155 @@
+"""Combine the failure runs of one batch that differ only in the failure seed.
+
+A run with a ``failure`` block writes its traffic totals per phase to
+``results.json`` (see ``failures.summarize``). This script reads every run in
+one batch folder, groups the runs that have the same topology, routing,
+traffic and failure size, and writes ``failure-seeds.csv`` into that folder:
+
+    python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+
+Each row covers one group, experiment, active fraction and phase. It lists the
+seeds and gives the mean, lowest and highest value across them of:
+
+* ``delivered_fraction_of_intact``: the traffic delivered, as a fraction of
+  what the same run delivered before the failure,
+* ``failed_flow_share``: the failed flows divided by all flows,
+* ``attached_delivered_fraction_of_intact``: like the first value, but
+  counting only flows whose hosts still have their switch (UDP per-flow probe
+  only).
+"""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+
+GROUP_COLUMNS = (
+    "topology",
+    "topology_parameters",
+    "routing",
+    "routing_parameters",
+    "traffic",
+    "traffic_seed",
+    "failure_mode",
+    "failure_size",
+    "experiment_index",
+    "experiment",
+    "active_fraction",
+    "phase",
+)
+METRICS = (
+    "delivered_fraction_of_intact",
+    "failed_flow_share",
+    "attached_delivered_fraction_of_intact",
+)
+COLUMNS = (
+    *GROUP_COLUMNS,
+    "runs",
+    "failure_seeds",
+    *(
+        f"{metric}_{statistic}"
+        for metric in METRICS
+        for statistic in ("mean", "min", "max")
+    ),
+)
+
+
+def _compact(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def _run_rows(result):
+    """Yield (group, failure seed, metric values) for each row of one run."""
+    failure = result["failure"]
+    size = (
+        f"fraction {failure['fraction']}"
+        if "fraction" in failure
+        else f"count {failure['count']}"
+    )
+    run = (
+        result["topology"]["name"],
+        _compact(result["topology"]["parameters"]),
+        result["routing"]["name"],
+        _compact(result["routing"]["parameters"]),
+        result["traffic"]["name"],
+        result["traffic"]["seed"],
+        failure["mode"],
+        size,
+    )
+    for row in failure["summary"]:
+        group = (
+            *run,
+            row["experiment_index"],
+            row["experiment"],
+            row["active_fraction"],
+            row["phase"],
+        )
+        yield group, failure["seed"], {
+            "delivered_fraction_of_intact": row["delivered_fraction_of_intact"],
+            "failed_flow_share": (
+                row["failed_flow_count"] / row["flow_count"]
+                if row["flow_count"]
+                else None
+            ),
+            "attached_delivered_fraction_of_intact": row.get(
+                "attached_delivered_fraction_of_intact"
+            ),
+        }
+
+
+def summarize(batch_dir):
+    """Return (rows for failure-seeds.csv, names of the runs left out).
+
+    A run is left out if it has no failure summary, for example because it
+    had no ``failure`` block or did not finish.
+    """
+    groups = {}
+    skipped = []
+    for run_dir in sorted(p for p in Path(batch_dir).iterdir() if p.is_dir()):
+        results_path = run_dir / "results.json"
+        result = (
+            json.loads(results_path.read_text(encoding="utf-8"))
+            if results_path.exists()
+            else {}
+        )
+        if "summary" not in (result.get("failure") or {}):
+            skipped.append(run_dir.name)
+            continue
+        for group, seed, values in _run_rows(result):
+            groups.setdefault(group, []).append((seed, values))
+    rows = []
+    for group, runs in groups.items():
+        row = {
+            **dict(zip(GROUP_COLUMNS, group)),
+            "runs": len(runs),
+            "failure_seeds": " ".join(str(seed) for seed, _ in sorted(runs, key=lambda run: run[0])),
+        }
+        for metric in METRICS:
+            values = [v[metric] for _, v in runs if v[metric] is not None]
+            row[f"{metric}_mean"] = sum(values) / len(values) if values else None
+            row[f"{metric}_min"] = min(values) if values else None
+            row[f"{metric}_max"] = max(values) if values else None
+        rows.append(row)
+    return rows, skipped
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Combine failure runs that differ only in the failure seed."
+    )
+    parser.add_argument("batch_dir", type=Path, help="Batch folder in test-results/")
+    args = parser.parse_args(argv)
+    rows, skipped = summarize(args.batch_dir)
+    output_path = args.batch_dir / "failure-seeds.csv"
+    with output_path.open("w", newline="", encoding="utf-8") as csv_file:
+        writer = csv.DictWriter(csv_file, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Wrote {len(rows)} rows to {output_path}")
+    if skipped:
+        print("Left out, because they have no failure summary: " + ", ".join(skipped))
+
+
+if __name__ == "__main__":
+    main()
