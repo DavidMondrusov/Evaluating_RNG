@@ -487,13 +487,22 @@ and `RNG random graph` with `Spraypoint`. Any other combination stops with an
 error before Mininet starts. The UDP per-flow probe must use
 `"concurrent": true`.
 
-Caveat: running the same config twice gives the same `fabric_dead` flows (TODO: this is not yet true! OVS in the way we are configuring it still hashes nondeterministically between paths (from Linux hashing randomness), so we need to figure out a way to get it to hash deterministically for this to actually hold), but
-the `connect_failed` flows can differ. With `"concurrent": true`, each flow's
-UDP traffic uses a fixed source port chosen from the traffic `seed`, so it
-takes the same path in every run. iperf3 also opens a TCP control connection
-for each flow, and that connection always uses a random port, so its path
-changes between runs. iperf3 has no option to fix that port. Treat
-`connect_failed` counts as noisy, and repeat a run to see how much they vary.
+With `"per_switch_hash": true` in the routing parameters, running the same
+config twice gives the same `fabric_dead`, `connect_failed` and `endpoint_lost`
+flows. Each switch then chooses a flow's path from its IP addresses and UDP
+ports, and with `"concurrent": true` each flow's UDP source port is fixed by the
+traffic `seed`. Without `per_switch_hash`, a flow takes a different path in
+every run, so different flows fail.
+
+Caveats:
+
+* A `connect_failed` flow is not measured. iperf3 sets up each test over a TCP
+  control connection, which can be routed over different links than the UDP
+  test traffic. If that connection crosses a failed link, iperf3 sends no test
+  traffic, so the result does not show whether the flow's own path still works.
+* `degraded` and `unaffected` can swap between runs when links are saturated
+  before the failure. Flows that share a saturated link get a different share
+  of it in every run.
 
 To run the example, which fails links and switches in a fat-tree and in an RNG
 with 12 ToRs each (the same sizes as `experiment-config.failure-sweep.json`):
