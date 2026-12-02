@@ -327,6 +327,24 @@ class SeedSummaryTests(unittest.TestCase):
         self.assertIsNone(fat_tree["minimum_flow_rate_fraction_mean"])
         self.assertEqual(rerouted["RNG random graph"]["runs"], 1)
 
+    def test_a_measurement_without_flows_is_left_out(self):
+        with tempfile.TemporaryDirectory() as directory:
+            batch = Path(directory)
+            self.write_run(batch, "01-a", "Clos fat-tree", 1, 40.0, 0)
+            self.write_run(batch, "02-hub-failed", "Clos fat-tree", 2, 0.0, 0)
+            path = batch / "02-hub-failed" / "results.json"
+            result = json.loads(path.read_text())
+            result["failure"]["summary"][1].update(
+                flow_count=0, packet_loss_percent=None, packet_loss_change=None
+            )
+            path.write_text(json.dumps(result))
+            rows, _ = summarize_failures.summarize(batch)
+        by_phase = {row["phase"]: row for row in rows}
+        self.assertEqual(by_phase["intact"]["runs"], 2)
+        self.assertEqual(by_phase["rerouted"]["runs"], 1)
+        self.assertEqual(by_phase["rerouted"]["failure_seeds"], "1")
+        self.assertEqual(by_phase["rerouted"]["packet_loss_percent_mean"], 40.0)
+
     def test_runs_with_different_traffic_are_not_combined(self):
         with tempfile.TemporaryDirectory() as directory:
             batch = Path(directory)

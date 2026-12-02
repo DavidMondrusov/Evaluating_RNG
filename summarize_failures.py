@@ -91,6 +91,10 @@ def _run_rows(result):
     )
     experiments = result["phases"]["intact"]
     for row in failure["summary"]:
+        if not row["flow_count"]:
+            # No flow is left to measure. This happens in the Hub pattern
+            # when the failed switch is the hub.
+            continue
         group = (
             *run,
             row["experiment_index"],

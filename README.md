@@ -536,7 +536,9 @@ sudo python3 summarize_failures.py test-results/batch-...-experiment-config.fail
 It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
 that differ only in the failure seed, for one experiment, active fraction and
 measurement, and gives the seeds and the mean, lowest and highest packet
-loss, change in packet loss and share of failed flows across them.
+loss, change in packet loss and share of failed flows across them. A
+measurement in which no flow is left is not counted. That happens in the Hub
+pattern when the failed switch is the hub.
 
 ## Running large topologies
 
