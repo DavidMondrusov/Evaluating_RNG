@@ -6,6 +6,8 @@ Run from the repo root:  python3 -m unittest tests/test_generalized_fat_tree.py 
 import collections
 import unittest
 
+import networkx
+
 from experiments import static_experiment
 from run_experiment import TOPOLOGIES, normalize_run_config
 from topologies import generalized_fat_tree
@@ -55,6 +57,35 @@ class GeneralizedFatTreeTests(unittest.TestCase):
         self.assertEqual(topology.graph["host_mode"], "server")
         self.assertEqual(topology.graph["capacity_unit"], "Mbps")
 
+    def test_matched_radix_eight_sizes_are_connected_and_regular(self):
+        for tors in (
+            12, 24, 36, 48, 60, 72, 96, 120, 144, 180,
+            216, 264, 312, 360, 408, 456, 504, 552, 600, 648,
+        ):
+            with self.subTest(tors=tors):
+                topology = generalized_fat_tree.build_topology(
+                    radix=8, tors=tors
+                )
+                switches = [
+                    node
+                    for node, attributes in topology.nodes(data=True)
+                    if attributes["type"] == "switch"
+                ]
+                switch_graph = topology.subgraph(switches)
+                spines = [
+                    node
+                    for node in switches
+                    if topology.nodes[node]["layer"] == "core"
+                ]
+
+                self.assertTrue(networkx.is_connected(switch_graph))
+                self.assertEqual(
+                    {topology.degree(node) for node in switches}, {8}
+                )
+                self.assertEqual(
+                    {topology.degree(node) for node in spines}, {8}
+                )
+
     def test_paper_instance_has_1760_switches(self):
         """radix 128 with 960 ToRs is the fabric the paper compares against."""
         topology = generalized_fat_tree.build_topology(radix=128, tors=960)
@@ -71,6 +102,7 @@ class GeneralizedFatTreeTests(unittest.TestCase):
         self.assertEqual(layers(topology)[("host", "leaf")], 61440)
         self.assertEqual(topology.number_of_edges(), 143360)
         self.assertEqual({topology.degree(node) for node in switches}, {128})
+        self.assertTrue(networkx.is_connected(topology.subgraph(switches)))
 
     def test_link_capacities_are_uniform_and_ratios_are_from_ports(self):
         topology = generalized_fat_tree.build_topology(

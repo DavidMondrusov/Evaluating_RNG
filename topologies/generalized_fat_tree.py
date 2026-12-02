@@ -129,9 +129,11 @@ def build_topology(
             f"spine{spine + 1}", type="switch", layer="core"
         )
     for agg_index in range(aggregation_count):
+        pod_index, agg_in_pod = divmod(agg_index, to_r_uplinks)
+        spine_offset = pod_index * spine_count // pods
         for offset in range(aggregation_uplinks):
             spine = (
-                agg_index * aggregation_uplinks + offset
+                spine_offset + agg_in_pod * aggregation_uplinks + offset
             ) % spine_count
             topology.add_edge(
                 f"agg{agg_index + 1}",

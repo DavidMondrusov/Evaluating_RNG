@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Matched topology-size presets (20 RNG, 20 Clos fat-tree, 20 Azure Clos). Static topology and path-length results are populated from the corresponding batches; RNG maximum_oversubscription_ratio remains null for a separate analysis.",
+  "description": "Matched topology-size presets (20 RNG, 20 Clos fat-tree, 20 Azure Clos). Static topology and path-length results are populated from the 2026-12-02 corrected batches.",
   "presets": [
     {
       "id": "RNG-01",
@@ -26,7 +26,7 @@
         "tor_count": 12,
         "total_switches": 12,
         "host_count": 48,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 66,
         "build_class": "light",
@@ -44,18 +44,62 @@
             "median": 3.0,
             "min": 3
           },
+          "pair_capacity_mbps": {
+            "max": 13.333331999999999,
+            "mean": 13.333331999999999,
+            "median": 13.333331999999999,
+            "min": 13.333331999999999
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 2.015151515151515,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 4.444444,
+            "mean": 4.444444,
+            "median": 4.444444,
+            "min": 4.444444
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 4.444444,
+            "mean": 4.444444,
+            "median": 4.444444,
+            "min": 4.444444
+          },
           "analyzed_pairs": 66,
           "total_pairs": 66,
           "sampled": false,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.00000030000003,
+            "destination": "1",
+            "edge_disjoint_paths": 3,
+            "pair_capacity_mbps": 13.333331999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 4.444444,
+            "single_path_capacity_min_mbps": 4.444444,
+            "single_path_oversubscription_ratio": 9.00000090000009,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.00000030000003,
+            "destination": "1",
+            "edge_disjoint_paths": 3,
+            "pair_capacity_mbps": 13.333331999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 4.444444,
+            "single_path_capacity_min_mbps": 4.444444,
+            "single_path_oversubscription_ratio": 9.00000090000009,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -134,7 +178,7 @@
         "tor_count": 24,
         "total_switches": 24,
         "host_count": 96,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 144,
         "build_class": "light",
@@ -152,18 +196,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 13.333332,
+            "mean": 13.333332,
+            "median": 13.333332,
+            "min": 13.333332
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 2.2890625,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 3.333333,
+            "mean": 3.333333,
+            "median": 3.333333,
+            "min": 3.333333
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 3.333333,
+            "mean": 3.333333,
+            "median": 3.333333,
+            "min": 3.333333
+          },
           "analyzed_pairs": 128,
           "total_pairs": 276,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000003000000297,
+            "destination": "2",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 13.333332,
+            "shortest_path_hops": 1,
+            "single_path_capacity_max_mbps": 3.333333,
+            "single_path_capacity_min_mbps": 3.333333,
+            "single_path_oversubscription_ratio": 12.000001200000119,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.0000003000000297,
+            "destination": "2",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 13.333332,
+            "shortest_path_hops": 1,
+            "single_path_capacity_max_mbps": 3.333333,
+            "single_path_capacity_min_mbps": 3.333333,
+            "single_path_oversubscription_ratio": 12.000001200000119,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -242,7 +330,7 @@
         "tor_count": 36,
         "total_switches": 36,
         "host_count": 144,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 252,
         "build_class": "light",
@@ -260,18 +348,62 @@
             "median": 6.0,
             "min": 6
           },
+          "pair_capacity_mbps": {
+            "max": 13.333332,
+            "mean": 13.333332,
+            "median": 13.333332,
+            "min": 13.333331999999997
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.1640625,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 2.222222,
+            "mean": 2.222222,
+            "median": 2.222222,
+            "min": 2.222222
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 2.222222,
+            "mean": 2.222222,
+            "median": 2.222222,
+            "min": 2.222222
+          },
           "analyzed_pairs": 128,
           "total_pairs": 630,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000003000000297,
+            "destination": "2",
+            "edge_disjoint_paths": 6,
+            "pair_capacity_mbps": 13.333332,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 2.222222,
+            "single_path_capacity_min_mbps": 2.222222,
+            "single_path_oversubscription_ratio": 18.00000180000018,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.0000003000000306,
+            "destination": "32",
+            "edge_disjoint_paths": 6,
+            "pair_capacity_mbps": 13.333331999999997,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 2.222222,
+            "single_path_capacity_min_mbps": 2.222222,
+            "single_path_oversubscription_ratio": 18.00000180000018,
+            "source": "8",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -350,7 +482,7 @@
         "tor_count": 48,
         "total_switches": 48,
         "host_count": 192,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 384,
         "build_class": "light",
@@ -368,18 +500,62 @@
             "median": 8.0,
             "min": 8
           },
+          "pair_capacity_mbps": {
+            "max": 13.333336000000001,
+            "mean": 13.333336,
+            "median": 13.333336,
+            "min": 13.333335999999997
+          },
           "shortest_path_hops": {
             "max": 3,
-            "mean": 2.046875,
+            "mean": 2.0234375,
             "median": 2.0,
             "min": 1
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 1.666667,
+            "mean": 1.666667,
+            "median": 1.666667,
+            "min": 1.666667
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 1.666667,
+            "mean": 1.666667,
+            "median": 1.666667,
+            "min": 1.666667
           },
           "analyzed_pairs": 128,
           "total_pairs": 1128,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.99999940000012,
+            "destination": "4",
+            "edge_disjoint_paths": 8,
+            "pair_capacity_mbps": 13.333336000000001,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 1.666667,
+            "single_path_capacity_min_mbps": 1.666667,
+            "single_path_oversubscription_ratio": 23.99999520000096,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999994000001204,
+            "destination": "45",
+            "edge_disjoint_paths": 8,
+            "pair_capacity_mbps": 13.333335999999997,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 1.666667,
+            "single_path_capacity_min_mbps": 1.666667,
+            "single_path_oversubscription_ratio": 23.99999520000096,
+            "source": "7",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -458,7 +634,7 @@
         "tor_count": 60,
         "total_switches": 60,
         "host_count": 240,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 540,
         "build_class": "light",
@@ -476,18 +652,62 @@
             "median": 10.0,
             "min": 10
           },
+          "pair_capacity_mbps": {
+            "max": 13.333329999999998,
+            "mean": 13.333329999999998,
+            "median": 13.333329999999998,
+            "min": 13.333329999999998
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 1.9140625,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 1.333333,
+            "mean": 1.333333,
+            "median": 1.333333,
+            "min": 1.333333
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 1.333333,
+            "mean": 1.333333,
+            "median": 1.333333,
+            "min": 1.333333
+          },
           "analyzed_pairs": 128,
           "total_pairs": 1770,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000007500001877,
+            "destination": "5",
+            "edge_disjoint_paths": 10,
+            "pair_capacity_mbps": 13.333329999999998,
+            "shortest_path_hops": 3,
+            "single_path_capacity_max_mbps": 1.333333,
+            "single_path_capacity_min_mbps": 1.333333,
+            "single_path_oversubscription_ratio": 30.00000750000187,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.0000007500001877,
+            "destination": "5",
+            "edge_disjoint_paths": 10,
+            "pair_capacity_mbps": 13.333329999999998,
+            "shortest_path_hops": 3,
+            "single_path_capacity_max_mbps": 1.333333,
+            "single_path_capacity_min_mbps": 1.333333,
+            "single_path_oversubscription_ratio": 30.00000750000187,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -566,7 +786,7 @@
         "tor_count": 72,
         "total_switches": 72,
         "host_count": 288,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 720,
         "build_class": "moderate",
@@ -584,18 +804,62 @@
             "median": 12.0,
             "min": 12
           },
+          "pair_capacity_mbps": {
+            "max": 13.333331999999999,
+            "mean": 13.333331999999997,
+            "median": 13.333331999999997,
+            "min": 13.333331999999995
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 1.8515625,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 1.111111,
+            "mean": 1.111111,
+            "median": 1.111111,
+            "min": 1.111111
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 1.111111,
+            "mean": 1.111111,
+            "median": 1.111111,
+            "min": 1.111111
+          },
           "analyzed_pairs": 128,
           "total_pairs": 2556,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.00000030000003,
+            "destination": "29",
+            "edge_disjoint_paths": 12,
+            "pair_capacity_mbps": 13.333331999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 1.111111,
+            "single_path_capacity_min_mbps": 1.111111,
+            "single_path_oversubscription_ratio": 36.00000360000036,
+            "source": "28",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.000000300000031,
+            "destination": "38",
+            "edge_disjoint_paths": 12,
+            "pair_capacity_mbps": 13.333331999999995,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 1.111111,
+            "single_path_capacity_min_mbps": 1.111111,
+            "single_path_oversubscription_ratio": 36.00000360000036,
+            "source": "6",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -669,7 +933,7 @@
         "tor_count": 96,
         "total_switches": 96,
         "host_count": 384,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1056,
         "build_class": "moderate",
@@ -687,18 +951,62 @@
             "median": 14.0,
             "min": 14
           },
+          "pair_capacity_mbps": {
+            "max": 13.333334000000006,
+            "mean": 13.333334000000002,
+            "median": 13.333334000000002,
+            "min": 13.333333999999999
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 1.8828125,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.952381,
+            "mean": 0.952381,
+            "median": 0.952381,
+            "min": 0.952381
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.952381,
+            "mean": 0.952381,
+            "median": 0.952381,
+            "min": 0.952381
+          },
           "analyzed_pairs": 128,
           "total_pairs": 4560,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.9999998500000062,
+            "destination": "43",
+            "edge_disjoint_paths": 14,
+            "pair_capacity_mbps": 13.333334000000006,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.952381,
+            "single_path_capacity_min_mbps": 0.952381,
+            "single_path_oversubscription_ratio": 41.9999979000001,
+            "source": "2",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999998500000076,
+            "destination": "7",
+            "edge_disjoint_paths": 14,
+            "pair_capacity_mbps": 13.333333999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.952381,
+            "single_path_capacity_min_mbps": 0.952381,
+            "single_path_oversubscription_ratio": 41.9999979000001,
+            "source": "1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -777,7 +1085,7 @@
         "tor_count": 120,
         "total_switches": 120,
         "host_count": 480,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1440,
         "build_class": "moderate",
@@ -795,18 +1103,62 @@
             "median": 16.0,
             "min": 16
           },
+          "pair_capacity_mbps": {
+            "max": 13.333327999999996,
+            "mean": 13.333327999999996,
+            "median": 13.333327999999996,
+            "min": 13.333327999999995
+          },
           "shortest_path_hops": {
             "max": 3,
-            "mean": 1.984375,
+            "mean": 1.9765625,
             "median": 2.0,
             "min": 1
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 0.833333,
+            "mean": 0.833333,
+            "median": 0.833333,
+            "min": 0.833333
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.833333,
+            "mean": 0.833333,
+            "median": 0.833333,
+            "min": 0.833333
           },
           "analyzed_pairs": 128,
           "total_pairs": 7140,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000012000004808,
+            "destination": "18",
+            "edge_disjoint_paths": 16,
+            "pair_capacity_mbps": 13.333327999999996,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.833333,
+            "single_path_capacity_min_mbps": 0.833333,
+            "single_path_oversubscription_ratio": 48.00001920000768,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.000001200000481,
+            "destination": "64",
+            "edge_disjoint_paths": 16,
+            "pair_capacity_mbps": 13.333327999999995,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.833333,
+            "single_path_capacity_min_mbps": 0.833333,
+            "single_path_oversubscription_ratio": 48.00001920000768,
+            "source": "38",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -885,7 +1237,7 @@
         "tor_count": 144,
         "total_switches": 144,
         "host_count": 576,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2016,
         "build_class": "heavy (mitigate.sh)",
@@ -903,18 +1255,62 @@
             "median": 20.0,
             "min": 20
           },
+          "pair_capacity_mbps": {
+            "max": 13.333340000000005,
+            "mean": 13.333340000000005,
+            "median": 13.333340000000005,
+            "min": 13.333339999999998
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 1.921875,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.666667,
+            "mean": 0.666667,
+            "median": 0.666667,
+            "min": 0.666667
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.666667,
+            "mean": 0.666667,
+            "median": 0.666667,
+            "min": 0.666667
+          },
           "analyzed_pairs": 128,
           "total_pairs": 10296,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.999998500000749,
+            "destination": "35",
+            "edge_disjoint_paths": 20,
+            "pair_capacity_mbps": 13.333340000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.666667,
+            "single_path_capacity_min_mbps": 0.666667,
+            "single_path_oversubscription_ratio": 59.999970000015,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999985000007503,
+            "destination": "113",
+            "edge_disjoint_paths": 20,
+            "pair_capacity_mbps": 13.333339999999998,
+            "shortest_path_hops": 1,
+            "single_path_capacity_max_mbps": 0.666667,
+            "single_path_capacity_min_mbps": 0.666667,
+            "single_path_oversubscription_ratio": 59.999970000015,
+            "source": "20",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -988,7 +1384,7 @@
         "tor_count": 180,
         "total_switches": 180,
         "host_count": 720,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2610,
         "build_class": "heavy (mitigate.sh)",
@@ -1006,18 +1402,62 @@
             "median": 21.0,
             "min": 21
           },
+          "pair_capacity_mbps": {
+            "max": 13.333341000000004,
+            "mean": 13.333341000000003,
+            "median": 13.333341000000003,
+            "min": 13.333340999999997
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 1.96875,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.634921,
+            "mean": 0.634921,
+            "median": 0.634921,
+            "min": 0.634921
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.634921,
+            "mean": 0.634921,
+            "median": 0.634921,
+            "min": 0.634921
+          },
           "analyzed_pairs": 128,
           "total_pairs": 16110,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.999998275000991,
+            "destination": "152",
+            "edge_disjoint_paths": 21,
+            "pair_capacity_mbps": 13.333341000000004,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.634921,
+            "single_path_capacity_min_mbps": 0.634921,
+            "single_path_oversubscription_ratio": 62.99996377502083,
+            "source": "99",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999982750009924,
+            "destination": "152",
+            "edge_disjoint_paths": 21,
+            "pair_capacity_mbps": 13.333340999999997,
+            "shortest_path_hops": 3,
+            "single_path_capacity_max_mbps": 0.634921,
+            "single_path_capacity_min_mbps": 0.634921,
+            "single_path_oversubscription_ratio": 62.99996377502083,
+            "source": "144",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1091,7 +1531,7 @@
         "tor_count": 216,
         "total_switches": 216,
         "host_count": 864,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 3132,
         "build_class": "heavy (mitigate.sh)",
@@ -1109,18 +1549,62 @@
             "median": 21.0,
             "min": 21
           },
+          "pair_capacity_mbps": {
+            "max": 13.333341000000004,
+            "mean": 13.333341000000003,
+            "median": 13.333341000000003,
+            "min": 13.333340999999999
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.046875,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.634921,
+            "mean": 0.634921,
+            "median": 0.634921,
+            "min": 0.634921
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.634921,
+            "mean": 0.634921,
+            "median": 0.634921,
+            "min": 0.634921
+          },
           "analyzed_pairs": 128,
           "total_pairs": 23220,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.999998275000991,
+            "destination": "165",
+            "edge_disjoint_paths": 21,
+            "pair_capacity_mbps": 13.333341000000004,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.634921,
+            "single_path_capacity_min_mbps": 0.634921,
+            "single_path_oversubscription_ratio": 62.99996377502083,
+            "source": "34",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.999998275000992,
+            "destination": "120",
+            "edge_disjoint_paths": 21,
+            "pair_capacity_mbps": 13.333340999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.634921,
+            "single_path_capacity_min_mbps": 0.634921,
+            "single_path_oversubscription_ratio": 62.99996377502083,
+            "source": "4",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1199,7 +1683,7 @@
         "tor_count": 264,
         "total_switches": 264,
         "host_count": 1056,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 3960,
         "build_class": "heavy (mitigate.sh)",
@@ -1217,18 +1701,62 @@
             "median": 22.0,
             "min": 22
           },
+          "pair_capacity_mbps": {
+            "max": 13.333342000000005,
+            "mean": 13.333342000000005,
+            "median": 13.333342000000005,
+            "min": 13.333342000000002
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.0390625,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.606061,
+            "mean": 0.606061,
+            "median": 0.606061,
+            "min": 0.606061
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.606061,
+            "mean": 0.606061,
+            "median": 0.606061,
+            "min": 0.606061
+          },
           "analyzed_pairs": 128,
           "total_pairs": 34716,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.9999980500012664,
+            "destination": "104",
+            "edge_disjoint_paths": 22,
+            "pair_capacity_mbps": 13.333342000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.606061,
+            "single_path_capacity_min_mbps": 0.606061,
+            "single_path_oversubscription_ratio": 65.99995710002788,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999980500012673,
+            "destination": "237",
+            "edge_disjoint_paths": 22,
+            "pair_capacity_mbps": 13.333342000000002,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.606061,
+            "single_path_capacity_min_mbps": 0.606061,
+            "single_path_oversubscription_ratio": 65.99995710002788,
+            "source": "129",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1307,7 +1835,7 @@
         "tor_count": 312,
         "total_switches": 312,
         "host_count": 1248,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 4680,
         "build_class": "heavy (mitigate.sh)",
@@ -1325,18 +1853,62 @@
             "median": 22.0,
             "min": 22
           },
+          "pair_capacity_mbps": {
+            "max": 13.333342000000005,
+            "mean": 13.333342000000005,
+            "median": 13.333342000000005,
+            "min": 13.333342000000005
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.1328125,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.606061,
+            "mean": 0.606061,
+            "median": 0.606061,
+            "min": 0.606061
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.606061,
+            "mean": 0.606061,
+            "median": 0.606061,
+            "min": 0.606061
+          },
           "analyzed_pairs": 128,
           "total_pairs": 48516,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.9999980500012664,
+            "destination": "139",
+            "edge_disjoint_paths": 22,
+            "pair_capacity_mbps": 13.333342000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.606061,
+            "single_path_capacity_min_mbps": 0.606061,
+            "single_path_oversubscription_ratio": 65.99995710002788,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999980500012664,
+            "destination": "139",
+            "edge_disjoint_paths": 22,
+            "pair_capacity_mbps": 13.333342000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.606061,
+            "single_path_capacity_min_mbps": 0.606061,
+            "single_path_oversubscription_ratio": 65.99995710002788,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1415,7 +1987,7 @@
         "tor_count": 360,
         "total_switches": 360,
         "host_count": 1440,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 5400,
         "build_class": "static only",
@@ -1433,18 +2005,62 @@
             "median": 22.0,
             "min": 22
           },
+          "pair_capacity_mbps": {
+            "max": 13.333342000000005,
+            "mean": 13.333342000000005,
+            "median": 13.333342000000005,
+            "min": 13.333342000000005
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.2421875,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.606061,
+            "mean": 0.606061,
+            "median": 0.606061,
+            "min": 0.606061
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.606061,
+            "mean": 0.606061,
+            "median": 0.606061,
+            "min": 0.606061
+          },
           "analyzed_pairs": 128,
           "total_pairs": 64620,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.9999980500012664,
+            "destination": "139",
+            "edge_disjoint_paths": 22,
+            "pair_capacity_mbps": 13.333342000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.606061,
+            "single_path_capacity_min_mbps": 0.606061,
+            "single_path_oversubscription_ratio": 65.99995710002788,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999980500012664,
+            "destination": "139",
+            "edge_disjoint_paths": 22,
+            "pair_capacity_mbps": 13.333342000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.606061,
+            "single_path_capacity_min_mbps": 0.606061,
+            "single_path_oversubscription_ratio": 65.99995710002788,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1523,7 +2139,7 @@
         "tor_count": 408,
         "total_switches": 408,
         "host_count": 1632,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 6324,
         "build_class": "static only",
@@ -1541,18 +2157,62 @@
             "median": 23.0,
             "min": 23
           },
+          "pair_capacity_mbps": {
+            "max": 13.333330000000005,
+            "mean": 13.333330000000005,
+            "median": 13.333330000000005,
+            "min": 13.333330000000004
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.171875,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.57971,
+            "mean": 0.57971,
+            "median": 0.57971,
+            "min": 0.57971
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.57971,
+            "mean": 0.57971,
+            "median": 0.57971,
+            "min": 0.57971
+          },
           "analyzed_pairs": 128,
           "total_pairs": 83028,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000007500001864,
+            "destination": "208",
+            "edge_disjoint_paths": 23,
+            "pair_capacity_mbps": 13.333330000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.57971,
+            "single_path_capacity_min_mbps": 0.57971,
+            "single_path_oversubscription_ratio": 69.00001725000432,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.000000750000187,
+            "destination": "261",
+            "edge_disjoint_paths": 23,
+            "pair_capacity_mbps": 13.333330000000004,
+            "shortest_path_hops": 3,
+            "single_path_capacity_max_mbps": 0.57971,
+            "single_path_capacity_min_mbps": 0.57971,
+            "single_path_oversubscription_ratio": 69.00001725000432,
+            "source": "56",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1631,7 +2291,7 @@
         "tor_count": 456,
         "total_switches": 456,
         "host_count": 1824,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 7068,
         "build_class": "static only",
@@ -1649,18 +2309,62 @@
             "median": 23.0,
             "min": 23
           },
+          "pair_capacity_mbps": {
+            "max": 13.333330000000005,
+            "mean": 13.333330000000005,
+            "median": 13.333330000000005,
+            "min": 13.333330000000004
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.2734375,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.57971,
+            "mean": 0.57971,
+            "median": 0.57971,
+            "min": 0.57971
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.57971,
+            "mean": 0.57971,
+            "median": 0.57971,
+            "min": 0.57971
+          },
           "analyzed_pairs": 128,
           "total_pairs": 103740,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000007500001864,
+            "destination": "277",
+            "edge_disjoint_paths": 23,
+            "pair_capacity_mbps": 13.333330000000005,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.57971,
+            "single_path_capacity_min_mbps": 0.57971,
+            "single_path_oversubscription_ratio": 69.00001725000432,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.000000750000187,
+            "destination": "450",
+            "edge_disjoint_paths": 23,
+            "pair_capacity_mbps": 13.333330000000004,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.57971,
+            "single_path_capacity_min_mbps": 0.57971,
+            "single_path_oversubscription_ratio": 69.00001725000432,
+            "source": "51",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1739,7 +2443,7 @@
         "tor_count": 504,
         "total_switches": 504,
         "host_count": 2016,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 7812,
         "build_class": "static only",
@@ -1757,18 +2461,62 @@
             "median": 23.0,
             "min": 23
           },
+          "pair_capacity_mbps": {
+            "max": 13.333330000000005,
+            "mean": 13.333330000000005,
+            "median": 13.333330000000005,
+            "min": 13.333330000000002
+          },
           "shortest_path_hops": {
             "max": 3,
-            "mean": 2.265625,
+            "mean": 2.2578125,
             "median": 2.0,
             "min": 1
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 0.57971,
+            "mean": 0.57971,
+            "median": 0.57971,
+            "min": 0.57971
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.57971,
+            "mean": 0.57971,
+            "median": 0.57971,
+            "min": 0.57971
           },
           "analyzed_pairs": 128,
           "total_pairs": 126756,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 3.0000007500001864,
+            "destination": "277",
+            "edge_disjoint_paths": 23,
+            "pair_capacity_mbps": 13.333330000000005,
+            "shortest_path_hops": 3,
+            "single_path_capacity_max_mbps": 0.57971,
+            "single_path_capacity_min_mbps": 0.57971,
+            "single_path_oversubscription_ratio": 69.00001725000432,
+            "source": "0",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 3.0000007500001873,
+            "destination": "498",
+            "edge_disjoint_paths": 23,
+            "pair_capacity_mbps": 13.333330000000002,
+            "shortest_path_hops": 3,
+            "single_path_capacity_max_mbps": 0.57971,
+            "single_path_capacity_min_mbps": 0.57971,
+            "single_path_oversubscription_ratio": 69.00001725000432,
+            "source": "317",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1847,7 +2595,7 @@
         "tor_count": 552,
         "total_switches": 552,
         "host_count": 2208,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 8832,
         "build_class": "static only",
@@ -1865,18 +2613,62 @@
             "median": 24.0,
             "min": 24
           },
+          "pair_capacity_mbps": {
+            "max": 13.333343999999999,
+            "mean": 13.333343999999995,
+            "median": 13.333343999999995,
+            "min": 13.333343999999993
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.2578125,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.555556,
+            "mean": 0.555556,
+            "median": 0.555556,
+            "min": 0.555556
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.555556,
+            "mean": 0.555556,
+            "median": 0.555556,
+            "min": 0.555556
+          },
           "analyzed_pairs": 128,
           "total_pairs": 152076,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.99999760000192,
+            "destination": "326",
+            "edge_disjoint_paths": 24,
+            "pair_capacity_mbps": 13.333343999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.555556,
+            "single_path_capacity_min_mbps": 0.555556,
+            "single_path_oversubscription_ratio": 71.99994240004608,
+            "source": "217",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999976000019215,
+            "destination": "524",
+            "edge_disjoint_paths": 24,
+            "pair_capacity_mbps": 13.333343999999993,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.555556,
+            "single_path_capacity_min_mbps": 0.555556,
+            "single_path_oversubscription_ratio": 71.99994240004608,
+            "source": "50",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -1955,7 +2747,7 @@
         "tor_count": 600,
         "total_switches": 600,
         "host_count": 2400,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 9600,
         "build_class": "static only",
@@ -1973,18 +2765,62 @@
             "median": 24.0,
             "min": 24
           },
+          "pair_capacity_mbps": {
+            "max": 13.333343999999997,
+            "mean": 13.333343999999995,
+            "median": 13.333343999999995,
+            "min": 13.333343999999993
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.28125,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.555556,
+            "mean": 0.555556,
+            "median": 0.555556,
+            "min": 0.555556
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.555556,
+            "mean": 0.555556,
+            "median": 0.555556,
+            "min": 0.555556
+          },
           "analyzed_pairs": 128,
           "total_pairs": 179700,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.9999976000019206,
+            "destination": "57",
+            "edge_disjoint_paths": 24,
+            "pair_capacity_mbps": 13.333343999999997,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.555556,
+            "single_path_capacity_min_mbps": 0.555556,
+            "single_path_oversubscription_ratio": 71.99994240004608,
+            "source": "13",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999976000019215,
+            "destination": "148",
+            "edge_disjoint_paths": 24,
+            "pair_capacity_mbps": 13.333343999999993,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.555556,
+            "single_path_capacity_min_mbps": 0.555556,
+            "single_path_oversubscription_ratio": 71.99994240004608,
+            "source": "11",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -2063,7 +2899,7 @@
         "tor_count": 648,
         "total_switches": 648,
         "host_count": 2592,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 10368,
         "build_class": "static only",
@@ -2081,18 +2917,62 @@
             "median": 24.0,
             "min": 24
           },
+          "pair_capacity_mbps": {
+            "max": 13.333343999999999,
+            "mean": 13.333343999999995,
+            "median": 13.333343999999995,
+            "min": 13.333343999999993
+          },
           "shortest_path_hops": {
             "max": 3,
             "mean": 2.3359375,
             "median": 2.0,
             "min": 1
           },
+          "single_path_capacity_min_mbps": {
+            "max": 0.555556,
+            "mean": 0.555556,
+            "median": 0.555556,
+            "min": 0.555556
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 0.555556,
+            "mean": 0.555556,
+            "median": 0.555556,
+            "min": 0.555556
+          },
           "analyzed_pairs": 128,
           "total_pairs": 209628,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 2.99999760000192,
+            "destination": "612",
+            "edge_disjoint_paths": 24,
+            "pair_capacity_mbps": 13.333343999999999,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.555556,
+            "single_path_capacity_min_mbps": 0.555556,
+            "single_path_oversubscription_ratio": 71.99994240004608,
+            "source": "368",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 2.9999976000019215,
+            "destination": "479",
+            "edge_disjoint_paths": 24,
+            "pair_capacity_mbps": 13.333343999999993,
+            "shortest_path_hops": 2,
+            "single_path_capacity_max_mbps": 0.555556,
+            "single_path_capacity_min_mbps": 0.555556,
+            "single_path_oversubscription_ratio": 71.99994240004608,
+            "source": "3",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": null,
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "Spraypoint",
@@ -2162,7 +3042,7 @@
         "tor_count": 12,
         "total_switches": 22,
         "host_count": 48,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 112,
         "build_class": "light",
@@ -2182,18 +3062,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 3.090909090909091,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 66,
           "total_pairs": 66,
           "sampled": false,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor10",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor10",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
@@ -2241,7 +3165,7 @@
         "tor_count": 24,
         "total_switches": 44,
         "host_count": 96,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 224,
         "build_class": "light",
@@ -2261,18 +3185,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 3.640625,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 276,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
@@ -2320,7 +3288,7 @@
         "tor_count": 36,
         "total_switches": 66,
         "host_count": 144,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 336,
         "build_class": "light",
@@ -2340,18 +3308,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 3.703125,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 630,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
@@ -2399,7 +3411,7 @@
         "tor_count": 48,
         "total_switches": 88,
         "host_count": 192,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 448,
         "build_class": "light",
@@ -2419,18 +3431,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 3.859375,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 1128,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor13",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor13",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
@@ -2478,7 +3534,7 @@
         "tor_count": 60,
         "total_switches": 110,
         "host_count": 240,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 560,
         "build_class": "light",
@@ -2498,18 +3554,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 4,
             "mean": 3.875,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 1770,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor14",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor14",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
@@ -2557,7 +3657,7 @@
         "tor_count": 72,
         "total_switches": 132,
         "host_count": 288,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 672,
         "build_class": "light",
@@ -2577,18 +3677,62 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 6,
-            "mean": 3.96875,
+            "max": 4,
+            "mean": 3.875,
             "median": 4.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 2556,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor16",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor16",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
@@ -2636,7 +3780,7 @@
         "tor_count": 96,
         "total_switches": 176,
         "host_count": 384,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 896,
         "build_class": "moderate",
@@ -2652,49 +3796,98 @@
         "pair_analysis": {
           "edge_disjoint_paths": {
             "max": 4,
-            "mean": 2.15625,
+            "mean": 4.0,
             "median": 4.0,
-            "min": 0
+            "min": 4
+          },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
           },
           "shortest_path_hops": {
-            "max": 4,
-            "mean": 3.7681159420289854,
-            "median": 4,
+            "max": 6,
+            "mean": 4.015625,
+            "median": 4.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 4560,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor21",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor21",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 9120,
-          "mean_hops": 3.7872340425531914,
+          "mean_hops": 4.021052631578947,
           "median_hops": 4.0,
-          "max_hops": 4,
+          "max_hops": 6,
           "pair_mean_hops": {
-            "max": 4,
-            "mean": 3.7872340425531914,
+            "max": 6,
+            "mean": 4.021052631578947,
             "median": 4.0,
             "min": 2
           },
-          "unreachable_pairs": 4608,
-          "unreachable_fraction": 0.5052631578947369,
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
           "hop_distribution": [
             {
-              "cumulative_fraction": 0.10638297872340426,
+              "cumulative_fraction": 0.05263157894736842,
               "hops": 2,
-              "path_fraction": 0.10638297872340426
+              "path_fraction": 0.05263157894736842
+            },
+            {
+              "cumulative_fraction": 0.9368421052631579,
+              "hops": 4,
+              "path_fraction": 0.8842105263157894
             },
             {
               "cumulative_fraction": 1.0,
-              "hops": 4,
-              "path_fraction": 0.8936170212765957
+              "hops": 6,
+              "path_fraction": 0.06315789473684211
             }
           ]
         }
@@ -2715,7 +3908,7 @@
         "tor_count": 120,
         "total_switches": 220,
         "host_count": 480,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1120,
         "build_class": "moderate",
@@ -2735,30 +3928,74 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 10,
-            "mean": 5.75,
-            "median": 6.0,
+            "max": 8,
+            "mean": 4.578125,
+            "median": 4.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 7140,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor115",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor115",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 14280,
-          "mean_hops": 5.529411764705882,
+          "mean_hops": 4.722689075630252,
           "median_hops": 4.0,
           "max_hops": 8,
           "pair_mean_hops": {
             "max": 8,
-            "mean": 5.529411764705882,
+            "mean": 4.722689075630252,
             "median": 4.0,
             "min": 2
           },
@@ -2771,14 +4008,19 @@
               "path_fraction": 0.04201680672268908
             },
             {
-              "cumulative_fraction": 0.5966386554621849,
+              "cumulative_fraction": 0.7478991596638656,
               "hops": 4,
-              "path_fraction": 0.5546218487394958
+              "path_fraction": 0.7058823529411765
+            },
+            {
+              "cumulative_fraction": 0.8487394957983193,
+              "hops": 6,
+              "path_fraction": 0.10084033613445378
             },
             {
               "cumulative_fraction": 1.0,
               "hops": 8,
-              "path_fraction": 0.40336134453781514
+              "path_fraction": 0.15126050420168066
             }
           ]
         }
@@ -2799,7 +4041,7 @@
         "tor_count": 144,
         "total_switches": 264,
         "host_count": 576,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1344,
         "build_class": "moderate",
@@ -2815,49 +4057,103 @@
         "pair_analysis": {
           "edge_disjoint_paths": {
             "max": 4,
-            "mean": 1.03125,
-            "median": 0.0,
-            "min": 0
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
           },
           "shortest_path_hops": {
-            "max": 4,
-            "mean": 3.757575757575758,
-            "median": 4,
+            "max": 8,
+            "mean": 5.265625,
+            "median": 4.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 10296,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor122",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor122",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 20592,
-          "mean_hops": 3.7872340425531914,
+          "mean_hops": 5.2727272727272725,
           "median_hops": 4.0,
-          "max_hops": 4,
+          "max_hops": 8,
           "pair_mean_hops": {
-            "max": 4,
-            "mean": 3.7872340425531914,
+            "max": 8,
+            "mean": 5.2727272727272725,
             "median": 4.0,
             "min": 2
           },
-          "unreachable_pairs": 13824,
-          "unreachable_fraction": 0.6713286713286714,
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
           "hop_distribution": [
             {
-              "cumulative_fraction": 0.10638297872340426,
+              "cumulative_fraction": 0.03496503496503497,
               "hops": 2,
-              "path_fraction": 0.10638297872340426
+              "path_fraction": 0.03496503496503497
+            },
+            {
+              "cumulative_fraction": 0.6223776223776224,
+              "hops": 4,
+              "path_fraction": 0.5874125874125874
+            },
+            {
+              "cumulative_fraction": 0.7062937062937064,
+              "hops": 6,
+              "path_fraction": 0.08391608391608392
             },
             {
               "cumulative_fraction": 1.0,
-              "hops": 4,
-              "path_fraction": 0.8936170212765957
+              "hops": 8,
+              "path_fraction": 0.2937062937062937
             }
           ]
         }
@@ -2878,7 +4174,7 @@
         "tor_count": 180,
         "total_switches": 330,
         "host_count": 720,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1680,
         "build_class": "heavy (mitigate.sh)",
@@ -2898,31 +4194,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 12,
-            "mean": 7.546875,
-            "median": 8.0,
+            "max": 10,
+            "mean": 5.921875,
+            "median": 5.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 16110,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor130",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor130",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 32220,
-          "mean_hops": 6.625698324022347,
-          "median_hops": 8.0,
-          "max_hops": 12,
+          "mean_hops": 5.888268156424581,
+          "median_hops": 6.0,
+          "max_hops": 10,
           "pair_mean_hops": {
-            "max": 12,
-            "mean": 6.625698324022347,
-            "median": 8.0,
+            "max": 10,
+            "mean": 5.888268156424581,
+            "median": 6.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -2934,19 +4274,24 @@
               "path_fraction": 0.027932960893854747
             },
             {
-              "cumulative_fraction": 0.46368715083798884,
+              "cumulative_fraction": 0.4972067039106145,
               "hops": 4,
-              "path_fraction": 0.43575418994413406
+              "path_fraction": 0.4692737430167598
             },
             {
-              "cumulative_fraction": 0.8659217877094972,
+              "cumulative_fraction": 0.5642458100558659,
+              "hops": 6,
+              "path_fraction": 0.0670391061452514
+            },
+            {
+              "cumulative_fraction": 0.9664804469273743,
               "hops": 8,
               "path_fraction": 0.4022346368715084
             },
             {
               "cumulative_fraction": 1.0,
-              "hops": 12,
-              "path_fraction": 0.1340782122905028
+              "hops": 10,
+              "path_fraction": 0.0335195530726257
             }
           ]
         }
@@ -2967,7 +4312,7 @@
         "tor_count": 216,
         "total_switches": 396,
         "host_count": 864,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2016,
         "build_class": "heavy (mitigate.sh)",
@@ -2987,30 +4332,74 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 18,
-            "mean": 10.40625,
-            "median": 12.0,
+            "max": 12,
+            "mean": 7.125,
+            "median": 8.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 23220,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor162",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor162",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 46440,
-          "mean_hops": 9.311627906976744,
+          "mean_hops": 6.855813953488372,
           "median_hops": 8.0,
-          "max_hops": 16,
+          "max_hops": 12,
           "pair_mean_hops": {
-            "max": 16,
-            "mean": 9.311627906976744,
+            "max": 12,
+            "mean": 6.855813953488372,
             "median": 8.0,
             "min": 2
           },
@@ -3023,24 +4412,29 @@
               "path_fraction": 0.023255813953488372
             },
             {
-              "cumulative_fraction": 0.3302325581395349,
+              "cumulative_fraction": 0.413953488372093,
               "hops": 4,
-              "path_fraction": 0.30697674418604654
+              "path_fraction": 0.39069767441860465
             },
             {
-              "cumulative_fraction": 0.5534883720930233,
+              "cumulative_fraction": 0.4697674418604651,
+              "hops": 6,
+              "path_fraction": 0.05581395348837209
+            },
+            {
+              "cumulative_fraction": 0.8046511627906976,
               "hops": 8,
-              "path_fraction": 0.22325581395348837
+              "path_fraction": 0.33488372093023255
             },
             {
-              "cumulative_fraction": 0.7767441860465116,
-              "hops": 12,
-              "path_fraction": 0.22325581395348837
+              "cumulative_fraction": 0.8604651162790697,
+              "hops": 10,
+              "path_fraction": 0.05581395348837209
             },
             {
               "cumulative_fraction": 1.0,
-              "hops": 16,
-              "path_fraction": 0.22325581395348837
+              "hops": 12,
+              "path_fraction": 0.13953488372093023
             }
           ]
         }
@@ -3061,7 +4455,7 @@
         "tor_count": 264,
         "total_switches": 484,
         "host_count": 1056,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2464,
         "build_class": "heavy (mitigate.sh)",
@@ -3081,31 +4475,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 20,
-            "mean": 11.953125,
-            "median": 12.0,
+            "max": 14,
+            "mean": 7.65625,
+            "median": 8.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 34716,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor193",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor193",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 69432,
-          "mean_hops": 11.262357414448669,
-          "median_hops": 12.0,
-          "max_hops": 20,
+          "mean_hops": 7.840304182509506,
+          "median_hops": 8.0,
+          "max_hops": 14,
           "pair_mean_hops": {
-            "max": 20,
-            "mean": 11.262357414448669,
-            "median": 12.0,
+            "max": 14,
+            "mean": 7.840304182509506,
+            "median": 8.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3117,29 +4555,34 @@
               "path_fraction": 0.019011406844106463
             },
             {
-              "cumulative_fraction": 0.26996197718631176,
+              "cumulative_fraction": 0.33840304182509506,
               "hops": 4,
-              "path_fraction": 0.2509505703422053
+              "path_fraction": 0.3193916349809886
             },
             {
-              "cumulative_fraction": 0.4524714828897338,
+              "cumulative_fraction": 0.3840304182509506,
+              "hops": 6,
+              "path_fraction": 0.045627376425855515
+            },
+            {
+              "cumulative_fraction": 0.6577946768060836,
               "hops": 8,
-              "path_fraction": 0.18250950570342206
+              "path_fraction": 0.2737642585551331
             },
             {
-              "cumulative_fraction": 0.6349809885931559,
+              "cumulative_fraction": 0.7034220532319391,
+              "hops": 10,
+              "path_fraction": 0.045627376425855515
+            },
+            {
+              "cumulative_fraction": 0.9771863117870722,
               "hops": 12,
-              "path_fraction": 0.18250950570342206
+              "path_fraction": 0.2737642585551331
             },
             {
-              "cumulative_fraction": 0.8174904942965779,
-              "hops": 16,
-              "path_fraction": 0.18250950570342206
-            },
-            {
-              "cumulative_fraction": 1.0,
-              "hops": 20,
-              "path_fraction": 0.18250950570342206
+              "cumulative_fraction": 0.9999999999999999,
+              "hops": 14,
+              "path_fraction": 0.022813688212927757
             }
           ]
         }
@@ -3160,7 +4603,7 @@
         "tor_count": 312,
         "total_switches": 572,
         "host_count": 1248,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2912,
         "build_class": "heavy (mitigate.sh)",
@@ -3180,31 +4623,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 26,
-            "mean": 13.5,
-            "median": 12.0,
+            "max": 16,
+            "mean": 9.03125,
+            "median": 8.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 48516,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 10,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 10,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 97032,
-          "mean_hops": 13.228295819935692,
-          "median_hops": 12.0,
-          "max_hops": 24,
+          "mean_hops": 9.061093247588424,
+          "median_hops": 8.0,
+          "max_hops": 16,
           "pair_mean_hops": {
-            "max": 24,
-            "mean": 13.228295819935692,
-            "median": 12.0,
+            "max": 16,
+            "mean": 9.061093247588424,
+            "median": 8.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3216,34 +4703,39 @@
               "path_fraction": 0.01607717041800643
             },
             {
-              "cumulative_fraction": 0.2282958199356913,
+              "cumulative_fraction": 0.2861736334405145,
               "hops": 4,
-              "path_fraction": 0.21221864951768488
+              "path_fraction": 0.27009646302250806
             },
             {
-              "cumulative_fraction": 0.38263665594855306,
+              "cumulative_fraction": 0.32475884244372993,
+              "hops": 6,
+              "path_fraction": 0.03858520900321544
+            },
+            {
+              "cumulative_fraction": 0.5562700964630225,
               "hops": 8,
-              "path_fraction": 0.15434083601286175
+              "path_fraction": 0.2315112540192926
             },
             {
-              "cumulative_fraction": 0.5369774919614148,
+              "cumulative_fraction": 0.594855305466238,
+              "hops": 10,
+              "path_fraction": 0.03858520900321544
+            },
+            {
+              "cumulative_fraction": 0.8263665594855306,
               "hops": 12,
-              "path_fraction": 0.15434083601286175
+              "path_fraction": 0.2315112540192926
             },
             {
-              "cumulative_fraction": 0.6913183279742765,
-              "hops": 16,
-              "path_fraction": 0.15434083601286175
-            },
-            {
-              "cumulative_fraction": 0.8456591639871383,
-              "hops": 20,
-              "path_fraction": 0.15434083601286175
+              "cumulative_fraction": 0.864951768488746,
+              "hops": 14,
+              "path_fraction": 0.03858520900321544
             },
             {
               "cumulative_fraction": 1.0,
-              "hops": 24,
-              "path_fraction": 0.15434083601286175
+              "hops": 16,
+              "path_fraction": 0.13504823151125403
             }
           ]
         }
@@ -3264,7 +4756,7 @@
         "tor_count": 360,
         "total_switches": 660,
         "host_count": 1440,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 3360,
         "build_class": "heavy (mitigate.sh)",
@@ -3284,31 +4776,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 28,
-            "mean": 15.921875,
-            "median": 16.0,
+            "max": 18,
+            "mean": 9.765625,
+            "median": 10.0,
             "min": 4
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 64620,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 16,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 16,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 129240,
-          "mean_hops": 15.2033426183844,
-          "median_hops": 16.0,
-          "max_hops": 28,
+          "mean_hops": 10.122562674094707,
+          "median_hops": 10.0,
+          "max_hops": 20,
           "pair_mean_hops": {
-            "max": 28,
-            "mean": 15.2033426183844,
-            "median": 16.0,
+            "max": 20,
+            "mean": 10.122562674094707,
+            "median": 10.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3320,39 +4856,49 @@
               "path_fraction": 0.013927576601671309
             },
             {
-              "cumulative_fraction": 0.1977715877437326,
+              "cumulative_fraction": 0.2479108635097493,
               "hops": 4,
-              "path_fraction": 0.18384401114206128
+              "path_fraction": 0.233983286908078
             },
             {
-              "cumulative_fraction": 0.33147632311977715,
+              "cumulative_fraction": 0.28133704735376047,
+              "hops": 6,
+              "path_fraction": 0.033426183844011144
+            },
+            {
+              "cumulative_fraction": 0.48189415041782735,
               "hops": 8,
-              "path_fraction": 0.13370473537604458
+              "path_fraction": 0.20055710306406685
             },
             {
-              "cumulative_fraction": 0.4651810584958217,
+              "cumulative_fraction": 0.5153203342618385,
+              "hops": 10,
+              "path_fraction": 0.033426183844011144
+            },
+            {
+              "cumulative_fraction": 0.7158774373259054,
               "hops": 12,
-              "path_fraction": 0.13370473537604458
+              "path_fraction": 0.20055710306406685
             },
             {
-              "cumulative_fraction": 0.5988857938718662,
+              "cumulative_fraction": 0.7493036211699166,
+              "hops": 14,
+              "path_fraction": 0.033426183844011144
+            },
+            {
+              "cumulative_fraction": 0.9498607242339834,
               "hops": 16,
-              "path_fraction": 0.13370473537604458
+              "path_fraction": 0.20055710306406685
             },
             {
-              "cumulative_fraction": 0.7325905292479108,
+              "cumulative_fraction": 0.9832869080779946,
+              "hops": 18,
+              "path_fraction": 0.033426183844011144
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
               "hops": 20,
-              "path_fraction": 0.13370473537604458
-            },
-            {
-              "cumulative_fraction": 0.8662952646239553,
-              "hops": 24,
-              "path_fraction": 0.13370473537604458
-            },
-            {
-              "cumulative_fraction": 0.9999999999999999,
-              "hops": 28,
-              "path_fraction": 0.13370473537604458
+              "path_fraction": 0.016713091922005572
             }
           ]
         }
@@ -3373,7 +4919,7 @@
         "tor_count": 408,
         "total_switches": 748,
         "host_count": 1632,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 3808,
         "build_class": "heavy (mitigate.sh)",
@@ -3393,31 +4939,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 32,
-            "mean": 20.71875,
-            "median": 22.0,
+            "max": 20,
+            "mean": 10.609375,
+            "median": 10.0,
             "min": 4
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 83028,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor287",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 12,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor287",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 12,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 166056,
-          "mean_hops": 17.184275184275183,
-          "median_hops": 16.0,
-          "max_hops": 32,
+          "mean_hops": 11.287469287469287,
+          "median_hops": 12.0,
+          "max_hops": 20,
           "pair_mean_hops": {
-            "max": 32,
-            "mean": 17.184275184275183,
-            "median": 16.0,
+            "max": 20,
+            "mean": 11.287469287469287,
+            "median": 12.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3429,44 +5019,49 @@
               "path_fraction": 0.012285012285012284
             },
             {
-              "cumulative_fraction": 0.17444717444717445,
+              "cumulative_fraction": 0.21867321867321865,
               "hops": 4,
-              "path_fraction": 0.16216216216216217
+              "path_fraction": 0.20638820638820637
             },
             {
-              "cumulative_fraction": 0.2923832923832924,
+              "cumulative_fraction": 0.24815724815724813,
+              "hops": 6,
+              "path_fraction": 0.029484029484029485
+            },
+            {
+              "cumulative_fraction": 0.425061425061425,
               "hops": 8,
-              "path_fraction": 0.11793611793611794
+              "path_fraction": 0.1769041769041769
             },
             {
-              "cumulative_fraction": 0.4103194103194103,
+              "cumulative_fraction": 0.45454545454545453,
+              "hops": 10,
+              "path_fraction": 0.029484029484029485
+            },
+            {
+              "cumulative_fraction": 0.6314496314496314,
               "hops": 12,
-              "path_fraction": 0.11793611793611794
+              "path_fraction": 0.1769041769041769
             },
             {
-              "cumulative_fraction": 0.5282555282555282,
+              "cumulative_fraction": 0.6609336609336609,
+              "hops": 14,
+              "path_fraction": 0.029484029484029485
+            },
+            {
+              "cumulative_fraction": 0.8378378378378378,
               "hops": 16,
-              "path_fraction": 0.11793611793611794
+              "path_fraction": 0.1769041769041769
             },
             {
-              "cumulative_fraction": 0.6461916461916462,
+              "cumulative_fraction": 0.8673218673218673,
+              "hops": 18,
+              "path_fraction": 0.029484029484029485
+            },
+            {
+              "cumulative_fraction": 1.0,
               "hops": 20,
-              "path_fraction": 0.11793611793611794
-            },
-            {
-              "cumulative_fraction": 0.7641277641277641,
-              "hops": 24,
-              "path_fraction": 0.11793611793611794
-            },
-            {
-              "cumulative_fraction": 0.882063882063882,
-              "hops": 28,
-              "path_fraction": 0.11793611793611794
-            },
-            {
-              "cumulative_fraction": 0.9999999999999999,
-              "hops": 32,
-              "path_fraction": 0.11793611793611794
+              "path_fraction": 0.13267813267813267
             }
           ]
         }
@@ -3487,7 +5082,7 @@
         "tor_count": 456,
         "total_switches": 836,
         "host_count": 1824,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 4256,
         "build_class": "heavy (mitigate.sh)",
@@ -3507,31 +5102,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 38,
-            "mean": 19.296875,
-            "median": 18.0,
+            "max": 24,
+            "mean": 11.609375,
+            "median": 12.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 103740,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 12,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 12,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 207480,
-          "mean_hops": 19.16923076923077,
-          "median_hops": 20.0,
-          "max_hops": 36,
+          "mean_hops": 12.417582417582418,
+          "median_hops": 12.0,
+          "max_hops": 24,
           "pair_mean_hops": {
-            "max": 36,
-            "mean": 19.16923076923077,
-            "median": 20.0,
+            "max": 24,
+            "mean": 12.417582417582418,
+            "median": 12.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3543,49 +5182,59 @@
               "path_fraction": 0.01098901098901099
             },
             {
-              "cumulative_fraction": 0.15604395604395604,
+              "cumulative_fraction": 0.1956043956043956,
               "hops": 4,
-              "path_fraction": 0.14505494505494507
+              "path_fraction": 0.18461538461538463
             },
             {
-              "cumulative_fraction": 0.26153846153846155,
+              "cumulative_fraction": 0.22197802197802197,
+              "hops": 6,
+              "path_fraction": 0.026373626373626374
+            },
+            {
+              "cumulative_fraction": 0.3802197802197802,
               "hops": 8,
-              "path_fraction": 0.1054945054945055
+              "path_fraction": 0.15824175824175823
             },
             {
-              "cumulative_fraction": 0.36703296703296706,
+              "cumulative_fraction": 0.4065934065934066,
+              "hops": 10,
+              "path_fraction": 0.026373626373626374
+            },
+            {
+              "cumulative_fraction": 0.5648351648351648,
               "hops": 12,
-              "path_fraction": 0.1054945054945055
+              "path_fraction": 0.15824175824175823
             },
             {
-              "cumulative_fraction": 0.47252747252747257,
+              "cumulative_fraction": 0.5912087912087912,
+              "hops": 14,
+              "path_fraction": 0.026373626373626374
+            },
+            {
+              "cumulative_fraction": 0.7494505494505495,
               "hops": 16,
-              "path_fraction": 0.1054945054945055
+              "path_fraction": 0.15824175824175823
             },
             {
-              "cumulative_fraction": 0.5780219780219781,
+              "cumulative_fraction": 0.7758241758241758,
+              "hops": 18,
+              "path_fraction": 0.026373626373626374
+            },
+            {
+              "cumulative_fraction": 0.9340659340659341,
               "hops": 20,
-              "path_fraction": 0.1054945054945055
+              "path_fraction": 0.15824175824175823
             },
             {
-              "cumulative_fraction": 0.6835164835164835,
+              "cumulative_fraction": 0.9604395604395605,
+              "hops": 22,
+              "path_fraction": 0.026373626373626374
+            },
+            {
+              "cumulative_fraction": 1.0,
               "hops": 24,
-              "path_fraction": 0.1054945054945055
-            },
-            {
-              "cumulative_fraction": 0.789010989010989,
-              "hops": 28,
-              "path_fraction": 0.1054945054945055
-            },
-            {
-              "cumulative_fraction": 0.8945054945054944,
-              "hops": 32,
-              "path_fraction": 0.1054945054945055
-            },
-            {
-              "cumulative_fraction": 0.9999999999999999,
-              "hops": 36,
-              "path_fraction": 0.1054945054945055
+              "path_fraction": 0.03956043956043956
             }
           ]
         }
@@ -3606,7 +5255,7 @@
         "tor_count": 504,
         "total_switches": 924,
         "host_count": 2016,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 4704,
         "build_class": "heavy (mitigate.sh)",
@@ -3626,31 +5275,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 42,
-            "mean": 19.921875,
-            "median": 18.0,
+            "max": 24,
+            "mean": 14.09375,
+            "median": 12.0,
             "min": 4
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 126756,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 16,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 16,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 253512,
-          "mean_hops": 21.157057654075548,
-          "median_hops": 20.0,
-          "max_hops": 40,
+          "mean_hops": 13.52286282306163,
+          "median_hops": 12.0,
+          "max_hops": 24,
           "pair_mean_hops": {
-            "max": 40,
-            "mean": 21.157057654075548,
-            "median": 20.0,
+            "max": 24,
+            "mean": 13.52286282306163,
+            "median": 12.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3662,54 +5355,59 @@
               "path_fraction": 0.009940357852882704
             },
             {
-              "cumulative_fraction": 0.1411530815109344,
+              "cumulative_fraction": 0.1769383697813121,
               "hops": 4,
-              "path_fraction": 0.1312127236580517
+              "path_fraction": 0.16699801192842942
             },
             {
-              "cumulative_fraction": 0.23658051689860835,
+              "cumulative_fraction": 0.2007952286282306,
+              "hops": 6,
+              "path_fraction": 0.02385685884691849
+            },
+            {
+              "cumulative_fraction": 0.3439363817097415,
               "hops": 8,
-              "path_fraction": 0.09542743538767395
+              "path_fraction": 0.14314115308151093
             },
             {
-              "cumulative_fraction": 0.3320079522862823,
+              "cumulative_fraction": 0.36779324055665996,
+              "hops": 10,
+              "path_fraction": 0.02385685884691849
+            },
+            {
+              "cumulative_fraction": 0.510934393638171,
               "hops": 12,
-              "path_fraction": 0.09542743538767395
+              "path_fraction": 0.14314115308151093
             },
             {
-              "cumulative_fraction": 0.4274353876739563,
+              "cumulative_fraction": 0.5347912524850894,
+              "hops": 14,
+              "path_fraction": 0.02385685884691849
+            },
+            {
+              "cumulative_fraction": 0.6779324055666003,
               "hops": 16,
-              "path_fraction": 0.09542743538767395
+              "path_fraction": 0.14314115308151093
             },
             {
-              "cumulative_fraction": 0.5228628230616302,
+              "cumulative_fraction": 0.7017892644135187,
+              "hops": 18,
+              "path_fraction": 0.02385685884691849
+            },
+            {
+              "cumulative_fraction": 0.8449304174950296,
               "hops": 20,
-              "path_fraction": 0.09542743538767395
+              "path_fraction": 0.14314115308151093
             },
             {
-              "cumulative_fraction": 0.6182902584493042,
+              "cumulative_fraction": 0.8687872763419481,
+              "hops": 22,
+              "path_fraction": 0.02385685884691849
+            },
+            {
+              "cumulative_fraction": 0.9999999999999998,
               "hops": 24,
-              "path_fraction": 0.09542743538767395
-            },
-            {
-              "cumulative_fraction": 0.7137176938369781,
-              "hops": 28,
-              "path_fraction": 0.09542743538767395
-            },
-            {
-              "cumulative_fraction": 0.8091451292246521,
-              "hops": 32,
-              "path_fraction": 0.09542743538767395
-            },
-            {
-              "cumulative_fraction": 0.904572564612326,
-              "hops": 36,
-              "path_fraction": 0.09542743538767395
-            },
-            {
-              "cumulative_fraction": 1.0,
-              "hops": 40,
-              "path_fraction": 0.09542743538767395
+              "path_fraction": 0.1312127236580517
             }
           ]
         }
@@ -3730,7 +5428,7 @@
         "tor_count": 552,
         "total_switches": 1012,
         "host_count": 2208,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 5152,
         "build_class": "static only",
@@ -3750,31 +5448,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 46,
-            "mean": 22.6875,
-            "median": 22.0,
+            "max": 28,
+            "mean": 13.3125,
+            "median": 12.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 152076,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor474",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor474",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 304152,
-          "mean_hops": 23.147005444646098,
-          "median_hops": 24.0,
-          "max_hops": 44,
+          "mean_hops": 14.696914700544465,
+          "median_hops": 16.0,
+          "max_hops": 28,
           "pair_mean_hops": {
-            "max": 44,
-            "mean": 23.147005444646098,
-            "median": 24.0,
+            "max": 28,
+            "mean": 14.696914700544465,
+            "median": 16.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3786,59 +5528,69 @@
               "path_fraction": 0.009074410163339383
             },
             {
-              "cumulative_fraction": 0.12885662431941924,
+              "cumulative_fraction": 0.161524500907441,
               "hops": 4,
-              "path_fraction": 0.11978221415607986
+              "path_fraction": 0.15245009074410162
             },
             {
-              "cumulative_fraction": 0.21597096188747733,
+              "cumulative_fraction": 0.18330308529945552,
+              "hops": 6,
+              "path_fraction": 0.021778584392014518
+            },
+            {
+              "cumulative_fraction": 0.3139745916515426,
               "hops": 8,
-              "path_fraction": 0.08711433756805807
+              "path_fraction": 0.1306715063520871
             },
             {
-              "cumulative_fraction": 0.3030852994555354,
+              "cumulative_fraction": 0.33575317604355714,
+              "hops": 10,
+              "path_fraction": 0.021778584392014518
+            },
+            {
+              "cumulative_fraction": 0.4664246823956443,
               "hops": 12,
-              "path_fraction": 0.08711433756805807
+              "path_fraction": 0.1306715063520871
             },
             {
-              "cumulative_fraction": 0.3901996370235935,
+              "cumulative_fraction": 0.4882032667876588,
+              "hops": 14,
+              "path_fraction": 0.021778584392014518
+            },
+            {
+              "cumulative_fraction": 0.6188747731397459,
               "hops": 16,
-              "path_fraction": 0.08711433756805807
+              "path_fraction": 0.1306715063520871
             },
             {
-              "cumulative_fraction": 0.4773139745916516,
+              "cumulative_fraction": 0.6406533575317604,
+              "hops": 18,
+              "path_fraction": 0.021778584392014518
+            },
+            {
+              "cumulative_fraction": 0.7713248638838476,
               "hops": 20,
-              "path_fraction": 0.08711433756805807
+              "path_fraction": 0.1306715063520871
             },
             {
-              "cumulative_fraction": 0.5644283121597097,
+              "cumulative_fraction": 0.7931034482758621,
+              "hops": 22,
+              "path_fraction": 0.021778584392014518
+            },
+            {
+              "cumulative_fraction": 0.9237749546279492,
               "hops": 24,
-              "path_fraction": 0.08711433756805807
+              "path_fraction": 0.1306715063520871
             },
             {
-              "cumulative_fraction": 0.6515426497277678,
-              "hops": 28,
-              "path_fraction": 0.08711433756805807
-            },
-            {
-              "cumulative_fraction": 0.7386569872958259,
-              "hops": 32,
-              "path_fraction": 0.08711433756805807
-            },
-            {
-              "cumulative_fraction": 0.8257713248638839,
-              "hops": 36,
-              "path_fraction": 0.08711433756805807
-            },
-            {
-              "cumulative_fraction": 0.912885662431942,
-              "hops": 40,
-              "path_fraction": 0.08711433756805807
+              "cumulative_fraction": 0.9455535390199638,
+              "hops": 26,
+              "path_fraction": 0.021778584392014518
             },
             {
               "cumulative_fraction": 1.0,
-              "hops": 44,
-              "path_fraction": 0.08711433756805807
+              "hops": 28,
+              "path_fraction": 0.0544464609800363
             }
           ]
         }
@@ -3859,7 +5611,7 @@
         "tor_count": 600,
         "total_switches": 1100,
         "host_count": 2400,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 5600,
         "build_class": "static only",
@@ -3879,31 +5631,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 48,
-            "mean": 25.5625,
-            "median": 26.0,
+            "max": 30,
+            "mean": 15.453125,
+            "median": 16.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 179700,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 359400,
-          "mean_hops": 25.13856427378965,
-          "median_hops": 24.0,
-          "max_hops": 48,
+          "mean_hops": 15.78297161936561,
+          "median_hops": 16.0,
+          "max_hops": 30,
           "pair_mean_hops": {
-            "max": 48,
-            "mean": 25.13856427378965,
-            "median": 24.0,
+            "max": 30,
+            "mean": 15.78297161936561,
+            "median": 16.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -3915,64 +5711,74 @@
               "path_fraction": 0.008347245409015025
             },
             {
-              "cumulative_fraction": 0.11853088480801335,
+              "cumulative_fraction": 0.14858096828046743,
               "hops": 4,
-              "path_fraction": 0.11018363939899833
+              "path_fraction": 0.14023372287145242
             },
             {
-              "cumulative_fraction": 0.19866444073455758,
+              "cumulative_fraction": 0.1686143572621035,
+              "hops": 6,
+              "path_fraction": 0.02003338898163606
+            },
+            {
+              "cumulative_fraction": 0.2888146911519199,
               "hops": 8,
-              "path_fraction": 0.08013355592654424
+              "path_fraction": 0.12020033388981637
             },
             {
-              "cumulative_fraction": 0.27879799666110183,
+              "cumulative_fraction": 0.3088480801335559,
+              "hops": 10,
+              "path_fraction": 0.02003338898163606
+            },
+            {
+              "cumulative_fraction": 0.4290484140233723,
               "hops": 12,
-              "path_fraction": 0.08013355592654424
+              "path_fraction": 0.12020033388981637
             },
             {
-              "cumulative_fraction": 0.3589315525876461,
+              "cumulative_fraction": 0.44908180300500833,
+              "hops": 14,
+              "path_fraction": 0.02003338898163606
+            },
+            {
+              "cumulative_fraction": 0.5692821368948247,
               "hops": 16,
-              "path_fraction": 0.08013355592654424
+              "path_fraction": 0.12020033388981637
             },
             {
-              "cumulative_fraction": 0.43906510851419034,
+              "cumulative_fraction": 0.5893155258764607,
+              "hops": 18,
+              "path_fraction": 0.02003338898163606
+            },
+            {
+              "cumulative_fraction": 0.7095158597662771,
               "hops": 20,
-              "path_fraction": 0.08013355592654424
+              "path_fraction": 0.12020033388981637
             },
             {
-              "cumulative_fraction": 0.5191986644407346,
+              "cumulative_fraction": 0.7295492487479132,
+              "hops": 22,
+              "path_fraction": 0.02003338898163606
+            },
+            {
+              "cumulative_fraction": 0.8497495826377295,
               "hops": 24,
-              "path_fraction": 0.08013355592654424
+              "path_fraction": 0.12020033388981637
             },
             {
-              "cumulative_fraction": 0.5993322203672788,
+              "cumulative_fraction": 0.8697829716193656,
+              "hops": 26,
+              "path_fraction": 0.02003338898163606
+            },
+            {
+              "cumulative_fraction": 0.9899833055091819,
               "hops": 28,
-              "path_fraction": 0.08013355592654424
+              "path_fraction": 0.12020033388981637
             },
             {
-              "cumulative_fraction": 0.6794657762938231,
-              "hops": 32,
-              "path_fraction": 0.08013355592654424
-            },
-            {
-              "cumulative_fraction": 0.7595993322203674,
-              "hops": 36,
-              "path_fraction": 0.08013355592654424
-            },
-            {
-              "cumulative_fraction": 0.8397328881469116,
-              "hops": 40,
-              "path_fraction": 0.08013355592654424
-            },
-            {
-              "cumulative_fraction": 0.9198664440734559,
-              "hops": 44,
-              "path_fraction": 0.08013355592654424
-            },
-            {
-              "cumulative_fraction": 1.0,
-              "hops": 48,
-              "path_fraction": 0.08013355592654424
+              "cumulative_fraction": 0.9999999999999999,
+              "hops": 30,
+              "path_fraction": 0.01001669449081803
             }
           ]
         }
@@ -3993,7 +5799,7 @@
         "tor_count": 648,
         "total_switches": 1188,
         "host_count": 2592,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 6048,
         "build_class": "static only",
@@ -4013,31 +5819,75 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
-            "max": 52,
-            "mean": 29.234375,
-            "median": 30.0,
+            "max": 32,
+            "mean": 15.71875,
+            "median": 16.0,
             "min": 2
+          },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
           },
           "analyzed_pairs": 128,
           "total_pairs": 209628,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 8,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "agg1",
+        "podset_oversubscription": null,
         "path_length_analysis": {
           "routing": {
             "name": "ECMP shortest path"
           },
           "hop_unit": "fabric hops between ToR switches",
           "source_destination_pairs": 419256,
-          "mean_hops": 27.131375579598146,
-          "median_hops": 28.0,
-          "max_hops": 52,
+          "mean_hops": 16.96754250386399,
+          "median_hops": 16.0,
+          "max_hops": 32,
           "pair_mean_hops": {
-            "max": 52,
-            "mean": 27.131375579598146,
-            "median": 28.0,
+            "max": 32,
+            "mean": 16.96754250386399,
+            "median": 16.0,
             "min": 2
           },
           "unreachable_pairs": 0,
@@ -4049,69 +5899,79 @@
               "path_fraction": 0.0077279752704791345
             },
             {
-              "cumulative_fraction": 0.10973724884080371,
+              "cumulative_fraction": 0.1375579598145286,
               "hops": 4,
-              "path_fraction": 0.10200927357032458
+              "path_fraction": 0.12982998454404945
             },
             {
-              "cumulative_fraction": 0.18392581143740339,
+              "cumulative_fraction": 0.1561051004636785,
+              "hops": 6,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 0.26738794435857804,
               "hops": 8,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.11128284389489954
             },
             {
-              "cumulative_fraction": 0.25811437403400306,
+              "cumulative_fraction": 0.28593508500772796,
+              "hops": 10,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 0.3972179289026275,
               "hops": 12,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.11128284389489954
             },
             {
-              "cumulative_fraction": 0.33230293663060273,
+              "cumulative_fraction": 0.41576506955177744,
+              "hops": 14,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 0.527047913446677,
               "hops": 16,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.11128284389489954
             },
             {
-              "cumulative_fraction": 0.4064914992272024,
+              "cumulative_fraction": 0.545595054095827,
+              "hops": 18,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 0.6568778979907265,
               "hops": 20,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.11128284389489954
             },
             {
-              "cumulative_fraction": 0.4806800618238021,
+              "cumulative_fraction": 0.6754250386398765,
+              "hops": 22,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 0.786707882534776,
               "hops": 24,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.11128284389489954
             },
             {
-              "cumulative_fraction": 0.5548686244204017,
+              "cumulative_fraction": 0.8052550231839259,
+              "hops": 26,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 0.9165378670788255,
               "hops": 28,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.11128284389489954
             },
             {
-              "cumulative_fraction": 0.6290571870170014,
+              "cumulative_fraction": 0.9350850077279754,
+              "hops": 30,
+              "path_fraction": 0.01854714064914992
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
               "hops": 32,
-              "path_fraction": 0.07418856259659969
-            },
-            {
-              "cumulative_fraction": 0.7032457496136011,
-              "hops": 36,
-              "path_fraction": 0.07418856259659969
-            },
-            {
-              "cumulative_fraction": 0.7774343122102008,
-              "hops": 40,
-              "path_fraction": 0.07418856259659969
-            },
-            {
-              "cumulative_fraction": 0.8516228748068004,
-              "hops": 44,
-              "path_fraction": 0.07418856259659969
-            },
-            {
-              "cumulative_fraction": 0.9258114374034001,
-              "hops": 48,
-              "path_fraction": 0.07418856259659969
-            },
-            {
-              "cumulative_fraction": 0.9999999999999998,
-              "hops": 52,
-              "path_fraction": 0.07418856259659969
+              "path_fraction": 0.06491499227202473
             }
           ]
         }
@@ -4137,7 +5997,7 @@
         "tor_count": 12,
         "total_switches": 34,
         "host_count": 48,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 150,
         "build_class": "light",
@@ -4157,18 +6017,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.181818181818182,
             "median": 5.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 66,
           "total_pairs": 66,
           "sampled": false,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor10",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor10",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4227,7 +6130,7 @@
         "tor_count": 24,
         "total_switches": 56,
         "host_count": 96,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 300,
         "build_class": "light",
@@ -4247,18 +6150,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.390625,
             "median": 5.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 276,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4317,7 +6263,7 @@
         "tor_count": 36,
         "total_switches": 72,
         "host_count": 144,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 450,
         "build_class": "light",
@@ -4337,18 +6283,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.1484375,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 630,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor11",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4407,7 +6396,7 @@
         "tor_count": 48,
         "total_switches": 92,
         "host_count": 192,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 600,
         "build_class": "light",
@@ -4427,18 +6416,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3125,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 1128,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor13",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor13",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4497,7 +6529,7 @@
         "tor_count": 60,
         "total_switches": 112,
         "host_count": 240,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 750,
         "build_class": "moderate",
@@ -4517,18 +6549,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3984375,
             "median": 5.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 1770,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor14",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor14",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4587,7 +6662,7 @@
         "tor_count": 72,
         "total_switches": 132,
         "host_count": 288,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 900,
         "build_class": "moderate",
@@ -4607,18 +6682,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3515625,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 2556,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor16",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor16",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4677,7 +6795,7 @@
         "tor_count": 96,
         "total_switches": 160,
         "host_count": 384,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1200,
         "build_class": "moderate",
@@ -4697,18 +6815,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.1796875,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 4560,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor21",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor21",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 4,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4767,7 +6928,7 @@
         "tor_count": 120,
         "total_switches": 188,
         "host_count": 480,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1500,
         "build_class": "moderate",
@@ -4787,18 +6948,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3359375,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 7140,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor115",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor115",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4857,7 +7061,7 @@
         "tor_count": 144,
         "total_switches": 226,
         "host_count": 576,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 1800,
         "build_class": "heavy (mitigate.sh)",
@@ -4877,18 +7081,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3828125,
             "median": 5.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 10296,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor122",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor122",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -4947,7 +7194,7 @@
         "tor_count": 180,
         "total_switches": 272,
         "host_count": 720,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2250,
         "build_class": "heavy (mitigate.sh)",
@@ -4967,18 +7214,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3828125,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 16110,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor130",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor130",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5037,7 +7327,7 @@
         "tor_count": 216,
         "total_switches": 312,
         "host_count": 864,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 2700,
         "build_class": "heavy (mitigate.sh)",
@@ -5057,18 +7347,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.40625,
             "median": 5.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 23220,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor162",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor162",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5127,7 +7460,7 @@
         "tor_count": 264,
         "total_switches": 376,
         "host_count": 1056,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 3300,
         "build_class": "heavy (mitigate.sh)",
@@ -5147,18 +7480,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.328125,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 34716,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor193",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor193",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5217,7 +7593,7 @@
         "tor_count": 312,
         "total_switches": 434,
         "host_count": 1248,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 3900,
         "build_class": "heavy (mitigate.sh)",
@@ -5237,18 +7613,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.421875,
             "median": 4.5,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 48516,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5307,7 +7726,7 @@
         "tor_count": 360,
         "total_switches": 486,
         "host_count": 1440,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 4500,
         "build_class": "heavy (mitigate.sh)",
@@ -5327,18 +7746,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.4296875,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 64620,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor224",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5397,7 +7859,7 @@
         "tor_count": 408,
         "total_switches": 538,
         "host_count": 1632,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 5100,
         "build_class": "static only",
@@ -5417,18 +7879,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3359375,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 83028,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor287",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor287",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5487,7 +7992,7 @@
         "tor_count": 456,
         "total_switches": 590,
         "host_count": 1824,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 5700,
         "build_class": "static only",
@@ -5507,18 +8012,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.328125,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 103740,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5577,7 +8125,7 @@
         "tor_count": 504,
         "total_switches": 652,
         "host_count": 2016,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 6300,
         "build_class": "static only",
@@ -5597,18 +8145,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.453125,
             "median": 5.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 126756,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor349",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5667,7 +8258,7 @@
         "tor_count": 552,
         "total_switches": 694,
         "host_count": 2208,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 6900,
         "build_class": "static only",
@@ -5687,18 +8278,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3515625,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 152076,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor474",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor474",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5757,7 +8391,7 @@
         "tor_count": 600,
         "total_switches": 760,
         "host_count": 2400,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 7500,
         "build_class": "static only",
@@ -5777,18 +8411,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.4453125,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 179700,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {
@@ -5847,7 +8524,7 @@
         "tor_count": 648,
         "total_switches": 828,
         "host_count": 2592,
-        "hosts_per_tor": 4,
+        "hosts_per_tor": 4.0,
         "host_capacity_per_tor_mbps": 40.0,
         "link_count": 8100,
         "build_class": "static only",
@@ -5867,18 +8544,61 @@
             "median": 4.0,
             "min": 4
           },
+          "pair_capacity_mbps": {
+            "max": 40.0,
+            "mean": 40.0,
+            "median": 40.0,
+            "min": 40.0
+          },
           "shortest_path_hops": {
             "max": 5,
             "mean": 4.3359375,
             "median": 4.0,
             "min": 2
           },
+          "single_path_capacity_min_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
+          "single_path_capacity_max_mbps": {
+            "max": 10.0,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10.0
+          },
           "analyzed_pairs": 128,
           "total_pairs": 209628,
           "sampled": true,
           "sample_seed": 1,
-          "pair_sample_limit": 128
+          "pair_sample_limit": 128,
+          "best_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          },
+          "worst_pair": {
+            "aggregate_oversubscription_ratio": 1.0,
+            "destination": "tor598",
+            "edge_disjoint_paths": 4,
+            "pair_capacity_mbps": 40.0,
+            "shortest_path_hops": 5,
+            "single_path_capacity_max_mbps": 10.0,
+            "single_path_capacity_min_mbps": 10.0,
+            "single_path_oversubscription_ratio": 4.0,
+            "source": "tor1",
+            "source_offered_mbps": 40.0
+          }
         },
+        "max_oversubscription_switch": "tier1_1",
         "podset_oversubscription": 4.0,
         "path_length_analysis": {
           "routing": {

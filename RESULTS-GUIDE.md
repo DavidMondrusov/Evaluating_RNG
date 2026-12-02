@@ -74,7 +74,8 @@ Primary result:
 
 Supporting:
 
-- `pair_analysis.shortest_path_hops` — path length of the edge-disjoint paths.
+- `pair_analysis.shortest_path_hops` — actual shortest fabric-hop distance for
+  each analyzed ToR pair; computed independently of edge-disjoint path search.
 - `tor-pairs.csv` has `single_path_capacity_min_mbps` and
   `single_path_oversubscription_ratio` per pair — what one hashed flow would
   get, not the fabric's aggregate ratio.

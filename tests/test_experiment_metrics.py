@@ -27,6 +27,7 @@ from experiments.load_sweep import (
     run as run_load_sweep,
 )
 from experiments.static_experiment import analyze, run
+from experiments import static_experiment
 from experiments import path_length
 from experiments import shortest_path_length
 from run_experiment import (
@@ -277,6 +278,26 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertIsNone(result["maximum_oversubscription_ratio"])
         self.assertIsNone(result["max_oversubscription_switch"])
         self.assertEqual(result["switch_count"], 4)
+
+    def test_static_pair_shortest_hops_are_independent_of_disjoint_paths(self):
+        graph = networkx.Graph()
+        graph.add_edge("source", "short", capacity=1)
+        graph.add_edge("short", "target", capacity=1)
+        graph.add_edge("source", "long1", capacity=1)
+        graph.add_edge("long1", "long2", capacity=1)
+        graph.add_edge("long2", "target", capacity=1)
+        directed = static_experiment._directed_fabric(graph)
+
+        with patch(
+            "experiments.static_experiment.networkx.edge_disjoint_paths",
+            return_value=[["source", "long1", "long2", "target"]],
+        ):
+            result = static_experiment._pair_row(
+                graph, directed, "source", "target", 1.0
+            )
+
+        self.assertEqual(result["edge_disjoint_paths"], 1)
+        self.assertEqual(result["shortest_path_hops"], 2)
 
     def test_static_analysis_samples_pairs_deterministically(self):
         topology = leaf_spine.build_topology(

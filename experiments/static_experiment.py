@@ -170,17 +170,20 @@ def _spread(values):
 
 
 def _pair_row(graph, directed, source, target, offered_mbps):
-    hops = []
     bottlenecks = []
     try:
         paths = list(networkx.edge_disjoint_paths(graph, source, target))
     except networkx.NetworkXNoPath:
         paths = []
     for path in paths:
-        hops.append(len(path) - 1)
         bottlenecks.append(
             min(graph[u][v]["capacity"] for u, v in zip(path, path[1:]))
         )
+
+    try:
+        shortest_hops = networkx.shortest_path_length(graph, source, target)
+    except networkx.NetworkXNoPath:
+        shortest_hops = None
 
     if paths:
         capacity, _flow = networkx.maximum_flow(directed, source, target)
@@ -194,7 +197,7 @@ def _pair_row(graph, directed, source, target, offered_mbps):
         "destination": str(target),
         "source_offered_mbps": offered_mbps,
         "edge_disjoint_paths": len(paths),
-        "shortest_path_hops": min(hops) if hops else None,
+        "shortest_path_hops": shortest_hops,
         "pair_capacity_mbps": capacity,
         "single_path_capacity_min_mbps": weakest,
         "single_path_capacity_max_mbps": strongest,
