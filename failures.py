@@ -8,6 +8,8 @@ been recomputed around it (rerouted).
 import csv
 import random
 
+from mininet_batch import link_is_up
+
 # Topology and routing combinations whose recovery after a failure we model.
 # ECMP recomputes shortest paths, as BGP data center fabrics do (RFC 7938).
 # Spraypoint is a link-state protocol, so every router recomputes its routes
@@ -93,11 +95,44 @@ def surviving(topology, failed_switches, failed_links):
     return remaining
 
 
+def without_lost_hosts(topology, flows, lost):
+    """Return the topology and the traffic flows without the lost hosts.
+
+    A failure run measures only traffic between hosts that keep their switch,
+    both before and after the failure. Traffic of a host on a failed switch
+    is lost in any network, so it says nothing about the rest of the network.
+    """
+    remaining = topology.copy()
+    remaining.remove_nodes_from(lost)
+    if flows is not None:
+        flows = {
+            flow_id: flow
+            for flow_id, flow in flows.items()
+            if flow[0] not in lost and flow[1] not in lost
+        }
+    return remaining, flows
+
+
 def apply(net, topology, failed_links):
-    """Take the failed links down in the running Mininet network."""
+    """Take the failed links down in the running Mininet network.
+
+    Raises if one of them is still up afterwards, because the run would then
+    measure the intact network twice.
+    """
     names = mininet_names(topology)
+    failed = {frozenset((names[u], names[v])) for u, v in failed_links}
     for u, v in failed_links:
         net.configLinkStatus(names[u], names[v], "down")
+    down = {
+        frozenset((link.intf1.node.name, link.intf2.node.name))
+        for link in net.links
+        if not link_is_up(link)
+    }
+    if not failed <= down:
+        raise RuntimeError(
+            f"{len(failed - down)} of the {len(failed)} failed links are "
+            "still up in Mininet"
+        )
 
 
 def _rate(flow):
@@ -114,42 +149,28 @@ SUMMARY_COLUMNS = (
     "offered_mbps",
     "delivered_mbps",
     "delivered_fraction_of_intact",
-    "attached_flow_count",
-    "attached_failed_flow_count",
-    "attached_delivered_mbps",
-    "attached_delivered_fraction_of_intact",
+    "minimum_flow_rate_fraction",
+    "oversubscription_ratio",
 )
 
 
-def _flow_totals(flows, prefix=""):
-    return {
-        f"{prefix}flow_count": len(flows),
-        f"{prefix}failed_flow_count": sum(1 for flow in flows if flow["flow_failed"]),
-        f"{prefix}delivered_mbps": sum(_rate(flow) for flow in flows),
-    }
-
-
-def _totals(result, lost):
+def _totals(result):
     """Return one experiment's traffic totals in one phase, per active fraction.
 
     The UDP per-flow probe has no active fractions, so its totals are stored
-    under None. Its `attached_` totals count only the flows whose two hosts
-    still have their switch. Only the probe and the load sweep have totals;
-    any other experiment returns nothing.
+    under None. For the load sweep, `minimum_flow_rate_fraction` is the
+    delivered share of the worst pair of ToRs and `oversubscription_ratio` is
+    one divided by it, both as the sweep reports them. Only the probe and the
+    load sweep have totals; any other experiment returns nothing.
     """
     if "flows" in result:
         flows = result["flows"]
-        attached = [
-            flow
-            for flow in flows
-            if flow["source_host"] not in lost
-            and flow["destination_host"] not in lost
-        ]
         return {
             None: {
-                **_flow_totals(flows),
+                "flow_count": len(flows),
+                "failed_flow_count": sum(1 for flow in flows if flow["flow_failed"]),
                 "offered_mbps": sum(float(flow["offered_mbps"]) for flow in flows),
-                **_flow_totals(attached, "attached_"),
+                "delivered_mbps": sum(_rate(flow) for flow in flows),
             }
         }
     return {
@@ -160,42 +181,42 @@ def _totals(result, lost):
                 "failed_flow_count",
                 "offered_mbps",
                 "delivered_mbps",
+                "minimum_flow_rate_fraction",
+                "oversubscription_ratio",
             )
         }
         for row in result.get("measurements", [])
     }
 
 
-def summarize(phase_results, lost, csv_path):
+def summarize(phase_results, csv_path):
     """Write each experiment's traffic totals in every phase to a CSV file.
 
-    `phase_results` maps each phase name to that phase's experiment results,
-    and `lost` holds the Mininet names of hosts that lost their switch. Each
-    row holds the totals of one experiment in one phase, and the delivered
-    traffic as a fraction of what the experiment delivered in the intact
-    phase. The load sweep gets one row per active fraction. Returns the rows.
+    `phase_results` maps each phase name to that phase's experiment results.
+    Each row holds the totals of one experiment in one phase, and the
+    delivered traffic as a fraction of what the experiment delivered in the
+    intact phase. The load sweep gets one row per active fraction. Returns the
+    rows.
     """
     rows = []
     for index, intact_result in enumerate(phase_results["intact"]):
-        intact = _totals(intact_result, lost)
+        intact = _totals(intact_result)
         for phase in PHASES:
-            totals = _totals(phase_results[phase][index], lost)
+            totals = _totals(phase_results[phase][index])
             for active_fraction, values in totals.items():
-                row = {
-                    "experiment_index": index + 1,
-                    "experiment": intact_result["name"],
-                    "active_fraction": active_fraction,
-                    "phase": phase,
-                    **values,
-                }
-                for prefix in ("", "attached_"):
-                    key = f"{prefix}delivered_mbps"
-                    if key in values:
-                        before = intact[active_fraction][key]
-                        row[f"{prefix}delivered_fraction_of_intact"] = (
-                            values[key] / before if before else None
-                        )
-                rows.append(row)
+                before = intact[active_fraction]["delivered_mbps"]
+                rows.append(
+                    {
+                        "experiment_index": index + 1,
+                        "experiment": intact_result["name"],
+                        "active_fraction": active_fraction,
+                        "phase": phase,
+                        **values,
+                        "delivered_fraction_of_intact": (
+                            values["delivered_mbps"] / before if before else None
+                        ),
+                    }
+                )
     with open(csv_path, "w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=SUMMARY_COLUMNS)
         writer.writeheader()

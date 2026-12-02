@@ -1116,12 +1116,15 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
     summary_path = run_dir / "results.json"
     write_summary(summary_path, summary)
 
-    def run_experiments(results, output_dir, phase_topology):
+    def run_experiments(
+        results, output_dir, phase_topology, traffic_topology, flows
+    ):
         """Run every configured experiment and append its result to `results`.
 
-        Network experiments always use the full topology, so they send the
-        same traffic in every phase. Experiments without a network analyze
-        `phase_topology`, which leaves out failed parts.
+        Network experiments send `flows` and plan any traffic of their own on
+        `traffic_topology`. Both are the same in every phase of a failure run,
+        so every phase carries the same traffic. Experiments without a network
+        analyze `phase_topology`, which leaves out failed parts.
         """
         for experiment_config in config["experiments"]:
             experiment_name = experiment_config["name"]
@@ -1129,7 +1132,7 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
             with status.phase("experiment", name=experiment_name):
                 if experiment_definition["requires_network"]:
                     topology_arguments = (
-                        {"topology": topology}
+                        {"topology": traffic_topology}
                         if experiment_definition.get("needs_topology")
                         else {}
                     )
@@ -1156,7 +1159,7 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                         )
                     experiment_result = experiment_definition["runner"](
                         net,
-                        traffic_flows,
+                        flows,
                         host_names,
                         output_dir=output_dir,
                         status=status,
@@ -1244,16 +1247,21 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                 )
             write_summary(summary_path, summary)
         if config["failure"] is None:
-            run_experiments(summary["experiments"], run_dir, topology)
+            run_experiments(
+                summary["experiments"], run_dir, topology, topology, traffic_flows
+            )
         else:
             failed_switches, failed_links = failures.choose(
                 topology, **config["failure"]
             )
             names = failures.mininet_names(topology)
-            lost = {
-                names[host]
-                for host in failures.lost_hosts(topology, failed_switches)
-            }
+            lost_hosts = failures.lost_hosts(topology, failed_switches)
+            lost = {names[host] for host in lost_hosts}
+            # Hosts on a failed switch send and receive nothing in either
+            # phase, so the result describes the rest of the network.
+            traffic_topology, flows = failures.without_lost_hosts(
+                topology, traffic_flows, lost_hosts
+            )
             summary["failure"] = {
                 **config["failure"],
                 # With "fraction", this is the number that was chosen.
@@ -1288,9 +1296,11 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                     summary["phases"][phase],
                     phase_dir,
                     topology if phase == "intact" else remaining,
+                    traffic_topology,
+                    flows,
                 )
             summary["failure"]["summary"] = failures.summarize(
-                summary["phases"], lost, run_dir / "failure-summary.csv"
+                summary["phases"], run_dir / "failure-summary.csv"
             )
             write_summary(summary_path, summary)
         experiments_completed = True

@@ -14,9 +14,8 @@ seeds and gives the mean, lowest and highest value across them of:
 * ``delivered_fraction_of_intact``: the traffic delivered, as a fraction of
   what the same run delivered before the failure,
 * ``failed_flow_share``: the failed flows divided by all flows,
-* ``attached_delivered_fraction_of_intact``: like the first value, but
-  counting only flows whose hosts still have their switch (UDP per-flow probe
-  only).
+* ``minimum_flow_rate_fraction``: the delivered share of the worst pair of
+  ToRs (load sweep only).
 """
 
 import argparse
@@ -43,7 +42,7 @@ GROUP_COLUMNS = (
 METRICS = (
     "delivered_fraction_of_intact",
     "failed_flow_share",
-    "attached_delivered_fraction_of_intact",
+    "minimum_flow_rate_fraction",
 )
 COLUMNS = (
     *GROUP_COLUMNS,
@@ -104,9 +103,7 @@ def _run_rows(result):
                 if row["flow_count"]
                 else None
             ),
-            "attached_delivered_fraction_of_intact": row.get(
-                "attached_delivered_fraction_of_intact"
-            ),
+            "minimum_flow_rate_fraction": row.get("minimum_flow_rate_fraction"),
         }
 
 

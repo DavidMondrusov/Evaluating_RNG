@@ -383,16 +383,10 @@ def measure_idle(net, flows, host_names):
         )
         for flow_id, flow in flows.items()
     }
-    latency = {}
-    for flow_id, process in processes.items():
-        try:
-            latency[flow_id] = _parse_ping_output(_read_output(process, 5))
-        except RuntimeError:
-            # If the sending host has no working link (for example, because
-            # its switch failed), ping prints no summary. Record the latency
-            # as missing instead of stopping the experiment.
-            latency[flow_id] = {name: None for name in PING_METRIC_NAMES}
-    return latency
+    return {
+        flow_id: _parse_ping_output(_read_output(process, 5))
+        for flow_id, process in processes.items()
+    }
 
 
 def source_ports(flow_ids, seed):
@@ -479,10 +473,6 @@ def run_flows_concurrently(
                     str(streams_per_flow),
                     "-J",
                     "--get-server-output",
-                    # If the server cannot be reached, give up after 3
-                    # seconds instead of waiting for the read timeout below.
-                    "--connect-timeout",
-                    "3000",
                     *(
                         ["--cport", str(ports[flow_id])]
                         if ports and streams_per_flow == 1

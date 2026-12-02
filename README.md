@@ -474,9 +474,9 @@ The run's results folder then holds:
 * `failure-summary.csv`: one row per experiment and measurement, and per
   active fraction for the load sweep. Each row gives the number of flows, the
   failed flows, the offered and delivered traffic, and the delivered traffic
-  as a fraction of `intact`. For the UDP per-flow probe, the `attached_`
-  columns count only the flows whose two hosts still have their switch; a flow
-  whose host was on a failed switch fails in any topology.
+  as a fraction of `intact`. For the load sweep it also gives
+  `minimum_flow_rate_fraction`, the delivered share of the worst pair of
+  ToRs, and `oversubscription_ratio`, which is one divided by it.
 * `results.json`: under `failure`, the failed switches and links (Mininet
   names), the hosts that lost their switch, and the rows of
   `failure-summary.csv`. Each measurement's experiment results are under
@@ -485,10 +485,13 @@ The run's results folder then holds:
 Only the UDP per-flow probe and the load sweep get rows in
 `failure-summary.csv`.
 
-A flow counts as failed when iperf3 reports no result for it. After rerouting,
-that happens to flows whose host lost its switch. It can also happen when link
-queues are saturated: iperf3 opens each UDP stream with one packet, and reports
-nothing for the flow if that packet or the reply to it is dropped.
+Hosts on a failed switch send and receive no traffic in either measurement.
+Their traffic would be lost in any topology, so leaving it out makes the
+result describe the rest of the network.
+
+A flow counts as failed when iperf3 reports no result for it. That can happen
+when link queues are saturated: iperf3 opens each UDP stream with one packet,
+and reports nothing for the flow if that packet or the reply to it is dropped.
 
 Restrictions:
 

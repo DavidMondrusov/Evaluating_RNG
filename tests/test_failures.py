@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import fnss
 
@@ -116,6 +118,63 @@ class TopologyTests(unittest.TestCase):
         self.assertFalse(any(remaining.has_edge(u, v) for u, v in links))
 
 
+class LostHostTests(unittest.TestCase):
+    def test_traffic_of_hosts_on_a_failed_switch_is_left_out(self):
+        topology = generalized_fat_tree.build_topology()
+        tor = next(
+            node
+            for node in sorted(switches(topology), key=str)
+            if failures.lost_hosts(topology, [node])
+        )
+        lost = failures.lost_hosts(topology, [tor])
+        kept_host = next(
+            n for n, a in topology.nodes(data=True) if a["type"] == "host" and n not in lost
+        )
+        flows = {
+            1: (next(iter(lost)), kept_host, 1.0),
+            2: (kept_host, next(iter(lost)), 1.0),
+            3: (kept_host, kept_host, 1.0),
+        }
+        remaining, kept = failures.without_lost_hosts(topology, flows, lost)
+        self.assertEqual(list(kept), [3])
+        self.assertFalse(lost & set(remaining))
+        self.assertIn(tor, remaining)
+        self.assertEqual(failures.without_lost_hosts(topology, None, lost)[1], None)
+
+
+class ApplyTests(unittest.TestCase):
+    class Net:
+        def __init__(self, links):
+            self.links = links
+            self.taken_down = []
+
+        def configLinkStatus(self, source, destination, status):
+            self.taken_down.append((source, destination, status))
+
+    @staticmethod
+    def link(a, b):
+        end = lambda name: SimpleNamespace(node=SimpleNamespace(name=name))
+        return SimpleNamespace(intf1=end(a), intf2=end(b))
+
+    def setUp(self):
+        self.topology = generalized_fat_tree.build_topology()
+        _, self.failed = failures.choose(self.topology, "link", 2, seed=1)
+        names = failures.mininet_names(self.topology)
+        self.links = [self.link(names[u], names[v]) for u, v in self.failed]
+
+    def test_failed_links_are_taken_down(self):
+        net = self.Net(self.links)
+        with patch.object(failures, "link_is_up", return_value=False):
+            failures.apply(net, self.topology, self.failed)
+        self.assertEqual([status for _, _, status in net.taken_down], ["down", "down"])
+
+    def test_a_link_that_stays_up_stops_the_run(self):
+        net = self.Net(self.links)
+        with patch.object(failures, "link_is_up", side_effect=[False, True]):
+            with self.assertRaisesRegex(RuntimeError, "1 of the 2 failed links"):
+                failures.apply(net, self.topology, self.failed)
+
+
 class SourcePortTests(unittest.TestCase):
     def test_source_ports_depend_only_on_seed(self):
         ports = source_ports(range(1, 101), seed=7)
@@ -129,10 +188,10 @@ class SummarizeTests(unittest.TestCase):
     def test_a_run_is_measured_before_the_failure_and_after_rerouting(self):
         self.assertEqual(failures.PHASES, ("intact", "rerouted"))
 
-    def summarize(self, phases, lost=frozenset()):
+    def summarize(self, phases):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "summary.csv"
-            rows = failures.summarize(phases, lost, path)
+            rows = failures.summarize(phases, path)
             written = list(csv.DictReader(path.open()))
         self.assertEqual(len(written), len(rows))
         return rows
@@ -156,20 +215,6 @@ class SummarizeTests(unittest.TestCase):
         self.assertEqual(rerouted["delivered_mbps"], 0.5)
         self.assertEqual(rerouted["delivered_fraction_of_intact"], 0.25)
 
-    def test_attached_totals_leave_out_flows_of_lost_hosts(self):
-        rows = self.summarize(
-            {
-                "intact": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
-                "rerouted": self.probe(flow(1, "h1", "h2", 0.0, True), flow(2, "h3", "h4", 1.0)),
-            },
-            lost={"h2"},
-        )
-        rerouted = rows[1]
-        self.assertEqual(rerouted["delivered_fraction_of_intact"], 0.5)
-        self.assertEqual(rerouted["attached_flow_count"], 1)
-        self.assertEqual(rerouted["attached_failed_flow_count"], 0)
-        self.assertEqual(rerouted["attached_delivered_fraction_of_intact"], 1.0)
-
     def test_load_sweep_gets_one_row_per_active_fraction(self):
         def sweep(*delivered):
             return [
@@ -182,6 +227,8 @@ class SummarizeTests(unittest.TestCase):
                             "failed_flow_count": 0 if rate else 4,
                             "offered_mbps": 40.0,
                             "delivered_mbps": rate,
+                            "minimum_flow_rate_fraction": rate / 80.0,
+                            "oversubscription_ratio": 80.0 / rate if rate else None,
                             "valid": bool(rate),
                         }
                         for fraction, rate in zip((0.5, 1.0), delivered)
@@ -190,14 +237,14 @@ class SummarizeTests(unittest.TestCase):
             ]
 
         rows = self.summarize({"intact": sweep(20.0, 40.0), "rerouted": sweep(5.0, 0.0)})
-        fractions = {
-            (row["phase"], row["active_fraction"]): row["delivered_fraction_of_intact"]
-            for row in rows
-        }
-        self.assertEqual(fractions["intact", 1.0], 1.0)
-        self.assertEqual(fractions["rerouted", 0.5], 0.25)
-        self.assertEqual(fractions["rerouted", 1.0], 0.0)
-        self.assertNotIn("attached_flow_count", rows[0])
+        by_key = {(row["phase"], row["active_fraction"]): row for row in rows}
+        self.assertEqual(by_key["intact", 1.0]["delivered_fraction_of_intact"], 1.0)
+        self.assertEqual(by_key["rerouted", 0.5]["delivered_fraction_of_intact"], 0.25)
+        self.assertEqual(by_key["rerouted", 1.0]["delivered_fraction_of_intact"], 0.0)
+        # The sweep's figures for its worst pair of ToRs are carried over.
+        self.assertEqual(by_key["intact", 0.5]["minimum_flow_rate_fraction"], 0.25)
+        self.assertEqual(by_key["intact", 0.5]["oversubscription_ratio"], 4.0)
+        self.assertIsNone(by_key["rerouted", 1.0]["oversubscription_ratio"])
 
     def test_no_fraction_when_nothing_was_delivered_while_intact(self):
         dead = self.probe(flow(1, "h1", "h2", 0.0, True))
@@ -256,7 +303,7 @@ class SeedSummaryTests(unittest.TestCase):
         self.assertEqual(fat_tree["delivered_fraction_of_intact_min"], 0.4)
         self.assertEqual(fat_tree["delivered_fraction_of_intact_max"], 0.6)
         self.assertAlmostEqual(fat_tree["failed_flow_share_mean"], 0.375)
-        self.assertIsNone(fat_tree["attached_delivered_fraction_of_intact_mean"])
+        self.assertIsNone(fat_tree["minimum_flow_rate_fraction_mean"])
         self.assertEqual(rerouted["RNG random graph"]["runs"], 1)
 
     def test_runs_with_different_traffic_are_not_combined(self):
