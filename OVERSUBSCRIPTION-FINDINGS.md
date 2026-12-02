@@ -8,6 +8,11 @@ calculation both give a ratio about **3.2-4.9x worse** than the best-case LP (3.
 across every n, d, p and h we tried (Figure 11 below). The paper does not say this, and it never measures the ratio with real
 traffic.
 
+Compared with a fat tree, the answer depends on how the RNG is sized: the
+paper-style RNG is about 4x worse than the fat tree with plain ECMP, but an
+RNG built from exactly the fat tree's switches and cables matches it (2.7-3.3
+vs 2.8 in Mininet, small size).
+
 Lower ratio is better; 1 means every host can send at full rate at the same
 time. A ratio r means every host can send at least 1/r of its rate at once
 (paper §7.3, §9.1).
@@ -148,7 +153,7 @@ measured before the fix (5-20% higher) are in
 | | 650 | 3.53 | 3.64 | 15.75 | 12.6 |
 | d (n=500) | 30 | 3.29 | 3.37 | 11.25 | 11.2 |
 | | 40 | 3.19 | 3.23 | 11.25 | 13.2 |
-| | 50 | 3.11 | (running) | 12.0 | 13.7 |
+| | 50 | 3.11 | 3.14 | 12.0 | 13.7 |
 | p (n=500) | 1 | 4.16 | 4.00 | 21.5 | 17.3 |
 | | 8 | 3.31 | 3.40 | 13.75 | 12.1 |
 | | 23 | 2.93 | 3.30 | 19.5 | 16.1 |
@@ -160,7 +165,7 @@ What it shows:
 
 - **The gap holds everywhere:** Mininet is 3.2x (h=1) to 4.9x (p=23) above
   the LP, the true best case for the same paths (3.4x to 5.5x above the model).
-- **The LP confirms the model** within about 4% at 10 of 12 points (n=500: LP
+- **The LP confirms the model** within about 4% at 11 of 13 points (n=500: LP
   3.52 worst of 3 matchings, all three 3.51-3.52, vs model 3.41). Two points
   differ more, both where the model is optimistic: p=23 (LP 3.30 vs 2.93,
   +12%) and h=1 (4.31 vs 3.97, +9%). The model's trends (better with more p,
@@ -232,6 +237,42 @@ seeds on, see section 7 item 6).** Rate search, 3 matchings, 5 s tests:
 The fat tree reaches its best case with plain ECMP; RNG stays 3.4x above
 its LP and about 4x above the fat tree. Config:
 `experiment-config.per-switch-hash.json`.
+
+**Same equipment as the fat tree (Mininet).** The comparison above is not
+matched: the fat tree has 88 switches, the RNG 500. So we also built RNGs
+from exactly the fat tree's equipment: 88 switches with 16 ports each, all
+links 10 Mbps, every switch a ToR (hosts + fabric links = 16). Same rate
+search, matching traffic, per-switch hash on. Fat tree row from the run
+above.
+
+| Topology (88 switches, 16 ports) | Hosts | LP (any path) | Even split (calc) | Mininet, plain ECMP | Matchings |
+|---|---|---|---|---|---|
+| Fat tree, radix 16, 48 ToRs | 384 | 2.5-3.0 | 3.0 | **2.8** | 2.80 / 2.55 / 2.51 |
+| RNG + Spraypoint, 4 hosts + 12 fabric links per switch | 352 | 2.8 | 3.0 | **2.7** | 2.70 / 2.55 / 2.46 |
+| RNG + Spraypoint, 5 hosts + 11 fabric links per switch | 440 | 2.9 | 4.6 | **3.3** | 3.26 / 3.18 / 3.21 |
+
+(RNG Mininet values: failed flows ignored, at most 3 of 352 and 27 of 440 at
+the fastest rates; the runner's own estimate is 2.67 and 3.36.)
+
+What it shows:
+
+- **With the same switches and cables, RNG matches the fat tree even with
+  plain ECMP:** 2.7 vs 2.8 with slightly fewer hosts, or 3.3 with 15% more
+  hosts. Total traffic carried at once (hosts / ratio) is about the same in
+  all three: 130-137 host rates.
+- **The 4x gap above comes from how the RNG is sized**, not from RNG
+  itself. In the paper-style RNG (one host per switch, fabric links of 10/d
+  Mbps so the ToR is 1:1) Spraypoint's first spray step already fills every
+  fabric link, so any uneven split overloads it. In the same-equipment RNG
+  each switch has 2-3x more fabric capacity than its hosts use, so the even
+  split has room.
+- Model 7.3 is out of its regime here (d/n above 0.1, d below its degree
+  bound), so we use the LP as the best case; the regime flag is in
+  results.json.
+- Small size only (Mininet limit). At this size Mininet is at or below the
+  even-split calculation.
+
+Config: `experiment-config.rng-equal-equipment.json`.
 
 **Other traffic patterns: our Figure 13 (calculation).** The paper's
 Figure 13 (section 9.3) compares RNG and the fat tree on clique, hub and
@@ -343,11 +384,24 @@ it."*
 
 ## 6. Limits
 
+- **Traffic is the paper's kind, with two differences.** The paper uses
+  random matchings because the worst-case traffic is a matching (§7.3,
+  §9.1, Appendix G, citing Namyar et al. [37]). Two differences from the paper:
+  - *Fewer matchings.* The paper keeps the worst of 100. We use 3 in
+    Mininet and 1-3 in the LP, for time, so our worst case could be
+    slightly optimistic. The paper notes the spread is narrow, and ours is
+    too (n=500 p4h2: 10.0-11.9 in Mininet, LP 3.51-3.52).
+  - *Pairs instead of a one-way matching.* The paper's matching is
+    unidirectional: each ToR sends to one ToR and receives from a possibly
+    different one (A->B, B->C, C->A). We use pairs (A<->B), the runner's
+    "Matching host pairs" and the LP's `traffic: pairs`. Each ToR still sends
+    and receives once at full rate, so the load is the same kind. The LP
+    also supports the paper's version (`traffic: permutation`).
 - Mininet runs cover n=210 to n=650 (machine limit). The n=1000 numbers are
   calculations, not runs. The LP was solved only at n=210 and n=250 (n=500
   needs over 15 min per matching).
-  Update: the overnight LP covers 12 of the 13 Figure 11 points (1 matching
-  each, 3 at the default point); d=50 was still unsolved after 14 h (d=40 took 9 h).
+  Update: the overnight LP covers all 13 Figure 11 points (1 matching
+  each, 3 at the default point); d=50 took 25 h (d=40 took 9 h).
 - Real traffic is open-loop UDP (iperf3) at fixed rates. We did not test an
   adaptive sender.
 - Link speeds are scaled down about 10,000x but Mininet keeps its default
@@ -457,4 +511,5 @@ Results used here:
 - Figure 11 (before the fix) d panel: `test-results/batch-20261130T020315630016Z-experiment-config.fig11-d/`
 - Fat tree before the fix (polarized): `test-results/batch-20261130T180013021383Z-experiment-config.fattree-rate-search/`
 - Fat tree and RNG n=500 with per-switch hash: `test-results/batch-20261130T200059443040Z-experiment-config.per-switch-hash/`
+- RNG with the fat tree's equipment (88 switches): `test-results/batch-20261201T021643404347Z-experiment-config.rng-equal-equipment/`
 - Figure 11, all 13 points with per-switch hash (the plotted values): `test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash/`
