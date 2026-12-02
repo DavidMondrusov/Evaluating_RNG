@@ -82,9 +82,9 @@ class ChooseTests(unittest.TestCase):
             (u, v) for u, v in self.topology.edges() if u in fabric and v in fabric
         ]
         _, links = failures.choose(self.topology, "link", fraction=0.25, seed=1)
-        self.assertEqual(len(links), round(0.25 * len(fabric_links)))
+        self.assertEqual(len(links), int(0.25 * len(fabric_links) + 0.5))
         nodes, _ = failures.choose(self.topology, "node", fraction=0.5, seed=1)
-        self.assertEqual(len(nodes), round(0.5 * len(fabric)))
+        self.assertEqual(len(nodes), int(0.5 * len(fabric) + 0.5))
         self.assertEqual(
             links, failures.choose(self.topology, "link", fraction=0.25, seed=1)[1]
         )
@@ -210,7 +210,7 @@ class SummarizeTests(unittest.TestCase):
 
 
 class SeedSummaryTests(unittest.TestCase):
-    def write_run(self, batch, name, topology, seed, rerouted_fraction, failed):
+    def write_run(self, batch, name, topology, seed, rerouted_fraction, failed, demand=1.0):
         """Write the results.json of a failure run with one load sweep."""
         rows = [
             {
@@ -227,7 +227,8 @@ class SeedSummaryTests(unittest.TestCase):
         result = {
             "topology": {"name": topology, "parameters": {"tors": 12}},
             "routing": {"name": "ECMP shortest path", "parameters": {}},
-            "traffic": {"name": "Matching host pairs", "seed": 1},
+            "traffic": {"name": "Matching host pairs", "seed": 1, "demand_mbps": demand},
+            "phases": {"intact": [{"name": "Load sweep", "parameters": {"duration_seconds": 3}}]},
             "failure": {"mode": "link", "fraction": 0.1, "count": 3, "seed": seed, "summary": rows},
         }
         (batch / name).mkdir()
@@ -257,6 +258,32 @@ class SeedSummaryTests(unittest.TestCase):
         self.assertAlmostEqual(fat_tree["failed_flow_share_mean"], 0.375)
         self.assertIsNone(fat_tree["attached_delivered_fraction_of_intact_mean"])
         self.assertEqual(rerouted["RNG random graph"]["runs"], 1)
+
+    def test_runs_with_different_traffic_are_not_combined(self):
+        with tempfile.TemporaryDirectory() as directory:
+            batch = Path(directory)
+            self.write_run(batch, "01-a", "Clos fat-tree", 1, 0.9, 0, demand=1.0)
+            self.write_run(batch, "02-b", "Clos fat-tree", 2, 0.3, 0, demand=50.0)
+            rows, _ = summarize_failures.summarize(batch)
+        self.assertEqual([row["runs"] for row in rows], [1, 1, 1, 1])
+
+    def test_unreadable_and_offline_runs_do_not_stop_the_summary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            batch = Path(directory)
+            (batch / "01-cut-off").mkdir()
+            (batch / "01-cut-off" / "results.json").write_text('{"failure": {"summ')
+            offline = {
+                "topology": {"name": "Clos fat-tree", "parameters": {}},
+                "routing": {"name": "ECMP shortest path", "parameters": {}},
+                "traffic": None,
+                "phases": {"intact": [{"name": "Static topology analysis", "parameters": {}}]},
+                "failure": {"mode": "link", "count": 1, "seed": 1, "summary": []},
+            }
+            (batch / "02-offline").mkdir()
+            (batch / "02-offline" / "results.json").write_text(json.dumps(offline))
+            rows, skipped = summarize_failures.summarize(batch)
+        self.assertEqual(rows, [])
+        self.assertEqual(skipped, ["01-cut-off"])
 
     def test_example_config_is_valid(self):
         runs = load_config(

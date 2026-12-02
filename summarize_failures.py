@@ -3,7 +3,8 @@
 A run with a ``failure`` block writes its traffic totals per phase to
 ``results.json`` (see ``failures.summarize``). This script reads every run in
 one batch folder, groups the runs that have the same topology, routing,
-traffic and failure size, and writes ``failure-seeds.csv`` into that folder:
+traffic, experiment settings and failure size, and writes
+``failure-seeds.csv`` into that folder:
 
     python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
 
@@ -30,11 +31,12 @@ GROUP_COLUMNS = (
     "routing",
     "routing_parameters",
     "traffic",
-    "traffic_seed",
+    "traffic_parameters",
     "failure_mode",
     "failure_size",
     "experiment_index",
     "experiment",
+    "experiment_parameters",
     "active_fraction",
     "phase",
 )
@@ -67,21 +69,31 @@ def _run_rows(result):
         if "fraction" in failure
         else f"count {failure['count']}"
     )
+    # A run whose experiments all work without the network has no traffic.
+    traffic = result.get("traffic") or {}
     run = (
         result["topology"]["name"],
         _compact(result["topology"]["parameters"]),
         result["routing"]["name"],
         _compact(result["routing"]["parameters"]),
-        result["traffic"]["name"],
-        result["traffic"]["seed"],
+        traffic.get("name"),
+        _compact(
+            {
+                key: traffic[key]
+                for key in ("scope", "flow_count", "demand_mbps", "seed")
+                if key in traffic
+            }
+        ),
         failure["mode"],
         size,
     )
+    experiments = result["phases"]["intact"]
     for row in failure["summary"]:
         group = (
             *run,
             row["experiment_index"],
             row["experiment"],
+            _compact(experiments[row["experiment_index"] - 1]["parameters"]),
             row["active_fraction"],
             row["phase"],
         )
@@ -107,12 +119,12 @@ def summarize(batch_dir):
     groups = {}
     skipped = []
     for run_dir in sorted(p for p in Path(batch_dir).iterdir() if p.is_dir()):
-        results_path = run_dir / "results.json"
-        result = (
-            json.loads(results_path.read_text(encoding="utf-8"))
-            if results_path.exists()
-            else {}
-        )
+        try:
+            result = json.loads(
+                (run_dir / "results.json").read_text(encoding="utf-8")
+            )
+        except (FileNotFoundError, json.JSONDecodeError):
+            result = {}
         if "summary" not in (result.get("failure") or {}):
             skipped.append(run_dir.name)
             continue

@@ -41,7 +41,7 @@ def mininet_names(topology):
     return names
 
 
-def choose(topology, mode, count=None, seed=1, fraction=None):
+def choose(topology, mode, count=1, seed=1, fraction=None):
     """Randomly pick what fails, and return (failed switches, failed links).
 
     In node mode, `count` switches fail along with all of their links. In link
@@ -124,7 +124,7 @@ SUMMARY_COLUMNS = (
 def _flow_totals(flows, prefix=""):
     return {
         f"{prefix}flow_count": len(flows),
-        f"{prefix}failed_flow_count": sum(1 for flow in flows if _rate(flow) <= 0),
+        f"{prefix}failed_flow_count": sum(1 for flow in flows if flow["flow_failed"]),
         f"{prefix}delivered_mbps": sum(_rate(flow) for flow in flows),
     }
 
@@ -134,8 +134,8 @@ def _totals(result, lost):
 
     The UDP per-flow probe has no active fractions, so its totals are stored
     under None. Its `attached_` totals count only the flows whose two hosts
-    still have their switch. An experiment that measures no traffic returns
-    nothing.
+    still have their switch. Only the probe and the load sweep have totals;
+    any other experiment returns nothing.
     """
     if "flows" in result:
         flows = result["flows"]

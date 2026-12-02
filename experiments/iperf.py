@@ -398,9 +398,10 @@ def measure_idle(net, flows, host_names):
 def source_ports(flow_ids, seed):
     """Choose a fixed UDP source port for each flow, based on the seed.
 
-    With fixed source ports, ECMP and Spraypoint hash each flow onto the same
-    path in every run with the same seed. The ports are below 32768, so they
-    never collide with the ports Linux assigns automatically.
+    With fixed source ports and the routing parameter per_switch_hash, ECMP
+    and Spraypoint hash each flow onto the same path in every run with the
+    same seed. For up to 4,800 flows, the ports stay above the iperf3 server
+    ports and below 32768, where the ports Linux assigns automatically begin.
     """
     base = random.Random(seed).randrange(10000, 20000)
     return {flow_id: base + flow_id for flow_id in flow_ids}

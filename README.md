@@ -464,7 +464,8 @@ The two measurements are:
 
 1. `intact`: before the failure.
 2. `rerouted`: after the failure, with the routes recomputed using only the
-   links that still work.
+   links that still work. This is the network once routing has adapted; how
+   long routing takes to adapt is not measured.
 
 The run's results folder then holds:
 
@@ -478,7 +479,11 @@ The run's results folder then holds:
   whose host was on a failed switch fails in any topology.
 * `results.json`: under `failure`, the failed switches and links (Mininet
   names), the hosts that lost their switch, and the rows of
-  `failure-summary.csv`.
+  `failure-summary.csv`. Each measurement's experiment results are under
+  `phases`.
+
+Only the UDP per-flow probe and the load sweep get rows in
+`failure-summary.csv`.
 
 A flow counts as failed when iperf3 reports no result for it. After rerouting,
 that happens to flows whose host lost its switch. It can also happen when link
@@ -498,10 +503,11 @@ Restrictions:
 For repeatable results, set `"per_switch_hash": true` in the routing
 parameters. Each switch then chooses a flow's path from its IP addresses and
 UDP ports. The UDP per-flow probe fixes each flow's UDP source port from the
-traffic `seed`, so a flow takes the same path in both measurements and in
-every run, unless the failure removed that path. The load sweep does not fix
-the source ports, so its flows can take different paths in the two
-measurements.
+traffic `seed`, so the same config gives every flow the same paths in every
+run. Rerouting recomputes the routes of the whole network, so it can also
+move flows whose path did not cross a failed link. The load sweep does not
+fix the source ports, so its flows take different paths in every run and in
+each of the two measurements.
 
 To run the example, which fails links and a switch in a fat tree, an Azure
 Clos and an RNG:
@@ -513,10 +519,11 @@ sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py
 
 To average over several failures, give each failure seed its own run, as
 `experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
-the batch completes, combine the runs with:
+the batch completes, combine the runs with the command below. It needs `sudo`
+because the batch directory belongs to root after a run.
 
 ```bash
-python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+sudo python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
 ```
 
 It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
