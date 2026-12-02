@@ -21,12 +21,16 @@ from experiments import (
     failure_sweep,
     iperf,
     load_sweep,
-    max_concurrent_flow,
-    oversubscription_model,
     path_length,
-    rate_search,
     static_experiment,
 )
+
+from experiments.oversub_tests import (
+    max_concurrent_flow,
+    oversubscription_model,
+    rate_search,
+)
+
 from experiments.status import StatusLog
 from routing import (
     DEFAULT_ROUTING,

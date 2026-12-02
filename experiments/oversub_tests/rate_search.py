@@ -26,7 +26,7 @@ from pathlib import Path
 
 from traffic import _support
 
-from . import iperf, load_sweep
+from .. import iperf, load_sweep
 
 DEFAULT_PARAMETERS = {
     "duration_seconds": 5,
