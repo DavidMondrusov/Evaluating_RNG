@@ -176,7 +176,7 @@ class PerSwitchHashConfigTests(unittest.TestCase):
         )
 
     def test_lp_and_path_length_accept_it(self):
-        from experiments import max_concurrent_flow as mcf
+        from experiments.oversub_tests import max_concurrent_flow as mcf
         from experiments import path_length
         from topologies import rng
 
