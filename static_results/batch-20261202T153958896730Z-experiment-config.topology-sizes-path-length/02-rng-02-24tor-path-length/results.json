@@ -1,0 +1,2384 @@
+{
+  "completed_at": "2026-12-02T15:39:58.934249+00:00",
+  "config_source": "/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-path-length.json",
+  "experiments": [
+    {
+      "csv_file": "path-length-distribution.csv",
+      "definition": "sprayed path lengths between ToR switches: fix a destination, spray from a uniform source to one fabric neighbour, then follow Spraypoint's h pointing next hops; aggregated over uniformly sampled source/destination ToR pairs",
+      "dropped_spray_fraction": 0.0,
+      "hop_distribution": [
+        {
+          "cumulative_fraction": 0.043478260869565216,
+          "hops": 1,
+          "path_fraction": 0.043478260869565216
+        },
+        {
+          "cumulative_fraction": 0.17391304347826086,
+          "hops": 2,
+          "path_fraction": 0.13043478260869565
+        },
+        {
+          "cumulative_fraction": 0.5652173913043479,
+          "hops": 3,
+          "path_fraction": 0.391304347826087
+        },
+        {
+          "cumulative_fraction": 0.9311594202898552,
+          "hops": 4,
+          "path_fraction": 0.36594202898550726
+        },
+        {
+          "cumulative_fraction": 1.0000000000000002,
+          "hops": 5,
+          "path_fraction": 0.06884057971014493
+        }
+      ],
+      "hop_unit": "fabric hops between ToR switches",
+      "max_hops": 5,
+      "mean_hops": 3.286231884057971,
+      "median_hops": 3,
+      "name": "Spraypoint path length distribution",
+      "pair_mean_hops": {
+        "max": 4.75,
+        "mean": 3.286231884057971,
+        "median": 3.25,
+        "min": 2.25
+      },
+      "parameters": {},
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "h": 1,
+          "hash_key": "spraypoint",
+          "l": null,
+          "p": 4
+        }
+      },
+      "source_destination_pairs": 552,
+      "tor_count": 24,
+      "unreachable_fraction": 0.0,
+      "unreachable_pairs": 0
+    }
+  ],
+  "machine": "rng",
+  "routing": {
+    "name": "Spraypoint",
+    "parameters": {
+      "h": 1,
+      "hash_key": "spraypoint",
+      "l": null,
+      "p": 4
+    }
+  },
+  "routing_setup": null,
+  "run_id": "20261202T153958915425Z",
+  "run_name": "rng-02-24tor-path-length",
+  "software": {
+    "fnss": "0.9.1",
+    "mininet_module_path": "/home/rng/mininet-env/lib/python3.10/site-packages/mininet/__init__.py",
+    "networkx": "3.4.2",
+    "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+  },
+  "started_at": "2026-12-02T15:39:58.917253+00:00",
+  "status": "completed",
+  "topology": {
+    "edge_count": 144,
+    "edges": [
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "25"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "26"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "27"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "5"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "28"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "31"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "48"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "49"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "50"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "51"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "52"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "53"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "54"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "55"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "56"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "57"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "58"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "59"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "60"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "61"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "62"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "63"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "64"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "65"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "66"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "67"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "68"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "69"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "70"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "71"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "72"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "73"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "74"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "75"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "76"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "77"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "78"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "79"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "80"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "81"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "82"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "83"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "84"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "85"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "86"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "87"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "88"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "89"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "90"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "91"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "92"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "93"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "94"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "95"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "18",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "96"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "97"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "98"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "99"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "100"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "101"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "102"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "103"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "104"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "105"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "106"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "107"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "108"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "109"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "110"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "111"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 3.333333,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "22",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "112"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "113"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "114"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "115"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "116"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "117"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "118"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "119"
+      }
+    ],
+    "name": "RNG random graph",
+    "node_count": 120,
+    "nodes": [
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "0"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "1"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "2"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "3"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "4"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "5"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "6"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "7"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "8"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "9"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "10"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "11"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "12"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "13"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "14"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "15"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "16"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "17"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "18"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "19"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "20"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "21"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "22"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "23"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "24"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "25"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "26"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "27"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "28"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "29"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "30"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "31"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "32"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "33"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "34"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "35"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "36"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "37"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "38"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "39"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "40"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "41"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "42"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "43"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "44"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "45"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "46"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "47"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "48"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "49"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "50"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "51"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "52"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "53"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "54"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "55"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "56"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "57"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "58"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "59"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "60"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "61"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "62"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "63"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "64"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "65"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "66"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "67"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "68"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "69"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "70"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "71"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "72"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "73"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "74"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "75"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "76"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "77"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "78"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "79"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "80"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "81"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "82"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "83"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "84"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "85"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "86"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "87"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "88"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "89"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "90"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "91"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "92"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "93"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "94"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "95"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "96"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "97"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "98"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "99"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "100"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "101"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "102"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "103"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "104"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "105"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "106"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "107"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "108"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "109"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "110"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "111"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "112"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "113"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "114"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "115"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "116"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "117"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "118"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "119"
+      }
+    ],
+    "parameters": {
+      "d": 4,
+      "fabric_link_mbps": 3.333333,
+      "host_link_mbps": 10,
+      "hosts_per_switch": 4,
+      "n": 24,
+      "seed": 1
+    }
+  },
+  "traffic": null,
+  "working_directory": "/home/rng/Evaluating_RNG"
+}

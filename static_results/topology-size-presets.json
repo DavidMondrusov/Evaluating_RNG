@@ -1,0 +1,5921 @@
+{
+  "schema_version": 1,
+  "description": "Matched topology-size presets (20 RNG, 20 Clos fat-tree, 20 Azure Clos). Static topology and path-length results are populated from the corresponding batches; RNG maximum_oversubscription_ratio remains null for a separate analysis.",
+  "presets": [
+    {
+      "id": "RNG-01",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 4.444444,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1
+        }
+      },
+      "derived": {
+        "tor_count": 12,
+        "total_switches": 12,
+        "host_count": 48,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 66,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 3,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 3,
+            "mean": 3.0,
+            "median": 3.0,
+            "min": 3
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 2.015151515151515,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 66,
+          "total_pairs": 66,
+          "sampled": false,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 1,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 2
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 132,
+          "mean_hops": 2.9242424242424243,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.0,
+            "mean": 2.9242424242424243,
+            "median": 3.0,
+            "min": 1.9999999999999998
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.09090909090909098,
+              "hops": 1,
+              "path_fraction": 0.09090909090909098
+            },
+            {
+              "cumulative_fraction": 0.27272727272727276,
+              "hops": 2,
+              "path_fraction": 0.18181818181818177
+            },
+            {
+              "cumulative_fraction": 0.7272727272727275,
+              "hops": 3,
+              "path_fraction": 0.4545454545454547
+            },
+            {
+              "cumulative_fraction": 0.9848484848484851,
+              "hops": 4,
+              "path_fraction": 0.2575757575757575
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 5,
+              "path_fraction": 0.015151515151515157
+            }
+          ],
+          "dropped_spray_fraction": 0.0
+        }
+      }
+    },
+    {
+      "id": "RNG-02",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 24,
+          "d": 4,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.333333,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1
+        }
+      },
+      "derived": {
+        "tor_count": 24,
+        "total_switches": 24,
+        "host_count": 96,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 144,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 2.2890625,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 276,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 1,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 552,
+          "mean_hops": 3.286231884057971,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.75,
+            "mean": 3.286231884057971,
+            "median": 3.25,
+            "min": 2.25
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.043478260869565216,
+              "hops": 1,
+              "path_fraction": 0.043478260869565216
+            },
+            {
+              "cumulative_fraction": 0.17391304347826086,
+              "hops": 2,
+              "path_fraction": 0.13043478260869565
+            },
+            {
+              "cumulative_fraction": 0.5652173913043479,
+              "hops": 3,
+              "path_fraction": 0.391304347826087
+            },
+            {
+              "cumulative_fraction": 0.9311594202898552,
+              "hops": 4,
+              "path_fraction": 0.36594202898550726
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 5,
+              "path_fraction": 0.06884057971014493
+            }
+          ],
+          "dropped_spray_fraction": 0.0
+        }
+      }
+    },
+    {
+      "id": "RNG-03",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 36,
+          "d": 6,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.222222,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 36,
+        "total_switches": 36,
+        "host_count": 144,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 252,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 6,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 6,
+            "mean": 6.0,
+            "median": 6.0,
+            "min": 6
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.1640625,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 630,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 1260,
+          "mean_hops": 3.153174603174603,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.166666666666667,
+            "mean": 3.1531746031746444,
+            "median": 3.166666666666667,
+            "min": 2.333333333333333
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0285714285714286,
+              "hops": 1,
+              "path_fraction": 0.0285714285714286
+            },
+            {
+              "cumulative_fraction": 0.17142857142857135,
+              "hops": 2,
+              "path_fraction": 0.14285714285714274
+            },
+            {
+              "cumulative_fraction": 0.6515873015873016,
+              "hops": 3,
+              "path_fraction": 0.48015873015873023
+            },
+            {
+              "cumulative_fraction": 0.9952380952380953,
+              "hops": 4,
+              "path_fraction": 0.34365079365079365
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.004761904761904764
+            }
+          ],
+          "dropped_spray_fraction": 6.053358872360972e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-04",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 48,
+          "d": 8,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.666667,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 48,
+        "total_switches": 48,
+        "host_count": 192,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 384,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 8,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 8,
+            "mean": 8.0,
+            "median": 8.0,
+            "min": 8
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.046875,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 1128,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 2256,
+          "mean_hops": 3.144060283687943,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 3.875,
+            "mean": 3.1440602836879434,
+            "median": 3.125,
+            "min": 2.25
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.02127659574468085,
+              "hops": 1,
+              "path_fraction": 0.02127659574468085
+            },
+            {
+              "cumulative_fraction": 0.1702127659574468,
+              "hops": 2,
+              "path_fraction": 0.14893617021276595
+            },
+            {
+              "cumulative_fraction": 0.6648936170212766,
+              "hops": 3,
+              "path_fraction": 0.4946808510638298
+            },
+            {
+              "cumulative_fraction": 0.9995567375886525,
+              "hops": 4,
+              "path_fraction": 0.3346631205673759
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.0004432624113475177
+            }
+          ],
+          "dropped_spray_fraction": 0.0
+        }
+      }
+    },
+    {
+      "id": "RNG-05",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 60,
+          "d": 10,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.333333,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 60,
+        "total_switches": 60,
+        "host_count": 240,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 540,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 10,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 10,
+            "mean": 10.0,
+            "median": 10.0,
+            "min": 10
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 1.9140625,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 1770,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 3540,
+          "mean_hops": 3.16468926553672,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 3.8000000000000003,
+            "mean": 3.164689265536711,
+            "median": 3.2,
+            "min": 2.3000000000000003
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.016949152542373006,
+              "hops": 1,
+              "path_fraction": 0.016949152542373006
+            },
+            {
+              "cumulative_fraction": 0.16949152542373125,
+              "hops": 2,
+              "path_fraction": 0.15254237288135825
+            },
+            {
+              "cumulative_fraction": 0.6491525423728821,
+              "hops": 3,
+              "path_fraction": 0.4796610169491508
+            },
+            {
+              "cumulative_fraction": 0.9997175141242939,
+              "hops": 4,
+              "path_fraction": 0.35056497175141177
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.000282485875706214
+            }
+          ],
+          "dropped_spray_fraction": 1.1886286054602664e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-06",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 72,
+          "d": 12,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.111111,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 72,
+        "total_switches": 72,
+        "host_count": 288,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 720,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 12,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 12,
+            "mean": 12.0,
+            "median": 12.0,
+            "min": 12
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 1.8515625,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 2556,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 5112,
+          "mean_hops": 3.163145539906103,
+          "median_hops": 3,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 3.75,
+            "mean": 3.163145539906104,
+            "median": 3.1666666666666665,
+            "min": 2.5
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.014084507042253586,
+              "hops": 1,
+              "path_fraction": 0.014084507042253586
+            },
+            {
+              "cumulative_fraction": 0.16901408450704253,
+              "hops": 2,
+              "path_fraction": 0.15492957746478894
+            },
+            {
+              "cumulative_fraction": 0.653755868544601,
+              "hops": 3,
+              "path_fraction": 0.4847417840375584
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 4,
+              "path_fraction": 0.3462441314553992
+            }
+          ],
+          "dropped_spray_fraction": 5.996333667820926e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-07",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.952381,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 96,
+        "total_switches": 96,
+        "host_count": 384,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1056,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 14,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 14,
+            "mean": 14.0,
+            "median": 14.0,
+            "min": 14
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 1.8828125,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 4560,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 9120,
+          "mean_hops": 3.247478070175438,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 3.9285714285714284,
+            "mean": 3.2474780701752897,
+            "median": 3.2857142857142856,
+            "min": 2.571428571428571
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.010526315789473691,
+              "hops": 1,
+              "path_fraction": 0.010526315789473691
+            },
+            {
+              "cumulative_fraction": 0.14736842105263098,
+              "hops": 2,
+              "path_fraction": 0.1368421052631573
+            },
+            {
+              "cumulative_fraction": 0.5948464912280711,
+              "hops": 3,
+              "path_fraction": 0.4474780701754401
+            },
+            {
+              "cumulative_fraction": 0.9997807017543859,
+              "hops": 4,
+              "path_fraction": 0.40493421052631484
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.00021929824561403867
+            }
+          ],
+          "dropped_spray_fraction": 1.8336940153430628e-16
+        }
+      }
+    },
+    {
+      "id": "RNG-08",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 120,
+          "d": 16,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.833333,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 120,
+        "total_switches": 120,
+        "host_count": 480,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1440,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 16,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 16,
+            "mean": 16.0,
+            "median": 16.0,
+            "min": 16
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 1.984375,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 7140,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 14280,
+          "mean_hops": 3.310504201680672,
+          "median_hops": 3,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 3.875,
+            "mean": 3.310504201680672,
+            "median": 3.3125,
+            "min": 2.4375
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.008403361344537815,
+              "hops": 1,
+              "path_fraction": 0.008403361344537815
+            },
+            {
+              "cumulative_fraction": 0.13445378151260504,
+              "hops": 2,
+              "path_fraction": 0.12605042016806722
+            },
+            {
+              "cumulative_fraction": 0.5467787114845938,
+              "hops": 3,
+              "path_fraction": 0.4123249299719888
+            },
+            {
+              "cumulative_fraction": 0.999859943977591,
+              "hops": 4,
+              "path_fraction": 0.4530812324929972
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.00014005602240896358
+            }
+          ],
+          "dropped_spray_fraction": 0.0
+        }
+      }
+    },
+    {
+      "id": "RNG-09",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 144,
+          "d": 20,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.666667,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 144,
+        "total_switches": 144,
+        "host_count": 576,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2016,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 20,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 20,
+            "mean": 20.0,
+            "median": 20.0,
+            "min": 20
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 1.921875,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 10296,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 20592,
+          "mean_hops": 3.293851981351983,
+          "median_hops": 3,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 3.9,
+            "mean": 3.293851981352067,
+            "median": 3.3,
+            "min": 2.6
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0069930069930069306,
+              "hops": 1,
+              "path_fraction": 0.0069930069930069306
+            },
+            {
+              "cumulative_fraction": 0.13986013986014018,
+              "hops": 2,
+              "path_fraction": 0.13286713286713325
+            },
+            {
+              "cumulative_fraction": 0.55929487179487,
+              "hops": 3,
+              "path_fraction": 0.41943473193472985
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.44070512820512997
+            }
+          ],
+          "dropped_spray_fraction": 4.0813851478304365e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-10",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 180,
+          "d": 21,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.634921,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 180,
+        "total_switches": 180,
+        "host_count": 720,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2610,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 21,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 21,
+            "mean": 21.0,
+            "median": 21.0,
+            "min": 21
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 1.96875,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 16110,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 32220,
+          "mean_hops": 3.387957790192394,
+          "median_hops": 4,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 3.904761904761904,
+            "mean": 3.387957790193429,
+            "median": 3.3809523809523814,
+            "min": 2.714285714285714
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.005586592178770589,
+              "hops": 1,
+              "path_fraction": 0.005586592178770589
+            },
+            {
+              "cumulative_fraction": 0.11731843575421252,
+              "hops": 2,
+              "path_fraction": 0.11173184357544194
+            },
+            {
+              "cumulative_fraction": 0.4891371818746232,
+              "hops": 3,
+              "path_fraction": 0.37181874612041066
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.5108628181253768
+            }
+          ],
+          "dropped_spray_fraction": 3.408887766175256e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-11",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 216,
+          "d": 21,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.634921,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 216,
+        "total_switches": 216,
+        "host_count": 864,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 3132,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 21,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 21,
+            "mean": 21.0,
+            "median": 21.0,
+            "min": 21
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.046875,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 23220,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 46440,
+          "mean_hops": 3.4790051679585443,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.0,
+            "mean": 3.4790051679594627,
+            "median": 3.4761904761904767,
+            "min": 2.8095238095238093
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.004651162790697371,
+              "hops": 1,
+              "path_fraction": 0.004651162790697371
+            },
+            {
+              "cumulative_fraction": 0.09767441860469424,
+              "hops": 2,
+              "path_fraction": 0.09302325581399687
+            },
+            {
+              "cumulative_fraction": 0.4187553832903368,
+              "hops": 3,
+              "path_fraction": 0.32108096468564257
+            },
+            {
+              "cumulative_fraction": 0.9999138673557278,
+              "hops": 4,
+              "path_fraction": 0.5811584840653911
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 8.61326442721787e-05
+            }
+          ],
+          "dropped_spray_fraction": 5.713680079358579e-18
+        }
+      }
+    },
+    {
+      "id": "RNG-12",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 264,
+          "d": 22,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.606061,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 264,
+        "total_switches": 264,
+        "host_count": 1056,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 3960,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 22,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 22,
+            "mean": 22.0,
+            "median": 22.0,
+            "min": 22
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.0390625,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 34716,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 69432,
+          "mean_hops": 3.546433920958637,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.0,
+            "mean": 3.546433920957894,
+            "median": 3.545454545454546,
+            "min": 2.909090909090909
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0038022813688209367,
+              "hops": 1,
+              "path_fraction": 0.0038022813688209367
+            },
+            {
+              "cumulative_fraction": 0.08365019011407918,
+              "hops": 2,
+              "path_fraction": 0.07984790874525824
+            },
+            {
+              "cumulative_fraction": 0.36647367208202575,
+              "hops": 3,
+              "path_fraction": 0.2828234819679466
+            },
+            {
+              "cumulative_fraction": 0.9996399354764374,
+              "hops": 4,
+              "path_fraction": 0.6331662633944116
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.0003600645235626331
+            }
+          ],
+          "dropped_spray_fraction": 2.654352778081806e-19
+        }
+      }
+    },
+    {
+      "id": "RNG-13",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 312,
+          "d": 22,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.606061,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 312,
+        "total_switches": 312,
+        "host_count": 1248,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 4680,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 22,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 22,
+            "mean": 22.0,
+            "median": 22.0,
+            "min": 22
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.1328125,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 48516,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 97032,
+          "mean_hops": 3.610509934866744,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.045454545454546,
+            "mean": 3.6105099348666947,
+            "median": 3.6363636363636362,
+            "min": 2.954545454545454
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.003215434083601244,
+              "hops": 1,
+              "path_fraction": 0.003215434083601244
+            },
+            {
+              "cumulative_fraction": 0.07073954983926702,
+              "hops": 2,
+              "path_fraction": 0.06752411575566578
+            },
+            {
+              "cumulative_fraction": 0.3168439277764697,
+              "hops": 3,
+              "path_fraction": 0.2461043779372027
+            },
+            {
+              "cumulative_fraction": 0.9986911534339187,
+              "hops": 4,
+              "path_fraction": 0.681847225657449
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.001308846566081367
+            }
+          ],
+          "dropped_spray_fraction": 4.640689221676532e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-14",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 360,
+          "d": 22,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.606061,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 360,
+        "total_switches": 360,
+        "host_count": 1440,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 5400,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 22,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 22,
+            "mean": 22.0,
+            "median": 22.0,
+            "min": 22
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.2421875,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 64620,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 129240,
+          "mean_hops": 3.659571340142293,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.090909090909092,
+            "mean": 3.6595713401430023,
+            "median": 3.6818181818181817,
+            "min": 2.954545454545454
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.002785515320333469,
+              "hops": 1,
+              "path_fraction": 0.002785515320333469
+            },
+            {
+              "cumulative_fraction": 0.061281337047392574,
+              "hops": 2,
+              "path_fraction": 0.058495821727059104
+            },
+            {
+              "cumulative_fraction": 0.27933302383167075,
+              "hops": 3,
+              "path_fraction": 0.21805168678427816
+            },
+            {
+              "cumulative_fraction": 0.9970287836583112,
+              "hops": 4,
+              "path_fraction": 0.7176957598266404
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 5,
+              "path_fraction": 0.0029712163416890686
+            }
+          ],
+          "dropped_spray_fraction": 8.367047554819734e-17
+        }
+      }
+    },
+    {
+      "id": "RNG-15",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 408,
+          "d": 23,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.57971,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 408,
+        "total_switches": 408,
+        "host_count": 1632,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 6324,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 23,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 23,
+            "mean": 23.0,
+            "median": 23.0,
+            "min": 23
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.171875,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 83028,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 166056,
+          "mean_hops": 3.68574456809754,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.08695652173913,
+            "mean": 3.685744568097622,
+            "median": 3.6956521739130435,
+            "min": 2.913043478260869
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0024570024570004056,
+              "hops": 1,
+              "path_fraction": 0.0024570024570004056
+            },
+            {
+              "cumulative_fraction": 0.056511056511086816,
+              "hops": 2,
+              "path_fraction": 0.05405405405408641
+            },
+            {
+              "cumulative_fraction": 0.2592920460566912,
+              "hops": 3,
+              "path_fraction": 0.2027809895456044
+            },
+            {
+              "cumulative_fraction": 0.9959953268776822,
+              "hops": 4,
+              "path_fraction": 0.736703280820991
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 5,
+              "path_fraction": 0.004004673122317911
+            }
+          ],
+          "dropped_spray_fraction": 2.8774028868393947e-16
+        }
+      }
+    },
+    {
+      "id": "RNG-16",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 456,
+          "d": 23,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.57971,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 456,
+        "total_switches": 456,
+        "host_count": 1824,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 7068,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 23,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 23,
+            "mean": 23.0,
+            "median": 23.0,
+            "min": 23
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.2734375,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 103740,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 207480,
+          "mean_hops": 3.7203007518796127,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.086956521739131,
+            "mean": 3.720300751882228,
+            "median": 3.7391304347826084,
+            "min": 2.9565217391304346
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.00219780219780134,
+              "hops": 1,
+              "path_fraction": 0.00219780219780134
+            },
+            {
+              "cumulative_fraction": 0.05054945054953171,
+              "hops": 2,
+              "path_fraction": 0.04835164835173037
+            },
+            {
+              "cumulative_fraction": 0.23396471949103942,
+              "hops": 3,
+              "path_fraction": 0.18341526894150773
+            },
+            {
+              "cumulative_fraction": 0.9929872758820146,
+              "hops": 4,
+              "path_fraction": 0.7590225563909752
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.007012724117985441
+            }
+          ],
+          "dropped_spray_fraction": 3.059582662411545e-16
+        }
+      }
+    },
+    {
+      "id": "RNG-17",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 504,
+          "d": 23,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.57971,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 504,
+        "total_switches": 504,
+        "host_count": 2016,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 7812,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 23,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 23,
+            "mean": 23.0,
+            "median": 23.0,
+            "min": 23
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.265625,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 126756,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 253512,
+          "mean_hops": 3.7508796427780275,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.173913043478261,
+            "mean": 3.750879642783055,
+            "median": 3.7826086956521734,
+            "min": 3.000000000000001
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0019880715705770397,
+              "hops": 1,
+              "path_fraction": 0.0019880715705770397
+            },
+            {
+              "cumulative_fraction": 0.045725646123386594,
+              "hops": 2,
+              "path_fraction": 0.043737574552809556
+            },
+            {
+              "cumulative_fraction": 0.21334690271081466,
+              "hops": 3,
+              "path_fraction": 0.16762125658742807
+            },
+            {
+              "cumulative_fraction": 0.9880597368171947,
+              "hops": 4,
+              "path_fraction": 0.77471283410638
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.011940263182805387
+            }
+          ],
+          "dropped_spray_fraction": 3.2072890631747353e-16
+        }
+      }
+    },
+    {
+      "id": "RNG-18",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 552,
+          "d": 24,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.555556,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 552,
+        "total_switches": 552,
+        "host_count": 2208,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 8832,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 24,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 24,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.2578125,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 152076,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 304152,
+          "mean_hops": 3.7630362450354196,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.166666666666667,
+            "mean": 3.763036245029989,
+            "median": 3.7916666666666665,
+            "min": 3.0416666666666674
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.001814882032668095,
+              "hops": 1,
+              "path_fraction": 0.001814882032668095
+            },
+            {
+              "cumulative_fraction": 0.04355716878400252,
+              "hops": 2,
+              "path_fraction": 0.04174228675133443
+            },
+            {
+              "cumulative_fraction": 0.20395723191033643,
+              "hops": 3,
+              "path_fraction": 0.1604000631263339
+            },
+            {
+              "cumulative_fraction": 0.9876344722375746,
+              "hops": 4,
+              "path_fraction": 0.7836772403272382
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 5,
+              "path_fraction": 0.012365527762425646
+            }
+          ],
+          "dropped_spray_fraction": 2.767574520994836e-16
+        }
+      }
+    },
+    {
+      "id": "RNG-19",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 600,
+          "d": 24,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.555556,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 600,
+        "total_switches": 600,
+        "host_count": 2400,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 9600,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 24,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 24,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.28125,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 179700,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 359400,
+          "mean_hops": 3.7870979410128762,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.208333333333334,
+            "mean": 3.7870979410140544,
+            "median": 3.7916666666666665,
+            "min": 3.0833333333333335
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.00166944908180309,
+              "hops": 1,
+              "path_fraction": 0.00166944908180309
+            },
+            {
+              "cumulative_fraction": 0.040066777963235656,
+              "hops": 2,
+              "path_fraction": 0.03839732888143257
+            },
+            {
+              "cumulative_fraction": 0.18883695047298363,
+              "hops": 3,
+              "path_fraction": 0.14877017250974797
+            },
+            {
+              "cumulative_fraction": 0.9823288814691017,
+              "hops": 4,
+              "path_fraction": 0.793491930996118
+            },
+            {
+              "cumulative_fraction": 1.0000000000000002,
+              "hops": 5,
+              "path_fraction": 0.01767111853089845
+            }
+          ],
+          "dropped_spray_fraction": 2.853449252063513e-16
+        }
+      }
+    },
+    {
+      "id": "RNG-20",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 648,
+          "d": 24,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.555556,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 648,
+        "total_switches": 648,
+        "host_count": 2592,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 10368,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 24,
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": null,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 24,
+            "mean": 24.0,
+            "median": 24.0,
+            "min": 24
+          },
+          "shortest_path_hops": {
+            "max": 3,
+            "mean": 2.3359375,
+            "median": 2.0,
+            "min": 1
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 209628,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "Spraypoint",
+            "parameters": {
+              "h": 2,
+              "hash_key": "spraypoint",
+              "l": null,
+              "p": 4
+            }
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 419256,
+          "mean_hops": 3.8109508271796533,
+          "median_hops": 4,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 4.25,
+            "mean": 3.8109508271831354,
+            "median": 3.833333333333333,
+            "min": 3.125
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.001545595054095833,
+              "hops": 1,
+              "path_fraction": 0.001545595054095833
+            },
+            {
+              "cumulative_fraction": 0.03709428129825529,
+              "hops": 2,
+              "path_fraction": 0.03554868624415945
+            },
+            {
+              "cumulative_fraction": 0.1751412025110754,
+              "hops": 3,
+              "path_fraction": 0.1380469212128201
+            },
+            {
+              "cumulative_fraction": 0.9752680939569205,
+              "hops": 4,
+              "path_fraction": 0.8001268914458451
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.024731906043079583
+            }
+          ],
+          "dropped_spray_fraction": 2.9081283423789303e-16
+        }
+      }
+    },
+    {
+      "id": "FAT-01",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 12,
+        "total_switches": 22,
+        "host_count": 48,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 112,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.090909090909091,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 66,
+          "total_pairs": 66,
+          "sampled": false,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 132,
+          "mean_hops": 3.090909090909091,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.090909090909091,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.45454545454545453,
+              "hops": 2,
+              "path_fraction": 0.45454545454545453
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.5454545454545454
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-02",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 24,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 24,
+        "total_switches": 44,
+        "host_count": 96,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 224,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.640625,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 276,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 552,
+          "mean_hops": 3.5652173913043477,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.5652173913043477,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.21739130434782608,
+              "hops": 2,
+              "path_fraction": 0.21739130434782608
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.782608695652174
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-03",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 36,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 36,
+        "total_switches": 66,
+        "host_count": 144,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 336,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.703125,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 630,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 1260,
+          "mean_hops": 3.7142857142857144,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.7142857142857144,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.14285714285714285,
+              "hops": 2,
+              "path_fraction": 0.14285714285714285
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-04",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 48,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 48,
+        "total_switches": 88,
+        "host_count": 192,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 448,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.859375,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 1128,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 2256,
+          "mean_hops": 3.7872340425531914,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.7872340425531914,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.10638297872340426,
+              "hops": 2,
+              "path_fraction": 0.10638297872340426
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.8936170212765957
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-05",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 60,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 60,
+        "total_switches": 110,
+        "host_count": 240,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 560,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.875,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 1770,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 3540,
+          "mean_hops": 3.830508474576271,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.830508474576271,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0847457627118644,
+              "hops": 2,
+              "path_fraction": 0.0847457627118644
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.9152542372881356
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-06",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 72,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 72,
+        "total_switches": 132,
+        "host_count": 288,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 672,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 6,
+            "mean": 3.96875,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 2556,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 5112,
+          "mean_hops": 3.859154929577465,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.859154929577465,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.07042253521126761,
+              "hops": 2,
+              "path_fraction": 0.07042253521126761
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.9295774647887324
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-07",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 96,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 96,
+        "total_switches": 176,
+        "host_count": 384,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 896,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 2.15625,
+            "median": 4.0,
+            "min": 0
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.7681159420289854,
+            "median": 4,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 4560,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 9120,
+          "mean_hops": 3.7872340425531914,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.7872340425531914,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 4608,
+          "unreachable_fraction": 0.5052631578947369,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.10638297872340426,
+              "hops": 2,
+              "path_fraction": 0.10638297872340426
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.8936170212765957
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-08",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 120,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 120,
+        "total_switches": 220,
+        "host_count": 480,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1120,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 10,
+            "mean": 5.75,
+            "median": 6.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 7140,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 14280,
+          "mean_hops": 5.529411764705882,
+          "median_hops": 4.0,
+          "max_hops": 8,
+          "pair_mean_hops": {
+            "max": 8,
+            "mean": 5.529411764705882,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.04201680672268908,
+              "hops": 2,
+              "path_fraction": 0.04201680672268908
+            },
+            {
+              "cumulative_fraction": 0.5966386554621849,
+              "hops": 4,
+              "path_fraction": 0.5546218487394958
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 8,
+              "path_fraction": 0.40336134453781514
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-09",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 144,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 144,
+        "total_switches": 264,
+        "host_count": 576,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1344,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 1.03125,
+            "median": 0.0,
+            "min": 0
+          },
+          "shortest_path_hops": {
+            "max": 4,
+            "mean": 3.757575757575758,
+            "median": 4,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 10296,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 20592,
+          "mean_hops": 3.7872340425531914,
+          "median_hops": 4.0,
+          "max_hops": 4,
+          "pair_mean_hops": {
+            "max": 4,
+            "mean": 3.7872340425531914,
+            "median": 4.0,
+            "min": 2
+          },
+          "unreachable_pairs": 13824,
+          "unreachable_fraction": 0.6713286713286714,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.10638297872340426,
+              "hops": 2,
+              "path_fraction": 0.10638297872340426
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 4,
+              "path_fraction": 0.8936170212765957
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-10",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 180,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 180,
+        "total_switches": 330,
+        "host_count": 720,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1680,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 12,
+            "mean": 7.546875,
+            "median": 8.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 16110,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 32220,
+          "mean_hops": 6.625698324022347,
+          "median_hops": 8.0,
+          "max_hops": 12,
+          "pair_mean_hops": {
+            "max": 12,
+            "mean": 6.625698324022347,
+            "median": 8.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.027932960893854747,
+              "hops": 2,
+              "path_fraction": 0.027932960893854747
+            },
+            {
+              "cumulative_fraction": 0.46368715083798884,
+              "hops": 4,
+              "path_fraction": 0.43575418994413406
+            },
+            {
+              "cumulative_fraction": 0.8659217877094972,
+              "hops": 8,
+              "path_fraction": 0.4022346368715084
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 12,
+              "path_fraction": 0.1340782122905028
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-11",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 216,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 216,
+        "total_switches": 396,
+        "host_count": 864,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2016,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 18,
+            "mean": 10.40625,
+            "median": 12.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 23220,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 46440,
+          "mean_hops": 9.311627906976744,
+          "median_hops": 8.0,
+          "max_hops": 16,
+          "pair_mean_hops": {
+            "max": 16,
+            "mean": 9.311627906976744,
+            "median": 8.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.023255813953488372,
+              "hops": 2,
+              "path_fraction": 0.023255813953488372
+            },
+            {
+              "cumulative_fraction": 0.3302325581395349,
+              "hops": 4,
+              "path_fraction": 0.30697674418604654
+            },
+            {
+              "cumulative_fraction": 0.5534883720930233,
+              "hops": 8,
+              "path_fraction": 0.22325581395348837
+            },
+            {
+              "cumulative_fraction": 0.7767441860465116,
+              "hops": 12,
+              "path_fraction": 0.22325581395348837
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 16,
+              "path_fraction": 0.22325581395348837
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-12",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 264,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 264,
+        "total_switches": 484,
+        "host_count": 1056,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2464,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 20,
+            "mean": 11.953125,
+            "median": 12.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 34716,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 69432,
+          "mean_hops": 11.262357414448669,
+          "median_hops": 12.0,
+          "max_hops": 20,
+          "pair_mean_hops": {
+            "max": 20,
+            "mean": 11.262357414448669,
+            "median": 12.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.019011406844106463,
+              "hops": 2,
+              "path_fraction": 0.019011406844106463
+            },
+            {
+              "cumulative_fraction": 0.26996197718631176,
+              "hops": 4,
+              "path_fraction": 0.2509505703422053
+            },
+            {
+              "cumulative_fraction": 0.4524714828897338,
+              "hops": 8,
+              "path_fraction": 0.18250950570342206
+            },
+            {
+              "cumulative_fraction": 0.6349809885931559,
+              "hops": 12,
+              "path_fraction": 0.18250950570342206
+            },
+            {
+              "cumulative_fraction": 0.8174904942965779,
+              "hops": 16,
+              "path_fraction": 0.18250950570342206
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 20,
+              "path_fraction": 0.18250950570342206
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-13",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 312,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 312,
+        "total_switches": 572,
+        "host_count": 1248,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2912,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 26,
+            "mean": 13.5,
+            "median": 12.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 48516,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 97032,
+          "mean_hops": 13.228295819935692,
+          "median_hops": 12.0,
+          "max_hops": 24,
+          "pair_mean_hops": {
+            "max": 24,
+            "mean": 13.228295819935692,
+            "median": 12.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.01607717041800643,
+              "hops": 2,
+              "path_fraction": 0.01607717041800643
+            },
+            {
+              "cumulative_fraction": 0.2282958199356913,
+              "hops": 4,
+              "path_fraction": 0.21221864951768488
+            },
+            {
+              "cumulative_fraction": 0.38263665594855306,
+              "hops": 8,
+              "path_fraction": 0.15434083601286175
+            },
+            {
+              "cumulative_fraction": 0.5369774919614148,
+              "hops": 12,
+              "path_fraction": 0.15434083601286175
+            },
+            {
+              "cumulative_fraction": 0.6913183279742765,
+              "hops": 16,
+              "path_fraction": 0.15434083601286175
+            },
+            {
+              "cumulative_fraction": 0.8456591639871383,
+              "hops": 20,
+              "path_fraction": 0.15434083601286175
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 24,
+              "path_fraction": 0.15434083601286175
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-14",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 360,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 360,
+        "total_switches": 660,
+        "host_count": 1440,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 3360,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 28,
+            "mean": 15.921875,
+            "median": 16.0,
+            "min": 4
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 64620,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 129240,
+          "mean_hops": 15.2033426183844,
+          "median_hops": 16.0,
+          "max_hops": 28,
+          "pair_mean_hops": {
+            "max": 28,
+            "mean": 15.2033426183844,
+            "median": 16.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.013927576601671309,
+              "hops": 2,
+              "path_fraction": 0.013927576601671309
+            },
+            {
+              "cumulative_fraction": 0.1977715877437326,
+              "hops": 4,
+              "path_fraction": 0.18384401114206128
+            },
+            {
+              "cumulative_fraction": 0.33147632311977715,
+              "hops": 8,
+              "path_fraction": 0.13370473537604458
+            },
+            {
+              "cumulative_fraction": 0.4651810584958217,
+              "hops": 12,
+              "path_fraction": 0.13370473537604458
+            },
+            {
+              "cumulative_fraction": 0.5988857938718662,
+              "hops": 16,
+              "path_fraction": 0.13370473537604458
+            },
+            {
+              "cumulative_fraction": 0.7325905292479108,
+              "hops": 20,
+              "path_fraction": 0.13370473537604458
+            },
+            {
+              "cumulative_fraction": 0.8662952646239553,
+              "hops": 24,
+              "path_fraction": 0.13370473537604458
+            },
+            {
+              "cumulative_fraction": 0.9999999999999999,
+              "hops": 28,
+              "path_fraction": 0.13370473537604458
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-15",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 408,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 408,
+        "total_switches": 748,
+        "host_count": 1632,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 3808,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 32,
+            "mean": 20.71875,
+            "median": 22.0,
+            "min": 4
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 83028,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 166056,
+          "mean_hops": 17.184275184275183,
+          "median_hops": 16.0,
+          "max_hops": 32,
+          "pair_mean_hops": {
+            "max": 32,
+            "mean": 17.184275184275183,
+            "median": 16.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.012285012285012284,
+              "hops": 2,
+              "path_fraction": 0.012285012285012284
+            },
+            {
+              "cumulative_fraction": 0.17444717444717445,
+              "hops": 4,
+              "path_fraction": 0.16216216216216217
+            },
+            {
+              "cumulative_fraction": 0.2923832923832924,
+              "hops": 8,
+              "path_fraction": 0.11793611793611794
+            },
+            {
+              "cumulative_fraction": 0.4103194103194103,
+              "hops": 12,
+              "path_fraction": 0.11793611793611794
+            },
+            {
+              "cumulative_fraction": 0.5282555282555282,
+              "hops": 16,
+              "path_fraction": 0.11793611793611794
+            },
+            {
+              "cumulative_fraction": 0.6461916461916462,
+              "hops": 20,
+              "path_fraction": 0.11793611793611794
+            },
+            {
+              "cumulative_fraction": 0.7641277641277641,
+              "hops": 24,
+              "path_fraction": 0.11793611793611794
+            },
+            {
+              "cumulative_fraction": 0.882063882063882,
+              "hops": 28,
+              "path_fraction": 0.11793611793611794
+            },
+            {
+              "cumulative_fraction": 0.9999999999999999,
+              "hops": 32,
+              "path_fraction": 0.11793611793611794
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-16",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 456,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 456,
+        "total_switches": 836,
+        "host_count": 1824,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 4256,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 38,
+            "mean": 19.296875,
+            "median": 18.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 103740,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 207480,
+          "mean_hops": 19.16923076923077,
+          "median_hops": 20.0,
+          "max_hops": 36,
+          "pair_mean_hops": {
+            "max": 36,
+            "mean": 19.16923076923077,
+            "median": 20.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.01098901098901099,
+              "hops": 2,
+              "path_fraction": 0.01098901098901099
+            },
+            {
+              "cumulative_fraction": 0.15604395604395604,
+              "hops": 4,
+              "path_fraction": 0.14505494505494507
+            },
+            {
+              "cumulative_fraction": 0.26153846153846155,
+              "hops": 8,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.36703296703296706,
+              "hops": 12,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.47252747252747257,
+              "hops": 16,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.5780219780219781,
+              "hops": 20,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.6835164835164835,
+              "hops": 24,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.789010989010989,
+              "hops": 28,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.8945054945054944,
+              "hops": 32,
+              "path_fraction": 0.1054945054945055
+            },
+            {
+              "cumulative_fraction": 0.9999999999999999,
+              "hops": 36,
+              "path_fraction": 0.1054945054945055
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-17",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 504,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 504,
+        "total_switches": 924,
+        "host_count": 2016,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 4704,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 42,
+            "mean": 19.921875,
+            "median": 18.0,
+            "min": 4
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 126756,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 253512,
+          "mean_hops": 21.157057654075548,
+          "median_hops": 20.0,
+          "max_hops": 40,
+          "pair_mean_hops": {
+            "max": 40,
+            "mean": 21.157057654075548,
+            "median": 20.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.009940357852882704,
+              "hops": 2,
+              "path_fraction": 0.009940357852882704
+            },
+            {
+              "cumulative_fraction": 0.1411530815109344,
+              "hops": 4,
+              "path_fraction": 0.1312127236580517
+            },
+            {
+              "cumulative_fraction": 0.23658051689860835,
+              "hops": 8,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.3320079522862823,
+              "hops": 12,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.4274353876739563,
+              "hops": 16,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.5228628230616302,
+              "hops": 20,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.6182902584493042,
+              "hops": 24,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.7137176938369781,
+              "hops": 28,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.8091451292246521,
+              "hops": 32,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 0.904572564612326,
+              "hops": 36,
+              "path_fraction": 0.09542743538767395
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 40,
+              "path_fraction": 0.09542743538767395
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-18",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 552,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 552,
+        "total_switches": 1012,
+        "host_count": 2208,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 5152,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 46,
+            "mean": 22.6875,
+            "median": 22.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 152076,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 304152,
+          "mean_hops": 23.147005444646098,
+          "median_hops": 24.0,
+          "max_hops": 44,
+          "pair_mean_hops": {
+            "max": 44,
+            "mean": 23.147005444646098,
+            "median": 24.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.009074410163339383,
+              "hops": 2,
+              "path_fraction": 0.009074410163339383
+            },
+            {
+              "cumulative_fraction": 0.12885662431941924,
+              "hops": 4,
+              "path_fraction": 0.11978221415607986
+            },
+            {
+              "cumulative_fraction": 0.21597096188747733,
+              "hops": 8,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.3030852994555354,
+              "hops": 12,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.3901996370235935,
+              "hops": 16,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.4773139745916516,
+              "hops": 20,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.5644283121597097,
+              "hops": 24,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.6515426497277678,
+              "hops": 28,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.7386569872958259,
+              "hops": 32,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.8257713248638839,
+              "hops": 36,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 0.912885662431942,
+              "hops": 40,
+              "path_fraction": 0.08711433756805807
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 44,
+              "path_fraction": 0.08711433756805807
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-19",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 600,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 600,
+        "total_switches": 1100,
+        "host_count": 2400,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 5600,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 48,
+            "mean": 25.5625,
+            "median": 26.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 179700,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 359400,
+          "mean_hops": 25.13856427378965,
+          "median_hops": 24.0,
+          "max_hops": 48,
+          "pair_mean_hops": {
+            "max": 48,
+            "mean": 25.13856427378965,
+            "median": 24.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.008347245409015025,
+              "hops": 2,
+              "path_fraction": 0.008347245409015025
+            },
+            {
+              "cumulative_fraction": 0.11853088480801335,
+              "hops": 4,
+              "path_fraction": 0.11018363939899833
+            },
+            {
+              "cumulative_fraction": 0.19866444073455758,
+              "hops": 8,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.27879799666110183,
+              "hops": 12,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.3589315525876461,
+              "hops": 16,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.43906510851419034,
+              "hops": 20,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.5191986644407346,
+              "hops": 24,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.5993322203672788,
+              "hops": 28,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.6794657762938231,
+              "hops": 32,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.7595993322203674,
+              "hops": 36,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.8397328881469116,
+              "hops": 40,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 0.9198664440734559,
+              "hops": 44,
+              "path_fraction": 0.08013355592654424
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 48,
+              "path_fraction": 0.08013355592654424
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "FAT-20",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 648,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 648,
+        "total_switches": 1188,
+        "host_count": 2592,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 6048,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 3.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 52,
+            "mean": 29.234375,
+            "median": 30.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 209628,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 419256,
+          "mean_hops": 27.131375579598146,
+          "median_hops": 28.0,
+          "max_hops": 52,
+          "pair_mean_hops": {
+            "max": 52,
+            "mean": 27.131375579598146,
+            "median": 28.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0077279752704791345,
+              "hops": 2,
+              "path_fraction": 0.0077279752704791345
+            },
+            {
+              "cumulative_fraction": 0.10973724884080371,
+              "hops": 4,
+              "path_fraction": 0.10200927357032458
+            },
+            {
+              "cumulative_fraction": 0.18392581143740339,
+              "hops": 8,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.25811437403400306,
+              "hops": 12,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.33230293663060273,
+              "hops": 16,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.4064914992272024,
+              "hops": 20,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.4806800618238021,
+              "hops": 24,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.5548686244204017,
+              "hops": 28,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.6290571870170014,
+              "hops": 32,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.7032457496136011,
+              "hops": 36,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.7774343122102008,
+              "hops": 40,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.8516228748068004,
+              "hops": 44,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.9258114374034001,
+              "hops": 48,
+              "path_fraction": 0.07418856259659969
+            },
+            {
+              "cumulative_fraction": 0.9999999999999998,
+              "hops": 52,
+              "path_fraction": 0.07418856259659969
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-01",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 2,
+          "tors_per_pod": 3,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 3,
+          "inter_podset_links": 2,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 12,
+        "total_switches": 34,
+        "host_count": 48,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 150,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.181818181818182,
+            "median": 5.0,
+            "min": 2
+          },
+          "analyzed_pairs": 66,
+          "total_pairs": 66,
+          "sampled": false,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 132,
+          "mean_hops": 4.181818181818182,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.181818181818182,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.18181818181818182,
+              "hops": 2,
+              "path_fraction": 0.18181818181818182
+            },
+            {
+              "cumulative_fraction": 0.45454545454545453,
+              "hops": 4,
+              "path_fraction": 0.2727272727272727
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5454545454545454
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-02",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 4,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 4,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 24,
+        "total_switches": 56,
+        "host_count": 96,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 300,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.390625,
+            "median": 5.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 276,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 552,
+          "mean_hops": 4.260869565217392,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.260869565217392,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.13043478260869565,
+              "hops": 2,
+              "path_fraction": 0.13043478260869565
+            },
+            {
+              "cumulative_fraction": 0.4782608695652174,
+              "hops": 4,
+              "path_fraction": 0.34782608695652173
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5217391304347826
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-03",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 36,
+        "total_switches": 72,
+        "host_count": 144,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 450,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.1484375,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 630,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 1260,
+          "mean_hops": 4.228571428571429,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.228571428571429,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.14285714285714285,
+              "hops": 2,
+              "path_fraction": 0.14285714285714285
+            },
+            {
+              "cumulative_fraction": 0.4857142857142857,
+              "hops": 4,
+              "path_fraction": 0.34285714285714286
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5142857142857142
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-04",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 4,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 4,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 48,
+        "total_switches": 92,
+        "host_count": 192,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 600,
+        "build_class": "light",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3125,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 1128,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 2256,
+          "mean_hops": 4.297872340425532,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.297872340425532,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.10638297872340426,
+              "hops": 2,
+              "path_fraction": 0.10638297872340426
+            },
+            {
+              "cumulative_fraction": 0.48936170212765956,
+              "hops": 4,
+              "path_fraction": 0.3829787234042553
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5106382978723404
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-05",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 5,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 5,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 60,
+        "total_switches": 112,
+        "host_count": 240,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 750,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3984375,
+            "median": 5.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 1770,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 3540,
+          "mean_hops": 4.338983050847458,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.338983050847458,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.0847457627118644,
+              "hops": 2,
+              "path_fraction": 0.0847457627118644
+            },
+            {
+              "cumulative_fraction": 0.4915254237288136,
+              "hops": 4,
+              "path_fraction": 0.4067796610169492
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5084745762711864
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-06",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 72,
+        "total_switches": 132,
+        "host_count": 288,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 900,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3515625,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 2556,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 5112,
+          "mean_hops": 4.366197183098592,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.366197183098592,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.07042253521126761,
+              "hops": 2,
+              "path_fraction": 0.07042253521126761
+            },
+            {
+              "cumulative_fraction": 0.49295774647887325,
+              "hops": 4,
+              "path_fraction": 0.4225352112676056
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5070422535211268
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-07",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 96,
+        "total_switches": 160,
+        "host_count": 384,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1200,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.1796875,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 4560,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 9120,
+          "mean_hops": 4.3578947368421055,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.3578947368421055,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.07368421052631578,
+              "hops": 2,
+              "path_fraction": 0.07368421052631578
+            },
+            {
+              "cumulative_fraction": 0.49473684210526314,
+              "hops": 4,
+              "path_fraction": 0.42105263157894735
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5052631578947369
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-08",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 10,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 10,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 120,
+        "total_switches": 188,
+        "host_count": 480,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1500,
+        "build_class": "moderate",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3359375,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 7140,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 14280,
+          "mean_hops": 4.352941176470588,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.352941176470588,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.07563025210084033,
+              "hops": 2,
+              "path_fraction": 0.07563025210084033
+            },
+            {
+              "cumulative_fraction": 0.4957983193277311,
+              "hops": 4,
+              "path_fraction": 0.42016806722689076
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5042016806722689
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-09",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 8,
+          "tors_per_pod": 9,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 9,
+          "inter_podset_links": 8,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 144,
+        "total_switches": 226,
+        "host_count": 576,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 1800,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3828125,
+            "median": 5.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 10296,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 20592,
+          "mean_hops": 4.391608391608392,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.391608391608392,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.055944055944055944,
+              "hops": 2,
+              "path_fraction": 0.055944055944055944
+            },
+            {
+              "cumulative_fraction": 0.4965034965034965,
+              "hops": 4,
+              "path_fraction": 0.4405594405594406
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5034965034965035
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-10",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 9,
+          "tors_per_pod": 10,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 10,
+          "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 180,
+        "total_switches": 272,
+        "host_count": 720,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2250,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3828125,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 16110,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 32220,
+          "mean_hops": 4.402234636871508,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.402234636871508,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.05027932960893855,
+              "hops": 2,
+              "path_fraction": 0.05027932960893855
+            },
+            {
+              "cumulative_fraction": 0.4972067039106145,
+              "hops": 4,
+              "path_fraction": 0.44692737430167595
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5027932960893855
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-11",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 9,
+          "tors_per_pod": 12,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 12,
+          "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 216,
+        "total_switches": 312,
+        "host_count": 864,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 2700,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.40625,
+            "median": 5.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 23220,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 46440,
+          "mean_hops": 4.4,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.4,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.05116279069767442,
+              "hops": 2,
+              "path_fraction": 0.05116279069767442
+            },
+            {
+              "cumulative_fraction": 0.49767441860465117,
+              "hops": 4,
+              "path_fraction": 0.44651162790697674
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5023255813953489
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-12",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 11,
+          "tors_per_pod": 12,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 12,
+          "inter_podset_links": 11,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 264,
+        "total_switches": 376,
+        "host_count": 1056,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 3300,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.328125,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 34716,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 69432,
+          "mean_hops": 4.418250950570342,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.418250950570342,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.04182509505703422,
+              "hops": 2,
+              "path_fraction": 0.04182509505703422
+            },
+            {
+              "cumulative_fraction": 0.4980988593155894,
+              "hops": 4,
+              "path_fraction": 0.45627376425855515
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5019011406844106
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-13",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 13,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 13,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 312,
+        "total_switches": 434,
+        "host_count": 1248,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 3900,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.421875,
+            "median": 4.5,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 48516,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 97032,
+          "mean_hops": 4.42443729903537,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.42443729903537,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.03858520900321544,
+              "hops": 2,
+              "path_fraction": 0.03858520900321544
+            },
+            {
+              "cumulative_fraction": 0.4983922829581994,
+              "hops": 4,
+              "path_fraction": 0.45980707395498394
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5016077170418006
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-14",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 15,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 15,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 360,
+        "total_switches": 486,
+        "host_count": 1440,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 4500,
+        "build_class": "heavy (mitigate.sh)",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.4296875,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 64620,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 129240,
+          "mean_hops": 4.423398328690808,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.423398328690808,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.03899721448467967,
+              "hops": 2,
+              "path_fraction": 0.03899721448467967
+            },
+            {
+              "cumulative_fraction": 0.4986072423398329,
+              "hops": 4,
+              "path_fraction": 0.4596100278551532
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5013927576601671
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-15",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 17,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 17,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 408,
+        "total_switches": 538,
+        "host_count": 1632,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 5100,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3359375,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 83028,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 166056,
+          "mean_hops": 4.422604422604422,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.422604422604422,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.03931203931203931,
+              "hops": 2,
+              "path_fraction": 0.03931203931203931
+            },
+            {
+              "cumulative_fraction": 0.4987714987714988,
+              "hops": 4,
+              "path_fraction": 0.4594594594594595
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5012285012285013
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-16",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 19,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 19,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 456,
+        "total_switches": 590,
+        "host_count": 1824,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 5700,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.328125,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 103740,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 207480,
+          "mean_hops": 4.421978021978022,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.421978021978022,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.03956043956043956,
+              "hops": 2,
+              "path_fraction": 0.03956043956043956
+            },
+            {
+              "cumulative_fraction": 0.4989010989010989,
+              "hops": 4,
+              "path_fraction": 0.4593406593406593
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5010989010989011
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-17",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 14,
+          "tors_per_pod": 18,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 18,
+          "inter_podset_links": 14,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 504,
+        "total_switches": 652,
+        "host_count": 2016,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 6300,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.453125,
+            "median": 5.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 126756,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 253512,
+          "mean_hops": 4.433399602385686,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.433399602385686,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.033797216699801194,
+              "hops": 2,
+              "path_fraction": 0.033797216699801194
+            },
+            {
+              "cumulative_fraction": 0.4990059642147117,
+              "hops": 4,
+              "path_fraction": 0.46520874751491054
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5009940357852882
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-18",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 23,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 23,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 552,
+        "total_switches": 694,
+        "host_count": 2208,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 6900,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3515625,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 152076,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 304152,
+          "mean_hops": 4.421052631578948,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.421052631578948,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.039927404718693285,
+              "hops": 2,
+              "path_fraction": 0.039927404718693285
+            },
+            {
+              "cumulative_fraction": 0.49909255898366606,
+              "hops": 4,
+              "path_fraction": 0.4591651542649728
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5009074410163339
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-19",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 15,
+          "tors_per_pod": 20,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 20,
+          "inter_podset_links": 15,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 600,
+        "total_switches": 760,
+        "host_count": 2400,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 7500,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.4453125,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 179700,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 359400,
+          "mean_hops": 4.437395659432387,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.437395659432387,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.03171953255425709,
+              "hops": 2,
+              "path_fraction": 0.03171953255425709
+            },
+            {
+              "cumulative_fraction": 0.4991652754590985,
+              "hops": 4,
+              "path_fraction": 0.4674457429048414
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.5008347245409015
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AZ-20",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 18,
+          "tors_per_pod": 18,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 18,
+          "inter_podset_links": 18,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": null,
+      "derived": {
+        "tor_count": 648,
+        "total_switches": 828,
+        "host_count": 2592,
+        "hosts_per_tor": 4,
+        "host_capacity_per_tor_mbps": 40.0,
+        "link_count": 8100,
+        "build_class": "static only",
+        "equal_cost_paths_per_tor_pair": 4,
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 4.0
+        }
+      },
+      "results": {
+        "maximum_oversubscription_ratio": 1.0,
+        "pair_analysis": {
+          "edge_disjoint_paths": {
+            "max": 4,
+            "mean": 4.0,
+            "median": 4.0,
+            "min": 4
+          },
+          "shortest_path_hops": {
+            "max": 5,
+            "mean": 4.3359375,
+            "median": 4.0,
+            "min": 2
+          },
+          "analyzed_pairs": 128,
+          "total_pairs": 209628,
+          "sampled": true,
+          "sample_seed": 1,
+          "pair_sample_limit": 128
+        },
+        "podset_oversubscription": 4.0,
+        "path_length_analysis": {
+          "routing": {
+            "name": "ECMP shortest path"
+          },
+          "hop_unit": "fabric hops between ToR switches",
+          "source_destination_pairs": 419256,
+          "mean_hops": 4.448222565687789,
+          "median_hops": 5.0,
+          "max_hops": 5,
+          "pair_mean_hops": {
+            "max": 5,
+            "mean": 4.448222565687789,
+            "median": 5.0,
+            "min": 2
+          },
+          "unreachable_pairs": 0,
+          "unreachable_fraction": 0.0,
+          "hop_distribution": [
+            {
+              "cumulative_fraction": 0.02627511591962906,
+              "hops": 2,
+              "path_fraction": 0.02627511591962906
+            },
+            {
+              "cumulative_fraction": 0.4992272024729521,
+              "hops": 4,
+              "path_fraction": 0.47295208655332305
+            },
+            {
+              "cumulative_fraction": 1.0,
+              "hops": 5,
+              "path_fraction": 0.500772797527048
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

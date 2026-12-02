@@ -1,0 +1,1909 @@
+{
+  "completed_at": "2026-12-02T15:19:45.978787+00:00",
+  "config_source": "/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-static.json",
+  "experiments": [
+    {
+      "capacity_unit": "Mbps",
+      "csv_file": "oversubscription.csv",
+      "max_oversubscription_switch": "agg1",
+      "maximum_oversubscription_ratio": 3.0,
+      "name": "Static topology analysis",
+      "pair_analysis": {
+        "analyzed_pairs": 66,
+        "best_pair": {
+          "aggregate_oversubscription_ratio": 1.0,
+          "destination": "tor10",
+          "edge_disjoint_paths": 4,
+          "pair_capacity_mbps": 40.0,
+          "shortest_path_hops": 4,
+          "single_path_capacity_max_mbps": 10.0,
+          "single_path_capacity_min_mbps": 10.0,
+          "single_path_oversubscription_ratio": 4.0,
+          "source": "tor1",
+          "source_offered_mbps": 40.0
+        },
+        "definition": "per ToR pair: edge-disjoint paths (Menger), aggregate capacity (max flow with real link capacities), and the bottleneck of the weakest and strongest single path",
+        "edge_disjoint_paths": {
+          "max": 4,
+          "mean": 4.0,
+          "median": 4.0,
+          "min": 4
+        },
+        "note": null,
+        "pair_capacity_mbps": {
+          "max": 40.0,
+          "mean": 40.0,
+          "median": 40.0,
+          "min": 40.0
+        },
+        "pair_sample_limit": 128,
+        "sample_seed": 1,
+        "sampled": false,
+        "shortest_path_hops": {
+          "max": 4,
+          "mean": 3.090909090909091,
+          "median": 4.0,
+          "min": 2
+        },
+        "single_path_capacity_max_mbps": {
+          "max": 10.0,
+          "mean": 10.0,
+          "median": 10.0,
+          "min": 10.0
+        },
+        "single_path_capacity_min_mbps": {
+          "max": 10.0,
+          "mean": 10.0,
+          "median": 10.0,
+          "min": 10.0
+        },
+        "total_pairs": 66,
+        "worst_pair": {
+          "aggregate_oversubscription_ratio": 1.0,
+          "destination": "tor10",
+          "edge_disjoint_paths": 4,
+          "pair_capacity_mbps": 40.0,
+          "shortest_path_hops": 4,
+          "single_path_capacity_max_mbps": 10.0,
+          "single_path_capacity_min_mbps": 10.0,
+          "single_path_oversubscription_ratio": 4.0,
+          "source": "tor1",
+          "source_offered_mbps": 40.0
+        }
+      },
+      "pair_csv_file": "tor-pairs.csv",
+      "parameters": {
+        "pair_sample": 128,
+        "pair_seed": 1
+      },
+      "podset_oversubscription": null,
+      "ratio_definition": "sum of fabric-facing downstream link capacities divided by sum of fabric-facing upstream link capacities for each transit switch; access switches without downstream fabric links have no ratio",
+      "switch_count": 20,
+      "switches": [
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg1",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg2",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg3",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg4",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor1",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor2",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor3",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor4",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor5",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor6",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg5",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg6",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg7",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 60.0,
+          "layer": "aggregation",
+          "node": "agg8",
+          "oversubscription_ratio": 3.0,
+          "upstream_capacity_mbps": 20.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor7",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor8",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor9",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor10",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor11",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        },
+        {
+          "downstream_capacity_mbps": 0.0,
+          "layer": "edge",
+          "node": "tor12",
+          "oversubscription_ratio": null,
+          "upstream_capacity_mbps": 40.0
+        }
+      ],
+      "topology_summary": {
+        "connected_components": 1,
+        "fabric_link_capacity_mbps": 640.0,
+        "host_capacity_mbps": 480.0,
+        "host_to_fabric_capacity_ratio": 0.75,
+        "hosts_per_tor": {
+          "max": 4,
+          "mean": 4.0,
+          "median": 4.0,
+          "min": 4
+        },
+        "is_connected": true,
+        "link_capacity_mbps": {
+          "distinct_values": 1,
+          "max": 10.0,
+          "mean": 10.0,
+          "median": 10.0,
+          "min": 10.0
+        },
+        "link_count": 112,
+        "links_by_type": {
+          "aggregation_edge": 48,
+          "core_aggregation": 16,
+          "edge_leaf": 48
+        },
+        "node_count": 70,
+        "nodes_by_layer": {
+          "aggregation": 8,
+          "core": 2,
+          "edge": 12,
+          "leaf": 48
+        },
+        "nodes_by_type": {
+          "host": 48,
+          "switch": 22
+        },
+        "tor_count": 12
+      }
+    }
+  ],
+  "machine": "rng",
+  "routing": {
+    "name": "ECMP shortest path",
+    "parameters": {}
+  },
+  "routing_setup": null,
+  "run_id": "20261202T151945847124Z",
+  "run_name": "fat-01-12tor-static",
+  "software": {
+    "fnss": "0.9.1",
+    "mininet_module_path": "/home/rng/mininet-env/lib/python3.10/site-packages/mininet/__init__.py",
+    "networkx": "3.4.2",
+    "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+  },
+  "started_at": "2026-12-02T15:19:45.847624+00:00",
+  "status": "completed",
+  "topology": {
+    "edge_count": 112,
+    "edges": [
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor3"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor4"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor5"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg1",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg1",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor3"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor4"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor5"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg2",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg2",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor3"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor4"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor5"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg3",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg3",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor3"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor4"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor5"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg4",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg4",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor1",
+        "target": "host1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor1",
+        "target": "host2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor1",
+        "target": "host3"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor1",
+        "target": "host4"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor2",
+        "target": "host5"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor2",
+        "target": "host6"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor2",
+        "target": "host7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor2",
+        "target": "host8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor3",
+        "target": "host9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor3",
+        "target": "host10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor3",
+        "target": "host11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor3",
+        "target": "host12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor4",
+        "target": "host13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor4",
+        "target": "host14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor4",
+        "target": "host15"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor4",
+        "target": "host16"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor5",
+        "target": "host17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor5",
+        "target": "host18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor5",
+        "target": "host19"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor5",
+        "target": "host20"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor6",
+        "target": "host21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor6",
+        "target": "host22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor6",
+        "target": "host23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor6",
+        "target": "host24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg5",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg5",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg6",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg6",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg7",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg7",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor9"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg8",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg8",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor7",
+        "target": "host25"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor7",
+        "target": "host26"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor7",
+        "target": "host27"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor7",
+        "target": "host28"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor8",
+        "target": "host29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor8",
+        "target": "host30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor8",
+        "target": "host31"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor8",
+        "target": "host32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor9",
+        "target": "host33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor9",
+        "target": "host34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor9",
+        "target": "host35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor9",
+        "target": "host36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor10",
+        "target": "host37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor10",
+        "target": "host38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor10",
+        "target": "host39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor10",
+        "target": "host40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor11",
+        "target": "host41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor11",
+        "target": "host42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor11",
+        "target": "host43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor11",
+        "target": "host44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor12",
+        "target": "host45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor12",
+        "target": "host46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor12",
+        "target": "host47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor12",
+        "target": "host48"
+      }
+    ],
+    "name": "Clos fat-tree",
+    "node_count": 70,
+    "nodes": [
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg1"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg2"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg3"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg4"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor1"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host1"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host2"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host3"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host4"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor2"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host5"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host6"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host7"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host8"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor3"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host9"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host10"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host11"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host12"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor4"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host13"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host14"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host15"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host16"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor5"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host17"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host18"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host19"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host20"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor6"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host21"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host22"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host23"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host24"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg5"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg6"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg7"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg8"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor7"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host25"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host26"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host27"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host28"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor8"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host29"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host30"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host31"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host32"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor9"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host33"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host34"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host35"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host36"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor10"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host37"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host38"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host39"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host40"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor11"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host41"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host42"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host43"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host44"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor12"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host45"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host46"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host47"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host48"
+      },
+      {
+        "attributes": {
+          "layer": "core",
+          "type": "switch"
+        },
+        "id": "spine1"
+      },
+      {
+        "attributes": {
+          "layer": "core",
+          "type": "switch"
+        },
+        "id": "spine2"
+      }
+    ],
+    "parameters": {
+      "buffer_packets": 50,
+      "delay_ms": 1,
+      "host_link_mbps": 10,
+      "radix": 8,
+      "tors": 12
+    }
+  },
+  "traffic": null,
+  "working_directory": "/home/rng/Evaluating_RNG"
+}

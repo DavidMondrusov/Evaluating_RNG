@@ -28,6 +28,7 @@ from experiments.load_sweep import (
 )
 from experiments.static_experiment import analyze, run
 from experiments import path_length
+from experiments import shortest_path_length
 from run_experiment import (
     DEFAULT_TRAFFIC,
     EXPERIMENTS,
@@ -372,6 +373,38 @@ class ExperimentMetricTests(unittest.TestCase):
                 },
                 "test config",
             )
+
+    def test_ecmp_shortest_path_distribution_and_csv(self):
+        topology = networkx.Graph()
+        topology.add_node("tor1", type="switch")
+        topology.add_node("tor2", type="switch")
+        topology.add_node("tor3", type="switch")
+        topology.add_node("agg", type="switch")
+        topology.add_node("host1", type="host")
+        topology.add_node("host2", type="host")
+        topology.add_node("host3", type="host")
+        topology.add_edges_from(
+            [
+                ("tor1", "agg"),
+                ("agg", "tor2"),
+                ("tor1", "host1"),
+                ("tor2", "host2"),
+                ("tor3", "host3"),
+            ]
+        )
+
+        with tempfile.TemporaryDirectory() as output_dir:
+            result = shortest_path_length.run(topology, output_dir)
+            csv_path = Path(output_dir) / result["csv_file"]
+            self.assertTrue(csv_path.is_file())
+
+        self.assertEqual(result["tor_count"], 3)
+        self.assertEqual(result["source_destination_pairs"], 6)
+        self.assertEqual(result["unreachable_pairs"], 4)
+        self.assertAlmostEqual(result["unreachable_fraction"], 2 / 3)
+        self.assertEqual(result["hop_distribution"][0]["hops"], 2)
+        self.assertEqual(result["mean_hops"], 2)
+        self.assertEqual(result["routing"]["name"], "ECMP shortest path")
 
     def test_interactive_path_length_pins_spraypoint(self):
         config, asked = self._asked_interactive(
