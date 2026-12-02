@@ -489,10 +489,9 @@ Only the UDP per-flow probe and the load sweep get rows in
 
 `intact` carries all of the run's traffic. In `rerouted`, hosts on a failed
 switch send and receive nothing: their traffic would be lost in any topology,
-so the packet loss in `rerouted` describes the rest of the network. The UDP
-per-flow probe sends the same flows as before without the ones from or to
-those hosts. The load sweep plans its traffic again on the ToRs that still
-have their hosts.
+so the packet loss in `rerouted` describes the rest of the network. Every
+other flow is the same as in `intact`, with the same rate, for every traffic
+pattern.
 
 A flow counts as failed when iperf3 reports no result for it. That can happen
 when link queues are saturated: iperf3 opens each UDP stream with one packet,

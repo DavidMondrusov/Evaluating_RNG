@@ -95,24 +95,6 @@ def surviving(topology, failed_switches, failed_links):
     return remaining
 
 
-def without_lost_hosts(topology, flows, lost):
-    """Return the topology and the traffic flows without the lost hosts.
-
-    After the failure, a run measures only traffic between hosts that keep
-    their switch. Traffic of a host on a failed switch is lost in any network,
-    so it says nothing about the rest of the network.
-    """
-    remaining = topology.copy()
-    remaining.remove_nodes_from(lost)
-    if flows is not None:
-        flows = {
-            flow_id: flow
-            for flow_id, flow in flows.items()
-            if flow[0] not in lost and flow[1] not in lost
-        }
-    return remaining, flows
-
-
 def apply(net, topology, failed_links):
     """Take the failed links down in the running Mininet network.
 
@@ -210,31 +192,26 @@ def summarize(phase_results, csv_path):
     Each row holds the totals of one experiment in one phase.
     `packet_loss_change` is the packet loss in that phase minus the packet
     loss in the intact phase, in percentage points. The load sweep gets one
-    row per active fraction; a rerouted row is compared with the intact row of
-    the same position and takes its `active_fraction`, because the sweep
-    counts that fraction over fewer ToRs once a failed switch has taken its
-    hosts with it. Returns the rows.
+    row per active fraction. Returns the rows.
     """
     rows = []
     for index, intact_result in enumerate(phase_results["intact"]):
         intact = _totals(intact_result)
         for phase in PHASES:
             totals = _totals(phase_results[phase][index])
-            for position, values in enumerate(totals):
-                before = intact[position] if len(totals) == len(intact) else None
-                loss = values["packet_loss_percent"]
-                row = {
-                    "experiment_index": index + 1,
-                    "experiment": intact_result["name"],
-                    "phase": phase,
-                    **values,
-                    "packet_loss_change": None,
-                }
-                if before is not None:
-                    row["active_fraction"] = before["active_fraction"]
-                    if None not in (loss, before["packet_loss_percent"]):
-                        row["packet_loss_change"] = loss - before["packet_loss_percent"]
-                rows.append(row)
+            for before, values in zip(intact, totals):
+                losses = (values["packet_loss_percent"], before["packet_loss_percent"])
+                rows.append(
+                    {
+                        "experiment_index": index + 1,
+                        "experiment": intact_result["name"],
+                        "phase": phase,
+                        **values,
+                        "packet_loss_change": (
+                            None if None in losses else losses[0] - losses[1]
+                        ),
+                    }
+                )
     with open(csv_path, "w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=SUMMARY_COLUMNS)
         writer.writeheader()

@@ -1257,9 +1257,13 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
             lost_hosts = failures.lost_hosts(topology, failed_switches)
             lost = {names[host] for host in lost_hosts}
             # After the failure, hosts on a failed switch send and receive
-            # nothing, so the result describes the rest of the network.
-            rerouted_topology, rerouted_flows = failures.without_lost_hosts(
-                topology, traffic_flows, lost_hosts
+            # nothing, so the result describes the rest of the network. All
+            # other traffic is the same as before (see
+            # traffic/_support.py without_lost_hosts).
+            rerouted_topology = topology.copy()
+            rerouted_topology.graph["lost_hosts"] = lost_hosts
+            rerouted_flows = traffic_flows and _support.without_lost_hosts(
+                traffic_flows, rerouted_topology
             )
             summary["failure"] = {
                 **config["failure"],

@@ -12,8 +12,15 @@ import fnss
 
 import failures
 import summarize_failures
+from experiments import load_sweep
 from experiments.iperf import source_ports
-from run_experiment import TOPOLOGIES, load_config, normalize_run_config
+from traffic import _support
+from run_experiment import (
+    TOPOLOGIES,
+    TRAFFIC_MODELS,
+    load_config,
+    normalize_run_config,
+)
 from topologies import generalized_fat_tree
 
 
@@ -120,27 +127,32 @@ class TopologyTests(unittest.TestCase):
 
 
 class LostHostTests(unittest.TestCase):
-    def test_traffic_of_hosts_on_a_failed_switch_is_left_out(self):
+    def test_every_pattern_keeps_its_flows_except_those_of_lost_hosts(self):
         topology = generalized_fat_tree.build_topology()
-        tor = next(
-            node
-            for node in sorted(switches(topology), key=str)
-            if failures.lost_hosts(topology, [node])
-        )
-        lost = failures.lost_hosts(topology, [tor])
-        kept_host = next(
-            n for n, a in topology.nodes(data=True) if a["type"] == "host" and n not in lost
-        )
-        flows = {
-            1: (next(iter(lost)), kept_host, 1.0),
-            2: (kept_host, next(iter(lost)), 1.0),
-            3: (kept_host, kept_host, 1.0),
-        }
-        remaining, kept = failures.without_lost_hosts(topology, flows, lost)
-        self.assertEqual(list(kept), [3])
-        self.assertFalse(lost & set(remaining))
-        self.assertIn(tor, remaining)
-        self.assertEqual(failures.without_lost_hosts(topology, None, lost)[1], None)
+        leaves, hosts_by_leaf = _support.leaf_hosts(topology)
+        capacities = _support.host_capacity(topology)
+        lost = failures.lost_hosts(topology, [leaves[0]])
+        failed = topology.copy()
+        failed.graph["lost_hosts"] = lost
+        for pattern in ("Matching host pairs", "Clique", "Hub"):
+            _, matrix = load_sweep._traffic_for_active_leaves(
+                topology,
+                leaves,
+                hosts_by_leaf,
+                len(leaves) - len(leaves) % 2,
+                1,
+                TRAFFIC_MODELS[pattern]["builder"],
+                {"demand_mbps": 1.0, "seed": 1},
+            )
+            before = _support.expand_leaf_flows(matrix, topology, hosts_by_leaf, capacities)
+            after = _support.without_lost_hosts(before, failed)
+            self.assertTrue(0 < len(after) < len(before), pattern)
+            for flow_id, flow in before.items():
+                touches_lost_host = flow[0] in lost or flow[1] in lost
+                self.assertEqual(flow_id in after, not touches_lost_host, pattern)
+            # The flows that stay keep their rate.
+            self.assertTrue(all(after[flow_id] == before[flow_id] for flow_id in after))
+            self.assertEqual(_support.without_lost_hosts(before, topology), before)
 
 
 class ApplyTests(unittest.TestCase):
@@ -237,12 +249,10 @@ class SummarizeTests(unittest.TestCase):
         ]
 
     def test_load_sweep_gets_one_row_per_active_fraction(self):
-        # After a switch failure the sweep counts its fractions over fewer
-        # ToRs, so the rerouted rows are matched to the intact rows by position.
         rows = self.summarize(
             {
                 "intact": self.sweep((0.5, 1.0), (20.0, 30.0)),
-                "rerouted": self.sweep((0.45, 0.9), (10.0, 30.0)),
+                "rerouted": self.sweep((0.5, 1.0), (10.0, 30.0)),
             }
         )
         by_key = {(row["phase"], row["active_fraction"]): row for row in rows}
@@ -253,16 +263,6 @@ class SummarizeTests(unittest.TestCase):
         # The sweep's figures for its worst pair of ToRs are carried over.
         self.assertEqual(by_key["intact", 0.5]["minimum_flow_rate_fraction"], 0.25)
         self.assertEqual(by_key["intact", 0.5]["oversubscription_ratio"], 4.0)
-
-    def test_no_comparison_when_the_sweeps_have_different_numbers_of_rows(self):
-        rows = self.summarize(
-            {
-                "intact": self.sweep((0.9, 1.0), (20.0, 30.0)),
-                "rerouted": self.sweep((0.9,), (10.0,)),
-            }
-        )
-        self.assertIsNone(rows[-1]["packet_loss_change"])
-        self.assertEqual(rows[-1]["packet_loss_percent"], 75.0)
 
     def test_no_packet_loss_when_nothing_was_sent(self):
         dead = self.probe(flow(1, "h1", "h2", 0.0, True))
