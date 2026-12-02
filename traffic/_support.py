@@ -117,3 +117,19 @@ def host_flows(matrix, capacities):
             matrix.flows().items(), start=1
         )
     }
+
+
+def without_lost_hosts(flows, topology):
+    """Return the flows without those from or to a host that lost its switch.
+
+    For its measurement after the failure, a failure run lists those hosts in
+    topology.graph["lost_hosts"]. Their traffic is lost in any network, so it
+    is left out. Every other flow stays as it was before the failure, with the
+    same rate, whatever the traffic pattern.
+    """
+    lost = topology.graph.get("lost_hosts", ())
+    return {
+        flow_id: flow
+        for flow_id, flow in flows.items()
+        if flow[0] not in lost and flow[1] not in lost
+    }

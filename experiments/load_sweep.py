@@ -297,6 +297,7 @@ def run(
                         )
                     else:
                         flows = _support.host_flows(matrix, capacities)
+                    flows = _support.without_lost_hosts(flows, topology)
                 print(
                     f"*** Load sweep: {fraction:.0%} active leaves "
                     f"({len(active_leaves)}/{len(leaves)}), matrix "

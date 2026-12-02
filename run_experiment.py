@@ -16,6 +16,7 @@ from mininet.clean import cleanup as cleanup_mininet
 from mininet.link import TCLink
 from mininet.net import Mininet
 
+import failures
 from experiments import (
     failure_static,
     failure_sweep,
@@ -193,6 +194,7 @@ EXPERIMENTS = {
         "parameters": {"duration_seconds": 5, "concurrent": False},
         "requires_network": True,
         "uses_traffic_demand": True,
+        "needs_traffic_seed": True,
     },
     "Oversubscription rate search": {
         "runner": rate_search.run,
@@ -334,7 +336,7 @@ def normalize_run_config(config, location):
     config = require_mapping(
         config,
         location,
-        {"name", "topology", "routing", "traffic", "experiments"},
+        {"name", "topology", "routing", "traffic", "experiments", "failure"},
     )
     name = config.get("name")
     if name is not None and (not isinstance(name, str) or not name.strip()):
@@ -627,7 +629,75 @@ def normalize_run_config(config, location):
             **traffic_parameters,
         },
         "experiments": experiments,
+        "failure": (
+            None
+            if config.get("failure") is None
+            else normalize_failure(
+                config["failure"],
+                topology_name,
+                routing_name,
+                experiments,
+                f"{location}.failure",
+            )
+        ),
     }
+
+
+def normalize_failure(failure, topology_name, routing_name, experiments, location):
+    failure = require_mapping(
+        failure, location, {"mode", "count", "fraction", "seed"}
+    )
+    if (topology_name, routing_name) not in failures.SUPPORTED:
+        supported = "; ".join(
+            f"{topology} with {routing}"
+            for topology, routing in sorted(failures.SUPPORTED)
+        )
+        raise NotImplementedError(
+            f"Failures are not modeled for {topology_name} with "
+            f"{routing_name}. Supported: {supported}."
+        )
+    mode = failure.get("mode")
+    if mode not in failures.MODES:
+        raise ValueError(f"{location}.mode must be \"node\" or \"link\"")
+    if "count" in failure and "fraction" in failure:
+        raise ValueError(f"{location}: give \"count\" or \"fraction\", not both")
+    if "fraction" in failure:
+        fraction = failure["fraction"]
+        if (
+            not isinstance(fraction, (int, float))
+            or isinstance(fraction, bool)
+            or not 0 < fraction <= 1
+        ):
+            raise ValueError(
+                f"{location}.fraction must be a number above 0 and at most 1"
+            )
+        size = {"fraction": float(fraction)}
+    else:
+        count = failure.get("count", 1)
+        if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+            raise ValueError(f"{location}.count must be a positive integer")
+        size = {"count": count}
+    seed = failure.get("seed", 1)
+    if not isinstance(seed, int) or isinstance(seed, bool):
+        raise ValueError(f"{location}.seed must be an integer")
+    for experiment in experiments:
+        if experiment["name"] in ("Static failure test", "Failure sweep"):
+            raise ValueError(
+                f"{location}: remove either the \"failure\" block or the "
+                f"{experiment['name']} experiment. That experiment removes "
+                "failed links or switches of its own, so the run would "
+                "have both failures."
+            )
+        if (
+            experiment["name"] == "UDP per-flow probe"
+            and not experiment["parameters"]["concurrent"]
+        ):
+            raise ValueError(
+                f"{location}: set \"concurrent\": true on the UDP per-flow "
+                "probe. Without it, the probe stops at the first flow that "
+                "fails, for example a flow whose host lost its switch."
+            )
+    return {"mode": mode, **size, "seed": seed}
 
 
 def load_config(path):
@@ -1046,6 +1116,76 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
     summary_path = run_dir / "results.json"
     write_summary(summary_path, summary)
 
+    def run_experiments(
+        results, output_dir, phase_topology, traffic_topology, flows
+    ):
+        """Run every configured experiment and append its result to `results`.
+
+        Network experiments send `flows` and plan any traffic of their own on
+        `traffic_topology`. Experiments without a network analyze
+        `phase_topology`, which leaves out failed parts.
+        """
+        for experiment_config in config["experiments"]:
+            experiment_name = experiment_config["name"]
+            experiment_definition = EXPERIMENTS[experiment_name]
+            with status.phase("experiment", name=experiment_name):
+                if experiment_definition["requires_network"]:
+                    topology_arguments = (
+                        {"topology": traffic_topology}
+                        if experiment_definition.get("needs_topology")
+                        else {}
+                    )
+                    if experiment_definition.get("needs_traffic_seed"):
+                        topology_arguments["traffic_seed"] = traffic_config["seed"]
+                    if experiment_definition.get("needs_traffic_model"):
+                        topology_arguments.update(
+                            {
+                                "traffic_name": traffic_config["name"],
+                                "traffic_builder": TRAFFIC_MODELS[
+                                    traffic_config["name"]
+                                ]["builder"],
+                                "traffic_parameters": {
+                                    key: traffic_config[key]
+                                    for key in (
+                                        "demand_mbps",
+                                        "seed",
+                                        "flow_count",
+                                    )
+                                    if key in traffic_config
+                                },
+                                "traffic_scope": traffic_config["scope"],
+                            }
+                        )
+                    experiment_result = experiment_definition["runner"](
+                        net,
+                        flows,
+                        host_names,
+                        output_dir=output_dir,
+                        status=status,
+                        **topology_arguments,
+                        **experiment_config["parameters"],
+                    )
+                else:
+                    topology_arguments = (
+                        {"routing": config["routing"]}
+                        if experiment_definition.get("needs_routing")
+                        else {}
+                    )
+                    experiment_result = experiment_definition["runner"](
+                        phase_topology,
+                        output_dir=output_dir,
+                        **topology_arguments,
+                        **experiment_config["parameters"],
+                    )
+            results.append(
+                {
+                    "name": experiment_name,
+                    "parameters": experiment_config["parameters"],
+                    **experiment_result,
+                }
+            )
+            write_summary(summary_path, summary)
+
     net = None
     network_needs_cleanup = False
     experiments_completed = False
@@ -1105,62 +1245,74 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                     config["routing"]["parameters"],
                 )
             write_summary(summary_path, summary)
-        for experiment_config in config["experiments"]:
-            experiment_name = experiment_config["name"]
-            experiment_definition = EXPERIMENTS[experiment_name]
-            with status.phase("experiment", name=experiment_name):
-                if experiment_definition["requires_network"]:
-                    topology_arguments = (
-                        {"topology": topology}
-                        if experiment_definition.get("needs_topology")
-                        else {}
-                    )
-                    if experiment_definition.get("needs_traffic_model"):
-                        topology_arguments.update(
-                            {
-                                "traffic_name": traffic_config["name"],
-                                "traffic_builder": TRAFFIC_MODELS[
-                                    traffic_config["name"]
-                                ]["builder"],
-                                "traffic_parameters": {
-                                    key: traffic_config[key]
-                                    for key in (
-                                        "demand_mbps",
-                                        "seed",
-                                        "flow_count",
-                                    )
-                                    if key in traffic_config
-                                },
-                                "traffic_scope": traffic_config["scope"],
-                            }
+        if config["failure"] is None:
+            run_experiments(
+                summary["experiments"], run_dir, topology, topology, traffic_flows
+            )
+        else:
+            failed_switches, failed_links = failures.choose(
+                topology, **config["failure"]
+            )
+            names = failures.mininet_names(topology)
+            lost_hosts = failures.lost_hosts(topology, failed_switches)
+            lost = {names[host] for host in lost_hosts}
+            # After the failure, hosts on a failed switch send and receive
+            # nothing, so the result describes the rest of the network. All
+            # other traffic is the same as before (see
+            # traffic/_support.py without_lost_hosts).
+            rerouted_topology = topology.copy()
+            rerouted_topology.graph["lost_hosts"] = lost_hosts
+            rerouted_flows = traffic_flows and _support.without_lost_hosts(
+                traffic_flows, rerouted_topology
+            )
+            summary["failure"] = {
+                **config["failure"],
+                # With "fraction", this is the number that was chosen.
+                "count": len(
+                    failed_switches
+                    if config["failure"]["mode"] == "node"
+                    else failed_links
+                ),
+                "failed_switches": [names[node] for node in failed_switches],
+                "failed_links": [[names[u], names[v]] for u, v in failed_links],
+                "lost_hosts": sorted(lost),
+            }
+            summary["phases"] = {phase: [] for phase in failures.PHASES}
+            remaining = failures.surviving(
+                topology, failed_switches, failed_links
+            )
+            for phase in failures.PHASES:
+                if net is not None and phase == "rerouted":
+                    with status.phase("failure apply", links=len(failed_links)):
+                        failures.apply(net, topology, failed_links)
+                    with status.phase(
+                        "routing reconfigure", name=config["routing"]["name"]
+                    ):
+                        summary["rerouting_setup"] = configure_routing(
+                            config["routing"]["name"],
+                            net,
+                            config["routing"]["parameters"],
                         )
-                    experiment_result = experiment_definition["runner"](
-                        net,
+                phase_dir = run_dir / phase
+                phase_dir.mkdir()
+                if phase == "intact":
+                    run_experiments(
+                        summary["phases"][phase],
+                        phase_dir,
+                        topology,
+                        topology,
                         traffic_flows,
-                        host_names,
-                        output_dir=run_dir,
-                        status=status,
-                        **topology_arguments,
-                        **experiment_config["parameters"],
                     )
                 else:
-                    topology_arguments = (
-                        {"routing": config["routing"]}
-                        if experiment_definition.get("needs_routing")
-                        else {}
+                    run_experiments(
+                        summary["phases"][phase],
+                        phase_dir,
+                        remaining,
+                        rerouted_topology,
+                        rerouted_flows,
                     )
-                    experiment_result = experiment_definition["runner"](
-                        topology,
-                        output_dir=run_dir,
-                        **topology_arguments,
-                        **experiment_config["parameters"],
-                    )
-            summary["experiments"].append(
-                {
-                    "name": experiment_name,
-                    "parameters": experiment_config["parameters"],
-                    **experiment_result,
-                }
+            summary["failure"]["summary"] = failures.summarize(
+                summary["phases"], run_dir / "failure-summary.csv"
             )
             write_summary(summary_path, summary)
         experiments_completed = True

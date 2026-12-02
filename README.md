@@ -439,6 +439,107 @@ python3 verify_rng.py --dry-run -n 16 -d 4
 python3 -m unittest tests/test_rng_topology.py -v
 ```
 
+### Failure modeling
+
+A `failure` block on a run in a JSON config measures the run's experiments
+twice on the same Mininet network: before a failure, and after the failure
+with the routes recomputed around it.
+
+```json
+"failure": {"mode": "link", "fraction": 0.1, "seed": 1}
+```
+
+* `mode`: `"link"` takes down links between two switches. `"node"` takes down
+  switches, together with all of their links, including the links to their
+  hosts.
+* `count` or `fraction` sets how many fail. `count` is a number of links or
+  switches and defaults to 1. `fraction` is a share of all links between
+  switches, or of all switches, rounded to a whole number and never less than
+  one. Use `fraction` to fail a comparable share in topologies of different
+  sizes.
+* `seed` decides which links or switches fail. The same seed on the same
+  topology always fails the same ones.
+
+The two measurements are:
+
+1. `intact`: before the failure.
+2. `rerouted`: after the failure, with the routes recomputed using only the
+   links that still work. This is the network once routing has adapted; how
+   long routing takes to adapt is not measured.
+
+The run's results folder then holds:
+
+* `intact/` and `rerouted/`: each experiment's usual files for that
+  measurement.
+* `failure-summary.csv`: one row per experiment and measurement, and per
+  active fraction for the load sweep. Each row gives the number of flows, the
+  failed flows, the sent and delivered traffic, `packet_loss_percent` (the
+  share of the sent traffic that was not delivered) and `packet_loss_change`
+  (that packet loss minus the packet loss in `intact`, in percentage points).
+  For the load sweep it also gives `minimum_flow_rate_fraction`, the
+  delivered share of the worst pair of ToRs, and `oversubscription_ratio`,
+  which is one divided by it.
+* `results.json`: under `failure`, the failed switches and links (Mininet
+  names), the hosts that lost their switch, and the rows of
+  `failure-summary.csv`. Each measurement's experiment results are under
+  `phases`.
+
+Only the UDP per-flow probe and the load sweep get rows in
+`failure-summary.csv`.
+
+`intact` carries all of the run's traffic. In `rerouted`, hosts on a failed
+switch send and receive nothing: their traffic would be lost in any topology,
+so the packet loss in `rerouted` describes the rest of the network. Every
+other flow is the same as in `intact`, with the same rate, for every traffic
+pattern.
+
+A flow counts as failed when iperf3 reports no result for it. That can happen
+when link queues are saturated: iperf3 opens each UDP stream with one packet,
+and reports nothing for the flow if that packet or the reply to it is dropped.
+
+Restrictions:
+
+* The supported combinations are `Azure Clos` or `Clos fat-tree` with
+  `ECMP shortest path`, and `RNG random graph` with `Spraypoint`. Any other
+  combination stops with an error before Mininet starts.
+* The UDP per-flow probe must use `"concurrent": true`.
+* A run with a `failure` block cannot contain the `Static failure test` or the
+  `Failure sweep`, which remove failed links or switches of their own (see
+  "Failure tests" above).
+
+For repeatable results, set `"per_switch_hash": true` in the routing
+parameters. Each switch then chooses a flow's path from its IP addresses and
+UDP ports. The UDP per-flow probe fixes each flow's UDP source port from the
+traffic `seed`, so the same config gives every flow the same paths in every
+run. Rerouting recomputes the routes of the whole network, so it can also
+move flows whose path did not cross a failed link. The load sweep does not
+fix the source ports, so its flows take different paths in every run and in
+each of the two measurements.
+
+To run the example, which fails links and a switch in a fat tree, an Azure
+Clos and an RNG:
+
+```bash
+sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py \
+  --config /home/rng/Evaluating_RNG/experiment-config.failure.json
+```
+
+To average over several failures, give each failure seed its own run, as
+`experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
+the batch completes, combine the runs with the command below. It needs `sudo`
+because the batch directory belongs to root after a run.
+
+```bash
+sudo python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+```
+
+It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
+that differ only in the failure seed, for one experiment, active fraction and
+measurement, and gives the seeds and the mean, lowest and highest packet
+loss, change in packet loss and share of failed flows across them. A
+measurement in which no flow is left is not counted. That happens in the Hub
+pattern when the failed switch is the hub.
+
 ## Running large topologies
 
 Large fabrics create tens of thousands of virtual interfaces in the root
