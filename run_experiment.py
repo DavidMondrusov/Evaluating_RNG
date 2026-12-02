@@ -1122,9 +1122,8 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
         """Run every configured experiment and append its result to `results`.
 
         Network experiments send `flows` and plan any traffic of their own on
-        `traffic_topology`. Both are the same in every phase of a failure run,
-        so every phase carries the same traffic. Experiments without a network
-        analyze `phase_topology`, which leaves out failed parts.
+        `traffic_topology`. Experiments without a network analyze
+        `phase_topology`, which leaves out failed parts.
         """
         for experiment_config in config["experiments"]:
             experiment_name = experiment_config["name"]
@@ -1257,9 +1256,9 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
             names = failures.mininet_names(topology)
             lost_hosts = failures.lost_hosts(topology, failed_switches)
             lost = {names[host] for host in lost_hosts}
-            # Hosts on a failed switch send and receive nothing in either
-            # phase, so the result describes the rest of the network.
-            traffic_topology, flows = failures.without_lost_hosts(
+            # After the failure, hosts on a failed switch send and receive
+            # nothing, so the result describes the rest of the network.
+            rerouted_topology, rerouted_flows = failures.without_lost_hosts(
                 topology, traffic_flows, lost_hosts
             )
             summary["failure"] = {
@@ -1292,13 +1291,22 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                         )
                 phase_dir = run_dir / phase
                 phase_dir.mkdir()
-                run_experiments(
-                    summary["phases"][phase],
-                    phase_dir,
-                    topology if phase == "intact" else remaining,
-                    traffic_topology,
-                    flows,
-                )
+                if phase == "intact":
+                    run_experiments(
+                        summary["phases"][phase],
+                        phase_dir,
+                        topology,
+                        topology,
+                        traffic_flows,
+                    )
+                else:
+                    run_experiments(
+                        summary["phases"][phase],
+                        phase_dir,
+                        remaining,
+                        rerouted_topology,
+                        rerouted_flows,
+                    )
             summary["failure"]["summary"] = failures.summarize(
                 summary["phases"], run_dir / "failure-summary.csv"
             )

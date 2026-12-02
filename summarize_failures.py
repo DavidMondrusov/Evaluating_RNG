@@ -11,8 +11,10 @@ traffic, experiment settings and failure size, and writes
 Each row covers one group, experiment, active fraction and phase. It lists the
 seeds and gives the mean, lowest and highest value across them of:
 
-* ``delivered_fraction_of_intact``: the traffic delivered, as a fraction of
-  what the same run delivered before the failure,
+* ``packet_loss_percent``: the share of the sent traffic that was not
+  delivered,
+* ``packet_loss_change``: that packet loss minus the packet loss the same run
+  had before the failure, in percentage points,
 * ``failed_flow_share``: the failed flows divided by all flows,
 * ``minimum_flow_rate_fraction``: the delivered share of the worst pair of
   ToRs (load sweep only).
@@ -40,7 +42,8 @@ GROUP_COLUMNS = (
     "phase",
 )
 METRICS = (
-    "delivered_fraction_of_intact",
+    "packet_loss_percent",
+    "packet_loss_change",
     "failed_flow_share",
     "minimum_flow_rate_fraction",
 )
@@ -97,7 +100,8 @@ def _run_rows(result):
             row["phase"],
         )
         yield group, failure["seed"], {
-            "delivered_fraction_of_intact": row["delivered_fraction_of_intact"],
+            "packet_loss_percent": row["packet_loss_percent"],
+            "packet_loss_change": row["packet_loss_change"],
             "failed_flow_share": (
                 row["failed_flow_count"] / row["flow_count"]
                 if row["flow_count"]

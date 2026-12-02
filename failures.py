@@ -98,9 +98,9 @@ def surviving(topology, failed_switches, failed_links):
 def without_lost_hosts(topology, flows, lost):
     """Return the topology and the traffic flows without the lost hosts.
 
-    A failure run measures only traffic between hosts that keep their switch,
-    both before and after the failure. Traffic of a host on a failed switch
-    is lost in any network, so it says nothing about the rest of the network.
+    After the failure, a run measures only traffic between hosts that keep
+    their switch. Traffic of a host on a failed switch is lost in any network,
+    so it says nothing about the rest of the network.
     """
     remaining = topology.copy()
     remaining.remove_nodes_from(lost)
@@ -146,77 +146,95 @@ SUMMARY_COLUMNS = (
     "phase",
     "flow_count",
     "failed_flow_count",
-    "offered_mbps",
+    "sent_mbps",
     "delivered_mbps",
-    "delivered_fraction_of_intact",
+    "packet_loss_percent",
+    "packet_loss_change",
     "minimum_flow_rate_fraction",
     "oversubscription_ratio",
 )
 
 
 def _totals(result):
-    """Return one experiment's traffic totals in one phase, per active fraction.
+    """Return one experiment's traffic totals in one phase.
 
-    The UDP per-flow probe has no active fractions, so its totals are stored
-    under None. For the load sweep, `minimum_flow_rate_fraction` is the
+    The result is a list with one entry per active fraction of the load
+    sweep, and a single entry for the UDP per-flow probe, which has no active
+    fractions. `packet_loss_percent` is the share of the sent traffic that
+    was not delivered. For the load sweep, `minimum_flow_rate_fraction` is the
     delivered share of the worst pair of ToRs and `oversubscription_ratio` is
     one divided by it, both as the sweep reports them. Only the probe and the
     load sweep have totals; any other experiment returns nothing.
     """
     if "flows" in result:
-        flows = result["flows"]
-        return {
-            None: {
-                "flow_count": len(flows),
-                "failed_flow_count": sum(1 for flow in flows if flow["flow_failed"]),
-                "offered_mbps": sum(float(flow["offered_mbps"]) for flow in flows),
-                "delivered_mbps": sum(_rate(flow) for flow in flows),
+        measured = [flow for flow in result["flows"] if not flow["flow_failed"]]
+        entries = [
+            {
+                "active_fraction": None,
+                "flow_count": len(result["flows"]),
+                "failed_flow_count": len(result["flows"]) - len(measured),
+                "sent_mbps": sum(
+                    float(flow["client_reported_rate"] or 0.0) for flow in measured
+                ),
+                "delivered_mbps": sum(_rate(flow) for flow in measured),
             }
-        }
-    return {
-        row["active_fraction"]: {
-            key: row[key]
-            for key in (
-                "flow_count",
-                "failed_flow_count",
-                "offered_mbps",
-                "delivered_mbps",
-                "minimum_flow_rate_fraction",
-                "oversubscription_ratio",
-            )
-        }
-        for row in result.get("measurements", [])
-    }
+        ]
+    else:
+        entries = [
+            {
+                key: row[key]
+                for key in (
+                    "active_fraction",
+                    "flow_count",
+                    "failed_flow_count",
+                    "sent_mbps",
+                    "delivered_mbps",
+                    "minimum_flow_rate_fraction",
+                    "oversubscription_ratio",
+                )
+            }
+            for row in result.get("measurements", [])
+        ]
+    for entry in entries:
+        sent = entry["sent_mbps"]
+        entry["packet_loss_percent"] = (
+            100 * (1 - entry["delivered_mbps"] / sent) if sent else None
+        )
+    return entries
 
 
 def summarize(phase_results, csv_path):
     """Write each experiment's traffic totals in every phase to a CSV file.
 
     `phase_results` maps each phase name to that phase's experiment results.
-    Each row holds the totals of one experiment in one phase, and the
-    delivered traffic as a fraction of what the experiment delivered in the
-    intact phase. The load sweep gets one row per active fraction. Returns the
-    rows.
+    Each row holds the totals of one experiment in one phase.
+    `packet_loss_change` is the packet loss in that phase minus the packet
+    loss in the intact phase, in percentage points. The load sweep gets one
+    row per active fraction; a rerouted row is compared with the intact row of
+    the same position and takes its `active_fraction`, because the sweep
+    counts that fraction over fewer ToRs once a failed switch has taken its
+    hosts with it. Returns the rows.
     """
     rows = []
     for index, intact_result in enumerate(phase_results["intact"]):
         intact = _totals(intact_result)
         for phase in PHASES:
             totals = _totals(phase_results[phase][index])
-            for active_fraction, values in totals.items():
-                before = intact[active_fraction]["delivered_mbps"]
-                rows.append(
-                    {
-                        "experiment_index": index + 1,
-                        "experiment": intact_result["name"],
-                        "active_fraction": active_fraction,
-                        "phase": phase,
-                        **values,
-                        "delivered_fraction_of_intact": (
-                            values["delivered_mbps"] / before if before else None
-                        ),
-                    }
-                )
+            for position, values in enumerate(totals):
+                before = intact[position] if len(totals) == len(intact) else None
+                loss = values["packet_loss_percent"]
+                row = {
+                    "experiment_index": index + 1,
+                    "experiment": intact_result["name"],
+                    "phase": phase,
+                    **values,
+                    "packet_loss_change": None,
+                }
+                if before is not None:
+                    row["active_fraction"] = before["active_fraction"]
+                    if None not in (loss, before["packet_loss_percent"]):
+                        row["packet_loss_change"] = loss - before["packet_loss_percent"]
+                rows.append(row)
     with open(csv_path, "w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=SUMMARY_COLUMNS)
         writer.writeheader()

@@ -473,10 +473,12 @@ The run's results folder then holds:
   measurement.
 * `failure-summary.csv`: one row per experiment and measurement, and per
   active fraction for the load sweep. Each row gives the number of flows, the
-  failed flows, the offered and delivered traffic, and the delivered traffic
-  as a fraction of `intact`. For the load sweep it also gives
-  `minimum_flow_rate_fraction`, the delivered share of the worst pair of
-  ToRs, and `oversubscription_ratio`, which is one divided by it.
+  failed flows, the sent and delivered traffic, `packet_loss_percent` (the
+  share of the sent traffic that was not delivered) and `packet_loss_change`
+  (that packet loss minus the packet loss in `intact`, in percentage points).
+  For the load sweep it also gives `minimum_flow_rate_fraction`, the
+  delivered share of the worst pair of ToRs, and `oversubscription_ratio`,
+  which is one divided by it.
 * `results.json`: under `failure`, the failed switches and links (Mininet
   names), the hosts that lost their switch, and the rows of
   `failure-summary.csv`. Each measurement's experiment results are under
@@ -485,9 +487,12 @@ The run's results folder then holds:
 Only the UDP per-flow probe and the load sweep get rows in
 `failure-summary.csv`.
 
-Hosts on a failed switch send and receive no traffic in either measurement.
-Their traffic would be lost in any topology, so leaving it out makes the
-result describe the rest of the network.
+`intact` carries all of the run's traffic. In `rerouted`, hosts on a failed
+switch send and receive nothing: their traffic would be lost in any topology,
+so the packet loss in `rerouted` describes the rest of the network. The UDP
+per-flow probe sends the same flows as before without the ones from or to
+those hosts. The load sweep plans its traffic again on the ToRs that still
+have their hosts.
 
 A flow counts as failed when iperf3 reports no result for it. That can happen
 when link queues are saturated: iperf3 opens each UDP stream with one packet,
@@ -531,8 +536,8 @@ sudo python3 summarize_failures.py test-results/batch-...-experiment-config.fail
 
 It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
 that differ only in the failure seed, for one experiment, active fraction and
-measurement, and gives the seeds and the mean, lowest and highest delivered
-fraction and share of failed flows across them.
+measurement, and gives the seeds and the mean, lowest and highest packet
+loss, change in packet loss and share of failed flows across them.
 
 ## Running large topologies
 
