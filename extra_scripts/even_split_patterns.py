@@ -36,7 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run_experiment as rx  # noqa: E402
-from experiments import max_concurrent_flow as mcf  # noqa: E402
+from experiments.oversub_tests import max_concurrent_flow as mcf  # noqa: E402
 
 FRACTIONS = [0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
 

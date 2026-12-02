@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from experiments import oversubscription_model as model
+from experiments.oversub_tests import oversubscription_model as model
 from run_experiment import EXPERIMENTS
 from topologies import generalized_fat_tree, rng
 
