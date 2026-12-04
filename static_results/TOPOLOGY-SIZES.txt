@@ -1,10 +1,11 @@
 TOPOLOGY SIZE PRESETS - RNG, Azure Clos, Clos fat-tree
 ======================================================================
-Generated from the builders in topologies/.
-Every preset below was built successfully, so it passes its validator.
-Machine-readable presets and blank result fields: topology-size-presets.json.
-The three families share the same 20 ToR counts (12 through 648) and
-four hosts per ToR, making their size points directly comparable.
+Generated from the builders in topologies/ and the matched experiment configs.
+All 60 topologies build successfully. Machine-readable data and computed
+metrics are in topology-size-presets.json; plain-ECMP matching runs are in
+topology-size-even-split.json.
+The three families share the same 20 ToR counts. RNG and Azure use four
+hosts per ToR; fat-tree host count follows radix/2.
 
 How to use
   Copy a topology block into a run of your --config JSON:
@@ -18,508 +19,417 @@ How to use
                       "matrix_repetitions": 3},
                      {"name": "Static topology analysis"}]}
 
-  Static topology analysis and Static failure test need no root or Mininet.
-  UDP per-flow probe, Load sweep and Failure sweep build Mininet and need
-  root: sudo ~/mininet-env/bin/python3 run_experiment.py --config <file>
-  Primary result fields per experiment: RESULTS-GUIDE.md.
+  Static topology analysis needs no root or Mininet. Mininet experiments need
+  root: sudo ~/mininet-env/bin/python3 run_experiment.py --config <file>.
 
 Conventions
   links      FNSS edges; paths = equal-cost paths per ToR pair (ECMP fan-out).
-  switches   total switches, including all tiers; RNG switches are all ToRs.
-  ratio      per-tier downstream/upstream; Azure also has a spine-to-spine cut.
-  rates      every preset uses 10 Mbps host links for Mininet; only ratios
-             matter for static analysis. Multiply rates by 1000 for paper-scale
-             links (40 Gb/s Azure, 100 Gb/s RNG and fat tree).
-  budget     ~0.35 s per link on this machine: light <700, moderate 700-1599,
-             heavy 1600-5000, static only >5000 links; see mitigate.sh.
+  ratio      capacity/utilization result is workload-specific where noted.
+  rates      host links are 10 Mbps; scale all link rates equally for paper-scale.
+  budget     light <700, moderate 700-1599, heavy 1600-5000, static only >5000 links.
 
-All families use 12, 24, 36, 48, 60, 72, 96, 120, 144, 180, 216, 264,
-312, 360, 408, 456, 504, 552, 600 and 648 ToRs. The 648-ToR maximum is
-the nearest matched point below the requested ~650; fat-tree pod rules
-require ToR counts divisible by 12 for the selected radix.
+All families use 12, 24, 36, 48, 60, 72, 96, 120, 144, 180, 216, 264, 312, 360, 384, 432, 480, 528, 600, 648. Each fat-tree size uses a radix
+and even pod count where the pod count divides the radix, yielding balanced
+pod-to-spine wiring and a four-hop maximum between ToRs.
 
-======================================================================
-
-1. RNG random graph (parameters: n, d, hosts_per_switch)
-   Four hosts per ToR; every preset keeps r = 3 with fabric_link =
-   hosts_per_switch * host_link / (3*d). Degrees rise with n; the
-   smaller graphs are scale-out points, while n >= 144 meet the paper's
-   lower-degree operating-regime bound. Spraypoint p controls waypoint
-   fan-out; h is eligible next-hop width. Suggested paper-like baseline:
-   p=4, h=2; use p=2, h=1 for d=3 and p=4, h=1 for d=4. For the paper's
-   one-level range, choose integer p with n/d^2 <= p <= d. Leave l unset;
-   it auto-resolves to 1 for all 20 presets. These are starting values,
-   not tuned optima. Example: {"name": "Spraypoint", "parameters":
-   {"p": 4, "h": 2}}.
+1. RNG random graph
+   Four hosts per ToR. Fabric link capacity is hosts_per_switch * host_link_mbps / d,
+   making each ToR 1:1 at its access layer. The matching ECMP ratio below is the
+   worst maximum-link-utilization ratio across three uniform random ToR pair
+   matchings (seeds 1-3), computed by even splitting over shortest paths.
 ----------------------------------------------------------------------
 [RNG-01] 12 ToRs / 48 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 12, "d": 3, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 4.444444, "seed": 1}}
-  suggested Spraypoint: p=2, h=1 (l=1 automatically)
-  derived:   ToRs 12 | hosts 48 | total switches 12 | links 66 (light)
-             paths per ToR pair 3 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 12,"d": 3,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 13.333333333333334,"seed": 1}}
+  suggested Spraypoint: p=2, h=1
+  derived: links 66 (light) | degree 3 |
+             fabric link 13.3333 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 7.50 | path max 5 hops
 
 [RNG-02] 24 ToRs / 96 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 24, "d": 4, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 3.333333, "seed": 1}}
-  suggested Spraypoint: p=4, h=1 (l=1 automatically)
-  derived:   ToRs 24 | hosts 96 | total switches 24 | links 144 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 24,"d": 4,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 10.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=1
+  derived: links 144 (light) | degree 4 |
+             fabric link 10 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 8.00 | path max 5 hops
 
 [RNG-03] 36 ToRs / 144 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 36, "d": 6, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 2.222222, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 36 | hosts 144 | total switches 36 | links 252 (light)
-             paths per ToR pair 6 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 36,"d": 6,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 6.666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 252 (light) | degree 6 |
+             fabric link 6.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 12.00 | path max 5 hops
 
 [RNG-04] 48 ToRs / 192 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 48, "d": 8, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 1.666667, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 48 | hosts 192 | total switches 48 | links 384 (light)
-             paths per ToR pair 8 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 48,"d": 8,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 5.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 384 (light) | degree 8 |
+             fabric link 5 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 18.00 | path max 5 hops
 
 [RNG-05] 60 ToRs / 240 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 60, "d": 10, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 1.333333, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 60 | hosts 240 | total switches 60 | links 540 (light)
-             paths per ToR pair 10 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 60,"d": 10,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 4.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 540 (light) | degree 10 |
+             fabric link 4 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 16.00 | path max 5 hops
 
 [RNG-06] 72 ToRs / 288 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 72, "d": 12, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 1.111111, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 72 | hosts 288 | total switches 72 | links 720 (moderate)
-             paths per ToR pair 12 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 72,"d": 12,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 3.3333333333333335,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 720 (moderate) | degree 12 |
+             fabric link 3.33333 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 18.00 | path max 4 hops
 
 [RNG-07] 96 ToRs / 384 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 96, "d": 14, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.952381, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 96 | hosts 384 | total switches 96 | links 1056 (moderate)
-             paths per ToR pair 14 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 96,"d": 14,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 2.857142857142857,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 1056 (moderate) | degree 14 |
+             fabric link 2.85714 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 18.67 | path max 5 hops
 
 [RNG-08] 120 ToRs / 480 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 120, "d": 16, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.833333, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 120 | hosts 480 | total switches 120 | links 1440 (moderate)
-             paths per ToR pair 16 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 120,"d": 16,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 2.5,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 1440 (moderate) | degree 16 |
+             fabric link 2.5 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 24.33 | path max 5 hops
 
 [RNG-09] 144 ToRs / 576 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 144, "d": 20, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.666667, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 144 | hosts 576 | total switches 144 | links 2016 (heavy (mitigate.sh))
-             paths per ToR pair 20 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 144,"d": 20,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 2.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 2016 (heavy (mitigate.sh)) | degree 20 |
+             fabric link 2 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 40.00 | path max 4 hops
 
 [RNG-10] 180 ToRs / 720 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 180, "d": 21, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.634921, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 180 | hosts 720 | total switches 180 | links 2610 (heavy (mitigate.sh))
-             paths per ToR pair 21 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 180,"d": 21,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.9047619047619047,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 2610 (heavy (mitigate.sh)) | degree 21 |
+             fabric link 1.90476 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 31.50 | path max 4 hops
 
 [RNG-11] 216 ToRs / 864 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 216, "d": 21, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.634921, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 216 | hosts 864 | total switches 216 | links 3132 (heavy (mitigate.sh))
-             paths per ToR pair 21 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 216,"d": 21,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.9047619047619047,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 3132 (heavy (mitigate.sh)) | degree 21 |
+             fabric link 1.90476 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 43.24 | path max 5 hops
 
 [RNG-12] 264 ToRs / 1056 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 264, "d": 22, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.606061, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 264 | hosts 1056 | total switches 264 | links 3960 (heavy (mitigate.sh))
-             paths per ToR pair 22 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 264,"d": 22,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.8181818181818181,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 3960 (heavy (mitigate.sh)) | degree 22 |
+             fabric link 1.81818 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 44.00 | path max 5 hops
 
 [RNG-13] 312 ToRs / 1248 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 312, "d": 22, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.606061, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 312 | hosts 1248 | total switches 312 | links 4680 (heavy (mitigate.sh))
-             paths per ToR pair 22 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 312,"d": 22,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.8181818181818181,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 4680 (heavy (mitigate.sh)) | degree 22 |
+             fabric link 1.81818 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 44.00 | path max 5 hops
 
 [RNG-14] 360 ToRs / 1440 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 360, "d": 22, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.606061, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 360 | hosts 1440 | total switches 360 | links 5400 (static only)
-             paths per ToR pair 22 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 360,"d": 22,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.8181818181818181,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 5400 (static only) | degree 22 |
+             fabric link 1.81818 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 44.00 | path max 5 hops
 
-[RNG-15] 408 ToRs / 1632 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 408, "d": 23, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.579710, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 408 | hosts 1632 | total switches 408 | links 6324 (static only)
-             paths per ToR pair 23 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+[RNG-15] 384 ToRs / 1536 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 384,"d": 23,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.7391304347826086,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 5952 (static only) | degree 23 |
+             fabric link 1.73913 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 46.00 | path max 5 hops
 
-[RNG-16] 456 ToRs / 1824 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 456, "d": 23, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.579710, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 456 | hosts 1824 | total switches 456 | links 7068 (static only)
-             paths per ToR pair 23 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+[RNG-16] 432 ToRs / 1728 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 432,"d": 23,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.7391304347826086,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 6696 (static only) | degree 23 |
+             fabric link 1.73913 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 46.68 | path max 5 hops
 
-[RNG-17] 504 ToRs / 2016 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 504, "d": 23, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.579710, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 504 | hosts 2016 | total switches 504 | links 7812 (static only)
-             paths per ToR pair 23 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+[RNG-17] 480 ToRs / 1920 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 480,"d": 23,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.7391304347826086,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 7440 (static only) | degree 23 |
+             fabric link 1.73913 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 47.64 | path max 5 hops
 
-[RNG-18] 552 ToRs / 2208 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 552, "d": 24, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.555556, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 552 | hosts 2208 | total switches 552 | links 8832 (static only)
-             paths per ToR pair 24 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+[RNG-18] 528 ToRs / 2112 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 528,"d": 24,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.6666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 8448 (static only) | degree 24 |
+             fabric link 1.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 48.92 | path max 5 hops
 
 [RNG-19] 600 ToRs / 2400 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 600, "d": 24, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.555556, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 600 | hosts 2400 | total switches 600 | links 9600 (static only)
-             paths per ToR pair 24 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 600,"d": 24,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.6666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 9600 (static only) | degree 24 |
+             fabric link 1.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 52.16 | path max 5 hops
 
 [RNG-20] 648 ToRs / 2592 hosts
-  "topology": {"name": "RNG random graph", "parameters": {"n": 648, "d": 24, "hosts_per_switch": 4, "host_link_mbps": 10, "fabric_link_mbps": 0.555556, "seed": 1}}
-  suggested Spraypoint: p=4, h=2 (l=1 automatically)
-  derived:   ToRs 648 | hosts 2592 | total switches 648 | links 10368 (static only)
-             paths per ToR pair 24 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: r = 3.00
+  "topology": {"name": "RNG random graph","parameters": {"n": 648,"d": 24,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.6666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 10368 (static only) | degree 24 |
+             fabric link 1.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 50.00 | path max 5 hops
 
-2. Clos fat-tree (parameters: radix, tors)
-   Radix 8 gives four hosts and four uplinks per ToR; each ToR count
-   is an even number of pods of six ToRs. ToR tier is 1:1 and aggregation
-   tier is 3:1 (end-to-end 3:1).
+2. Clos fat-tree
+   ToR host count is radix/2. Every matched size uses an even number of pods
+   that divides the radix; this gives balanced pod-to-spine wiring, four-hop
+   maximum ToR paths, 1:1 at the ToR, and 3:1 at aggregation.
 ----------------------------------------------------------------------
 [FAT-01] 12 ToRs / 48 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 12, "host_link_mbps": 10}}
-  derived:   ToRs 12 | hosts 48 | total switches 22 | links 112 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 8,"tors": 12,"host_link_mbps": 10}}
+  derived: radix 8 | pods 2 | hosts/ToR 4 |
+             links 112 (light) | ECMP matching worst 2.00 |
+             static ratio 3.00 | path max 4 hops
 
 [FAT-02] 24 ToRs / 96 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 24, "host_link_mbps": 10}}
-  derived:   ToRs 24 | hosts 96 | total switches 44 | links 224 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 8,"tors": 24,"host_link_mbps": 10}}
+  derived: radix 8 | pods 4 | hosts/ToR 4 |
+             links 224 (light) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-03] 36 ToRs / 144 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 36, "host_link_mbps": 10}}
-  derived:   ToRs 36 | hosts 144 | total switches 66 | links 336 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-03] 36 ToRs / 216 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 12,"tors": 36,"host_link_mbps": 10}}
+  derived: radix 12 | pods 4 | hosts/ToR 6 |
+             links 504 (light) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
 [FAT-04] 48 ToRs / 192 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 48, "host_link_mbps": 10}}
-  derived:   ToRs 48 | hosts 192 | total switches 88 | links 448 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 8,"tors": 48,"host_link_mbps": 10}}
+  derived: radix 8 | pods 8 | hosts/ToR 4 |
+             links 448 (light) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-05] 60 ToRs / 240 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 60, "host_link_mbps": 10}}
-  derived:   ToRs 60 | hosts 240 | total switches 110 | links 560 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-05] 60 ToRs / 600 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 20,"tors": 60,"host_link_mbps": 10}}
+  derived: radix 20 | pods 4 | hosts/ToR 10 |
+             links 1400 (moderate) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-06] 72 ToRs / 288 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 72, "host_link_mbps": 10}}
-  derived:   ToRs 72 | hosts 288 | total switches 132 | links 672 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-06] 72 ToRs / 864 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 72,"host_link_mbps": 10}}
+  derived: radix 24 | pods 4 | hosts/ToR 12 |
+             links 2016 (heavy (mitigate.sh)) | ECMP matching worst 2.67 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-07] 96 ToRs / 384 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 96, "host_link_mbps": 10}}
-  derived:   ToRs 96 | hosts 384 | total switches 176 | links 896 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-07] 96 ToRs / 768 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 16,"tors": 96,"host_link_mbps": 10}}
+  derived: radix 16 | pods 8 | hosts/ToR 8 |
+             links 1792 (heavy (mitigate.sh)) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-08] 120 ToRs / 480 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 120, "host_link_mbps": 10}}
-  derived:   ToRs 120 | hosts 480 | total switches 220 | links 1120 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-08] 120 ToRs / 2400 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 40,"tors": 120,"host_link_mbps": 10}}
+  derived: radix 40 | pods 4 | hosts/ToR 20 |
+             links 5600 (static only) | ECMP matching worst 2.80 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-09] 144 ToRs / 576 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 144, "host_link_mbps": 10}}
-  derived:   ToRs 144 | hosts 576 | total switches 264 | links 1344 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-09] 144 ToRs / 1728 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 144,"host_link_mbps": 10}}
+  derived: radix 24 | pods 8 | hosts/ToR 12 |
+             links 4032 (heavy (mitigate.sh)) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-10] 180 ToRs / 720 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 180, "host_link_mbps": 10}}
-  derived:   ToRs 180 | hosts 720 | total switches 330 | links 1680 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-10] 180 ToRs / 5400 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 60,"tors": 180,"host_link_mbps": 10}}
+  derived: radix 60 | pods 4 | hosts/ToR 30 |
+             links 12600 (static only) | ECMP matching worst 2.47 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-11] 216 ToRs / 864 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 216, "host_link_mbps": 10}}
-  derived:   ToRs 216 | hosts 864 | total switches 396 | links 2016 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-11] 216 ToRs / 2592 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 216,"host_link_mbps": 10}}
+  derived: radix 24 | pods 12 | hosts/ToR 12 |
+             links 6048 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-12] 264 ToRs / 1056 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 264, "host_link_mbps": 10}}
-  derived:   ToRs 264 | hosts 1056 | total switches 484 | links 2464 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-12] 264 ToRs / 11616 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 88,"tors": 264,"host_link_mbps": 10}}
+  derived: radix 88 | pods 4 | hosts/ToR 44 |
+             links 27104 (static only) | ECMP matching worst 2.64 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-13] 312 ToRs / 1248 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 312, "host_link_mbps": 10}}
-  derived:   ToRs 312 | hosts 1248 | total switches 572 | links 2912 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-13] 312 ToRs / 16224 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 104,"tors": 312,"host_link_mbps": 10}}
+  derived: radix 104 | pods 4 | hosts/ToR 52 |
+             links 37856 (static only) | ECMP matching worst 2.31 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-14] 360 ToRs / 1440 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 360, "host_link_mbps": 10}}
-  derived:   ToRs 360 | hosts 1440 | total switches 660 | links 3360 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-14] 360 ToRs / 21600 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 120,"tors": 360,"host_link_mbps": 10}}
+  derived: radix 120 | pods 4 | hosts/ToR 60 |
+             links 50400 (static only) | ECMP matching worst 2.40 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-15] 408 ToRs / 1632 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 408, "host_link_mbps": 10}}
-  derived:   ToRs 408 | hosts 1632 | total switches 748 | links 3808 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-15] 384 ToRs / 6144 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 32,"tors": 384,"host_link_mbps": 10}}
+  derived: radix 32 | pods 16 | hosts/ToR 16 |
+             links 14336 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-16] 456 ToRs / 1824 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 456, "host_link_mbps": 10}}
-  derived:   ToRs 456 | hosts 1824 | total switches 836 | links 4256 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-16] 432 ToRs / 5184 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 432,"host_link_mbps": 10}}
+  derived: radix 24 | pods 24 | hosts/ToR 12 |
+             links 12096 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-17] 504 ToRs / 2016 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 504, "host_link_mbps": 10}}
-  derived:   ToRs 504 | hosts 2016 | total switches 924 | links 4704 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-17] 480 ToRs / 19200 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 80,"tors": 480,"host_link_mbps": 10}}
+  derived: radix 80 | pods 8 | hosts/ToR 40 |
+             links 44800 (static only) | ECMP matching worst 2.90 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-18] 552 ToRs / 2208 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 552, "host_link_mbps": 10}}
-  derived:   ToRs 552 | hosts 2208 | total switches 1012 | links 5152 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-18] 528 ToRs / 23232 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 88,"tors": 528,"host_link_mbps": 10}}
+  derived: radix 88 | pods 8 | hosts/ToR 44 |
+             links 54208 (static only) | ECMP matching worst 2.82 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-19] 600 ToRs / 2400 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 600, "host_link_mbps": 10}}
-  derived:   ToRs 600 | hosts 2400 | total switches 1100 | links 5600 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-19] 600 ToRs / 12000 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 40,"tors": 600,"host_link_mbps": 10}}
+  derived: radix 40 | pods 20 | hosts/ToR 20 |
+             links 28000 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-[FAT-20] 648 ToRs / 2592 hosts
-  "topology": {"name": "Clos fat-tree", "parameters": {"radix": 8, "tors": 648, "host_link_mbps": 10}}
-  derived:   ToRs 648 | hosts 2592 | total switches 1188 | links 6048 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, aggregation 3:1 (end-to-end 3:1)
+[FAT-20] 648 ToRs / 23328 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 72,"tors": 648,"host_link_mbps": 10}}
+  derived: radix 72 | pods 12 | hosts/ToR 36 |
+             links 54432 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
 
-3. Azure Clos (three tiers, podsets joined spine-to-spine)
-   Four hosts and four Tier1 uplinks per ToR. Each point factors the
-   ToR count across two podsets; spines_per_podset = ToRs per pod,
-   inter_podset_links = pods per podset. All presets keep 1:1 at the
+3. Azure Clos
+   Four hosts and four Tier1 uplinks per ToR. The presets retain 1:1 at the
    ToR and Tier1 tiers and 4:1 across the podset cut.
 ----------------------------------------------------------------------
 [AZ-01] 12 ToRs / 48 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 2, "tors_per_pod": 3, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 3, "inter_podset_links": 2, "host_link_mbps": 10}}
-  derived:   ToRs 12 | hosts 48 | total switches 34 | links 150 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 2,"tors_per_pod": 3,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 3,"inter_podset_links": 2,"host_link_mbps": 10}}
+  derived: links 150 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.67 |
+             path max 5 hops
 
 [AZ-02] 24 ToRs / 96 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 3, "tors_per_pod": 4, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 4, "inter_podset_links": 3, "host_link_mbps": 10}}
-  derived:   ToRs 24 | hosts 96 | total switches 56 | links 300 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 3,"tors_per_pod": 4,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 4,"inter_podset_links": 3,"host_link_mbps": 10}}
+  derived: links 300 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.67 |
+             path max 5 hops
 
 [AZ-03] 36 ToRs / 144 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 3, "tors_per_pod": 6, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 6, "inter_podset_links": 3, "host_link_mbps": 10}}
-  derived:   ToRs 36 | hosts 144 | total switches 72 | links 450 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 3,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 3,"host_link_mbps": 10}}
+  derived: links 450 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.67 |
+             path max 5 hops
 
 [AZ-04] 48 ToRs / 192 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 4, "tors_per_pod": 6, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 6, "inter_podset_links": 4, "host_link_mbps": 10}}
-  derived:   ToRs 48 | hosts 192 | total switches 92 | links 600 (light)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 4,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 4,"host_link_mbps": 10}}
+  derived: links 600 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.33 |
+             path max 5 hops
 
 [AZ-05] 60 ToRs / 240 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 5, "tors_per_pod": 6, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 6, "inter_podset_links": 5, "host_link_mbps": 10}}
-  derived:   ToRs 60 | hosts 240 | total switches 112 | links 750 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 5,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 5,"host_link_mbps": 10}}
+  derived: links 750 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.40 |
+             path max 5 hops
 
 [AZ-06] 72 ToRs / 288 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 6, "tors_per_pod": 6, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 6, "inter_podset_links": 6, "host_link_mbps": 10}}
-  derived:   ToRs 72 | hosts 288 | total switches 132 | links 900 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 6,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 6,"host_link_mbps": 10}}
+  derived: links 900 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.44 |
+             path max 5 hops
 
 [AZ-07] 96 ToRs / 384 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 6, "tors_per_pod": 8, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 8, "inter_podset_links": 6, "host_link_mbps": 10}}
-  derived:   ToRs 96 | hosts 384 | total switches 160 | links 1200 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 6,"tors_per_pod": 8,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 8,"inter_podset_links": 6,"host_link_mbps": 10}}
+  derived: links 1200 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.17 |
+             path max 5 hops
 
 [AZ-08] 120 ToRs / 480 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 6, "tors_per_pod": 10, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 10, "inter_podset_links": 6, "host_link_mbps": 10}}
-  derived:   ToRs 120 | hosts 480 | total switches 188 | links 1500 (moderate)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 6,"tors_per_pod": 10,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 10,"inter_podset_links": 6,"host_link_mbps": 10}}
+  derived: links 1500 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.27 |
+             path max 5 hops
 
 [AZ-09] 144 ToRs / 576 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 8, "tors_per_pod": 9, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 9, "inter_podset_links": 8, "host_link_mbps": 10}}
-  derived:   ToRs 144 | hosts 576 | total switches 226 | links 1800 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 8,"tors_per_pod": 9,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 9,"inter_podset_links": 8,"host_link_mbps": 10}}
+  derived: links 1800 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.22 |
+             path max 5 hops
 
 [AZ-10] 180 ToRs / 720 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 9, "tors_per_pod": 10, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 10, "inter_podset_links": 9, "host_link_mbps": 10}}
-  derived:   ToRs 180 | hosts 720 | total switches 272 | links 2250 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 9,"tors_per_pod": 10,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 10,"inter_podset_links": 9,"host_link_mbps": 10}}
+  derived: links 2250 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.04 |
+             path max 5 hops
 
 [AZ-11] 216 ToRs / 864 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 9, "tors_per_pod": 12, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 12, "inter_podset_links": 9, "host_link_mbps": 10}}
-  derived:   ToRs 216 | hosts 864 | total switches 312 | links 2700 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 9,"tors_per_pod": 12,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 12,"inter_podset_links": 9,"host_link_mbps": 10}}
+  derived: links 2700 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.15 |
+             path max 5 hops
 
 [AZ-12] 264 ToRs / 1056 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 11, "tors_per_pod": 12, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 12, "inter_podset_links": 11, "host_link_mbps": 10}}
-  derived:   ToRs 264 | hosts 1056 | total switches 376 | links 3300 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 11,"tors_per_pod": 12,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 12,"inter_podset_links": 11,"host_link_mbps": 10}}
+  derived: links 3300 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.12 |
+             path max 5 hops
 
 [AZ-13] 312 ToRs / 1248 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 12, "tors_per_pod": 13, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 13, "inter_podset_links": 12, "host_link_mbps": 10}}
-  derived:   ToRs 312 | hosts 1248 | total switches 434 | links 3900 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 13,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 13,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 3900 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.05 |
+             path max 5 hops
 
 [AZ-14] 360 ToRs / 1440 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 12, "tors_per_pod": 15, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 15, "inter_podset_links": 12, "host_link_mbps": 10}}
-  derived:   ToRs 360 | hosts 1440 | total switches 486 | links 4500 (heavy (mitigate.sh))
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 15,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 15,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 4500 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.22 |
+             path max 5 hops
 
-[AZ-15] 408 ToRs / 1632 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 12, "tors_per_pod": 17, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 17, "inter_podset_links": 12, "host_link_mbps": 10}}
-  derived:   ToRs 408 | hosts 1632 | total switches 538 | links 5100 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+[AZ-15] 384 ToRs / 1536 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 16,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 16,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 4800 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.08 |
+             path max 5 hops
 
-[AZ-16] 456 ToRs / 1824 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 12, "tors_per_pod": 19, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 19, "inter_podset_links": 12, "host_link_mbps": 10}}
-  derived:   ToRs 456 | hosts 1824 | total switches 590 | links 5700 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+[AZ-16] 432 ToRs / 1728 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 18,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 18,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 5400 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.22 |
+             path max 5 hops
 
-[AZ-17] 504 ToRs / 2016 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 14, "tors_per_pod": 18, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 18, "inter_podset_links": 14, "host_link_mbps": 10}}
-  derived:   ToRs 504 | hosts 2016 | total switches 652 | links 6300 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+[AZ-17] 480 ToRs / 1920 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 15,"tors_per_pod": 16,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 16,"inter_podset_links": 15,"host_link_mbps": 10}}
+  derived: links 6000 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 1.97 |
+             path max 5 hops
 
-[AZ-18] 552 ToRs / 2208 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 12, "tors_per_pod": 23, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 23, "inter_podset_links": 12, "host_link_mbps": 10}}
-  derived:   ToRs 552 | hosts 2208 | total switches 694 | links 6900 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+[AZ-18] 528 ToRs / 2112 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 22,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 22,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 6600 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.24 |
+             path max 5 hops
 
 [AZ-19] 600 ToRs / 2400 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 15, "tors_per_pod": 20, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 20, "inter_podset_links": 15, "host_link_mbps": 10}}
-  derived:   ToRs 600 | hosts 2400 | total switches 760 | links 7500 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 15,"tors_per_pod": 20,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 20,"inter_podset_links": 15,"host_link_mbps": 10}}
+  derived: links 7500 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.11 |
+             path max 5 hops
 
 [AZ-20] 648 ToRs / 2592 hosts
-  "topology": {"name": "Azure Clos", "parameters": {"podsets": 2, "pods_per_podset": 18, "tors_per_pod": 18, "servers_per_tor": 4, "tier1_per_pod": 4, "spines_per_podset": 18, "inter_podset_links": 18, "host_link_mbps": 10}}
-  derived:   ToRs 648 | hosts 2592 | total switches 828 | links 8100 (static only)
-             paths per ToR pair 4 | hosts/ToR 4 | host capacity/ToR 40 Mbps
-             oversubscription: ToR 1:1, Tier1 1:1, podset cut 4:1
-
-
-======================================================================
-Summary
-  preset                      ToRs  switches  hosts  links  class
-----------------------------------------------------------------------
-  RNG-01 n=12 d=3               12        12     48     66  light
-  RNG-02 n=24 d=4               24        24     96    144  light
-  RNG-03 n=36 d=6               36        36    144    252  light
-  RNG-04 n=48 d=8               48        48    192    384  light
-  RNG-05 n=60 d=10              60        60    240    540  light
-  RNG-06 n=72 d=12              72        72    288    720  moderate
-  RNG-07 n=96 d=14              96        96    384   1056  moderate
-  RNG-08 n=120 d=16            120       120    480   1440  moderate
-  RNG-09 n=144 d=20            144       144    576   2016  heavy (mitigate.sh)
-  RNG-10 n=180 d=21            180       180    720   2610  heavy (mitigate.sh)
-  RNG-11 n=216 d=21            216       216    864   3132  heavy (mitigate.sh)
-  RNG-12 n=264 d=22            264       264   1056   3960  heavy (mitigate.sh)
-  RNG-13 n=312 d=22            312       312   1248   4680  heavy (mitigate.sh)
-  RNG-14 n=360 d=22            360       360   1440   5400  static only
-  RNG-15 n=408 d=23            408       408   1632   6324  static only
-  RNG-16 n=456 d=23            456       456   1824   7068  static only
-  RNG-17 n=504 d=23            504       504   2016   7812  static only
-  RNG-18 n=552 d=24            552       552   2208   8832  static only
-  RNG-19 n=600 d=24            600       600   2400   9600  static only
-  RNG-20 n=648 d=24            648       648   2592  10368  static only
-  FAT-01 r=8 t=12               12        22     48    112  light
-  FAT-02 r=8 t=24               24        44     96    224  light
-  FAT-03 r=8 t=36               36        66    144    336  light
-  FAT-04 r=8 t=48               48        88    192    448  light
-  FAT-05 r=8 t=60               60       110    240    560  light
-  FAT-06 r=8 t=72               72       132    288    672  light
-  FAT-07 r=8 t=96               96       176    384    896  moderate
-  FAT-08 r=8 t=120             120       220    480   1120  moderate
-  FAT-09 r=8 t=144             144       264    576   1344  moderate
-  FAT-10 r=8 t=180             180       330    720   1680  heavy (mitigate.sh)
-  FAT-11 r=8 t=216             216       396    864   2016  heavy (mitigate.sh)
-  FAT-12 r=8 t=264             264       484   1056   2464  heavy (mitigate.sh)
-  FAT-13 r=8 t=312             312       572   1248   2912  heavy (mitigate.sh)
-  FAT-14 r=8 t=360             360       660   1440   3360  heavy (mitigate.sh)
-  FAT-15 r=8 t=408             408       748   1632   3808  heavy (mitigate.sh)
-  FAT-16 r=8 t=456             456       836   1824   4256  heavy (mitigate.sh)
-  FAT-17 r=8 t=504             504       924   2016   4704  heavy (mitigate.sh)
-  FAT-18 r=8 t=552             552      1012   2208   5152  static only
-  FAT-19 r=8 t=600             600      1100   2400   5600  static only
-  FAT-20 r=8 t=648             648      1188   2592   6048  static only
-  AZ-01 2x2x3 s=4               12        34     48    150  light
-  AZ-02 2x3x4 s=4               24        56     96    300  light
-  AZ-03 2x3x6 s=4               36        72    144    450  light
-  AZ-04 2x4x6 s=4               48        92    192    600  light
-  AZ-05 2x5x6 s=4               60       112    240    750  moderate
-  AZ-06 2x6x6 s=4               72       132    288    900  moderate
-  AZ-07 2x6x8 s=4               96       160    384   1200  moderate
-  AZ-08 2x6x10 s=4             120       188    480   1500  moderate
-  AZ-09 2x8x9 s=4              144       226    576   1800  heavy (mitigate.sh)
-  AZ-10 2x9x10 s=4             180       272    720   2250  heavy (mitigate.sh)
-  AZ-11 2x9x12 s=4             216       312    864   2700  heavy (mitigate.sh)
-  AZ-12 2x11x12 s=4            264       376   1056   3300  heavy (mitigate.sh)
-  AZ-13 2x12x13 s=4            312       434   1248   3900  heavy (mitigate.sh)
-  AZ-14 2x12x15 s=4            360       486   1440   4500  heavy (mitigate.sh)
-  AZ-15 2x12x17 s=4            408       538   1632   5100  static only
-  AZ-16 2x12x19 s=4            456       590   1824   5700  static only
-  AZ-17 2x14x18 s=4            504       652   2016   6300  static only
-  AZ-18 2x12x23 s=4            552       694   2208   6900  static only
-  AZ-19 2x15x20 s=4            600       760   2400   7500  static only
-  AZ-20 2x18x18 s=4            648       828   2592   8100  static only
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 18,"tors_per_pod": 18,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 18,"inter_podset_links": 18,"host_link_mbps": 10}}
+  derived: links 8100 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.20 |
+             path max 5 hops
 
 Notes
-  - Each family has 20 matched ToR counts and four hosts per ToR; the
-    ToR counts are directly comparable across RNG, fat tree and Azure.
-  - The paper's original RNG (1000 ToRs) and fat-tree (960 ToRs) anchors
-    are intentionally outside this requested ~650-ToR size ladder.
-  - Fat tree uses radix 8 throughout, so tors must be a multiple of 12.
-    Azure dimensions vary by point while preserving the same tier ratios.
-  - RNG requires n*d even; its small points are not all in the paper's
-    asymptotic operating regime. The n >= 144 presets meet the paper's
-    lower-degree bound 2(ln n + 5).
-  - Spraypoint works on all presets: use
-    "routing": {"name": "Spraypoint"} and its p/h/l parameters.
-  - Leaf-spine Clos (two-tier, leaves/spines/leaf_oversubscription) is
-    not listed here; see README.md.
+  - RNG host-to-fabric capacity is 1:1; its mesh-wide behavior is shown by the
+    matching ECMP ratio, not by the access ratio.
+  - Static pair analysis reports single-pair capacity, not concurrent
+    all-ToR oversubscription. ECMP ratios here use matching traffic.
+  - The paper-scale RNG and fat-tree anchors are outside this matched ladder.

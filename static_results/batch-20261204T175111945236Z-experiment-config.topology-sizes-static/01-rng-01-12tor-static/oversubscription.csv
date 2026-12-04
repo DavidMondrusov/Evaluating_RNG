@@ -1,0 +1,13 @@
+node,layer,downstream_capacity_mbps,upstream_capacity_mbps,oversubscription_ratio
+0,rng,0.0,40.0,
+1,rng,0.0,40.0,
+2,rng,0.0,40.0,
+3,rng,0.0,40.0,
+4,rng,0.0,40.0,
+5,rng,0.0,40.0,
+6,rng,0.0,40.0,
+7,rng,0.0,40.0,
+8,rng,0.0,40.0,
+9,rng,0.0,40.0,
+10,rng,0.0,40.0,
+11,rng,0.0,40.0,

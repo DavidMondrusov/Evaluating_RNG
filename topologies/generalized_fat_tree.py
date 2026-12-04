@@ -16,7 +16,7 @@ k/2 ports down and k/2 up, so 3:1 had to be faked by shrinking the
 aggregation-uplink rate. This builder is registered as "Clos fat-tree".
 
 Sizes are pods of 3*radix/4 ToRs and radix/2 aggregation switches, so
-tors = pods * 3*radix/4 with an even number of pods (>= 2):
+tors = pods * 3*radix/4 with an even number of pods (2 <= pods <= radix).
     servers_per_tor = radix/2      aggregation = pods * radix/2
     hosts           = tors*radix/2 spines     = pods * radix/8
 """
@@ -55,6 +55,11 @@ def validate_parameters(parameters):
         raise ValueError(
             "tors must be an even number of pods of "
             f"{3 * radix // 4} ToRs for radix {radix}"
+        )
+    if pods > radix:
+        raise ValueError(
+            f"tors creates {pods} pods for radix {radix}; "
+            "the number of pods must not exceed the radix"
         )
     for name in ("host_link_mbps", "delay_ms"):
         value = parameters[name]

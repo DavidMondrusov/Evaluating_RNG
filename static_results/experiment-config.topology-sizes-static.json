@@ -9,406 +9,7 @@
           "d": 3,
           "hosts_per_switch": 4,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 4.444444,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-02-24tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 24,
-          "d": 4,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 3.333333,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-03-36tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 36,
-          "d": 6,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 2.222222,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-04-48tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 48,
-          "d": 8,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.666667,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-05-60tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 60,
-          "d": 10,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.333333,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-06-72tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 72,
-          "d": 12,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.111111,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-07-96tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 96,
-          "d": 14,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.952381,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-08-120tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 120,
-          "d": 16,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.833333,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-09-144tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 144,
-          "d": 20,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.666667,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-10-180tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 180,
-          "d": 21,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.634921,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-11-216tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 216,
-          "d": 21,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.634921,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-12-264tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 264,
-          "d": 22,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.606061,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-13-312tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 312,
-          "d": 22,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.606061,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-14-360tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 360,
-          "d": 22,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.606061,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-15-408tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 408,
-          "d": 23,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.57971,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-16-456tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 456,
-          "d": 23,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.57971,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-17-504tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 504,
-          "d": 23,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.57971,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-18-552tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 552,
-          "d": 24,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.555556,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-19-600tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 600,
-          "d": 24,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.555556,
-          "seed": 1
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "rng-20-648tor-static",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 648,
-          "d": 24,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 0.555556,
+          "fabric_link_mbps": 13.333333333333334,
           "seed": 1
         }
       },
@@ -427,348 +28,6 @@
         "parameters": {
           "radix": 8,
           "tors": 12,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-02-24tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 24,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-03-36tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 36,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-04-48tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 48,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-05-60tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 60,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-06-72tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 72,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-07-96tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 96,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-08-120tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 120,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-09-144tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 144,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-10-180tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 180,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-11-216tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 216,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-12-264tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 264,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-13-312tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 312,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-14-360tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 360,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-15-408tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 408,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-16-456tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 456,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-17-504tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 504,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-18-552tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 552,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-19-600tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 600,
-          "host_link_mbps": 10
-        }
-      },
-      "experiments": [
-        {
-          "name": "Static topology analysis",
-          "pair_sample": 128,
-          "pair_seed": 1
-        }
-      ]
-    },
-    {
-      "name": "fat-20-648tor-static",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 8,
-          "tors": 648,
           "host_link_mbps": 10
         }
       },
@@ -804,6 +63,45 @@
       ]
     },
     {
+      "name": "rng-02-24tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 24,
+          "d": 4,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 10.0,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-02-24tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 24,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-02-24tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -815,6 +113,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 4,
           "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-03-36tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 36,
+          "d": 6,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 6.666666666666667,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-03-36tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 12,
+          "tors": 36,
           "host_link_mbps": 10
         }
       },
@@ -850,6 +187,45 @@
       ]
     },
     {
+      "name": "rng-04-48tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 48,
+          "d": 8,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 5.0,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-04-48tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 8,
+          "tors": 48,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-04-48tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -861,6 +237,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 6,
           "inter_podset_links": 4,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-05-60tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 60,
+          "d": 10,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 4.0,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-05-60tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 20,
+          "tors": 60,
           "host_link_mbps": 10
         }
       },
@@ -896,6 +311,45 @@
       ]
     },
     {
+      "name": "rng-06-72tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 72,
+          "d": 12,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.3333333333333335,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-06-72tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 24,
+          "tors": 72,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-06-72tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -907,6 +361,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 6,
           "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-07-96tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.857142857142857,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-07-96tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 16,
+          "tors": 96,
           "host_link_mbps": 10
         }
       },
@@ -942,6 +435,45 @@
       ]
     },
     {
+      "name": "rng-08-120tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 120,
+          "d": 16,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.5,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-08-120tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 40,
+          "tors": 120,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-08-120tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -953,6 +485,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 10,
           "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-09-144tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 144,
+          "d": 20,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.0,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-09-144tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 24,
+          "tors": 144,
           "host_link_mbps": 10
         }
       },
@@ -988,6 +559,45 @@
       ]
     },
     {
+      "name": "rng-10-180tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 180,
+          "d": 21,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.9047619047619047,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-10-180tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 60,
+          "tors": 180,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-10-180tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -999,6 +609,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 10,
           "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-11-216tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 216,
+          "d": 21,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.9047619047619047,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-11-216tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 24,
+          "tors": 216,
           "host_link_mbps": 10
         }
       },
@@ -1034,6 +683,45 @@
       ]
     },
     {
+      "name": "rng-12-264tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 264,
+          "d": 22,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.8181818181818181,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-12-264tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 88,
+          "tors": 264,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-12-264tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -1045,6 +733,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 12,
           "inter_podset_links": 11,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-13-312tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 312,
+          "d": 22,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.8181818181818181,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-13-312tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 104,
+          "tors": 312,
           "host_link_mbps": 10
         }
       },
@@ -1080,6 +807,45 @@
       ]
     },
     {
+      "name": "rng-14-360tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 360,
+          "d": 22,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.8181818181818181,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-14-360tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 120,
+          "tors": 360,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
       "name": "az-14-360tor-static",
       "topology": {
         "name": "Azure Clos",
@@ -1103,16 +869,55 @@
       ]
     },
     {
-      "name": "az-15-408tor-static",
+      "name": "rng-15-384tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 384,
+          "d": 23,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.7391304347826086,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-15-384tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 32,
+          "tors": 384,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "az-15-384tor-static",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
           "pods_per_podset": 12,
-          "tors_per_pod": 17,
+          "tors_per_pod": 16,
           "servers_per_tor": 4,
           "tier1_per_pod": 4,
-          "spines_per_podset": 17,
+          "spines_per_podset": 16,
           "inter_podset_links": 12,
           "host_link_mbps": 10
         }
@@ -1126,17 +931,33 @@
       ]
     },
     {
-      "name": "az-16-456tor-static",
+      "name": "rng-16-432tor-static",
       "topology": {
-        "name": "Azure Clos",
+        "name": "RNG random graph",
         "parameters": {
-          "podsets": 2,
-          "pods_per_podset": 12,
-          "tors_per_pod": 19,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
-          "spines_per_podset": 19,
-          "inter_podset_links": 12,
+          "n": 432,
+          "d": 23,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.7391304347826086,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-16-432tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 24,
+          "tors": 432,
           "host_link_mbps": 10
         }
       },
@@ -1149,17 +970,17 @@
       ]
     },
     {
-      "name": "az-17-504tor-static",
+      "name": "az-16-432tor-static",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
-          "pods_per_podset": 14,
+          "pods_per_podset": 12,
           "tors_per_pod": 18,
           "servers_per_tor": 4,
           "tier1_per_pod": 4,
           "spines_per_podset": 18,
-          "inter_podset_links": 14,
+          "inter_podset_links": 12,
           "host_link_mbps": 10
         }
       },
@@ -1172,17 +993,157 @@
       ]
     },
     {
-      "name": "az-18-552tor-static",
+      "name": "rng-17-480tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 480,
+          "d": 23,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.7391304347826086,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-17-480tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 80,
+          "tors": 480,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "az-17-480tor-static",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 15,
+          "tors_per_pod": 16,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 16,
+          "inter_podset_links": 15,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-18-528tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 528,
+          "d": 24,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.6666666666666667,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-18-528tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 88,
+          "tors": 528,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "az-18-528tor-static",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
           "pods_per_podset": 12,
-          "tors_per_pod": 23,
+          "tors_per_pod": 22,
           "servers_per_tor": 4,
           "tier1_per_pod": 4,
-          "spines_per_podset": 23,
+          "spines_per_podset": 22,
           "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-19-600tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 600,
+          "d": 24,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.6666666666666667,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-19-600tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 40,
+          "tors": 600,
           "host_link_mbps": 10
         }
       },
@@ -1206,6 +1167,45 @@
           "tier1_per_pod": 4,
           "spines_per_podset": 20,
           "inter_podset_links": 15,
+          "host_link_mbps": 10
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "rng-20-648tor-static",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 648,
+          "d": 24,
+          "hosts_per_switch": 4,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.6666666666666667,
+          "seed": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Static topology analysis",
+          "pair_sample": 128,
+          "pair_seed": 1
+        }
+      ]
+    },
+    {
+      "name": "fat-20-648tor-static",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "radix": 72,
+          "tors": 648,
           "host_link_mbps": 10
         }
       },
