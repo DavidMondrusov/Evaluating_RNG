@@ -124,6 +124,10 @@ and had to shrink aggregation-uplink rates to reach 3:1.
 Size is a radix plus a whole, even number of pods:
 `tors = pods * 3*radix/4`, `aggregation = pods * radix/2`,
 `spines = pods * radix/8`, and `tors * radix/2` servers. The paper
+comparison also requires `pods <= radix`, so a spine has enough ports to
+reach every pod. For balanced ECMP, the matched presets additionally choose
+pod counts that divide the radix; larger fabrics scale the radix instead of
+extending a small-radix topology into extra layers. The paper
 instance is `radix=128, tors=960` (64 servers per ToR, 640 aggregation
 switches, 160 spines, 1,760 switches against RNG's 960 routers); the
 default `radix=4, tors=12` is the paper's Figure 1a shape (12 ToRs,

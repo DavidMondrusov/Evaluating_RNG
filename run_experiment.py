@@ -22,6 +22,7 @@ from experiments import (
     iperf,
     load_sweep,
     path_length,
+    shortest_path_length,
     static_experiment,
 )
 
@@ -179,6 +180,11 @@ EXPERIMENTS = {
         "parameters": {},
         "requires_network": False,
         "needs_routing": True,
+    },
+    "ECMP shortest path length distribution": {
+        "runner": shortest_path_length.run,
+        "parameters": {},
+        "requires_network": False,
     },
     "RNG oversubscription model": {
         "runner": oversubscription_model.run,

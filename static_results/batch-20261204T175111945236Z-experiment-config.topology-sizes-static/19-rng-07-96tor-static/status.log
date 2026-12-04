@@ -1,0 +1,6 @@
+[    0.0s] run rng-07-96tor-static source=/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-static.json
+[    0.0s] start topology build (name=RNG random graph n=96 d=14 hosts_per_switch=4 host_link_mbps=10 fabric_link_mbps=2.857142857142857 seed=1)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start experiment (name=Static topology analysis)
+[    1.9s] done  experiment in 1.9s
+[    1.9s] run completed

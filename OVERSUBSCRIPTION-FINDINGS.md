@@ -21,9 +21,9 @@ time. A ratio r means every host can send at least 1/r of its rate at once
 
 | Method | What it assumes | Where |
 |---|---|---|
-| Model 7.3 | best case: each flow fills its short paths perfectly (paper §7.3) | `experiments/oversubscription_model.py` |
-| Max-concurrent-flow LP | best case: an LP picks the ideal amount of traffic per Spraypoint path (paper §9.1) | `experiments/max_concurrent_flow.py` |
-| Real traffic (rate search) | what Mininet switches actually do: Spraypoint + ECMP (equal split) | `experiments/rate_search.py` |
+| Model 7.3 | best case: each flow fills its short paths perfectly (paper §7.3) | `experiments/oversub_tests/oversubscription_model.py` |
+| Max-concurrent-flow LP | best case: an LP picks the ideal amount of traffic per Spraypoint path (paper §9.1) | `experiments/oversub_tests/max_concurrent_flow.py` |
+| Real traffic (rate search) | what Mininet switches actually do: Spraypoint + ECMP (equal split) | `experiments/oversub_tests/rate_search.py` |
 
 The model and the LP are the paper's methods; the code is ours. Check: at the
 paper's default fabric (n=1000, d=64, p=4, h=2) our model gives 3.27 and the
