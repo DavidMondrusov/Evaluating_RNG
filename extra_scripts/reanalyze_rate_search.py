@@ -36,7 +36,7 @@ def sections(log_path):
         if flow_id is not None and kind == "client output":
             flows.setdefault(flow_id, {})["client"] = "".join(buffer)
 
-    with open(log_path, encoding="utf-8", errors="replace") as handle:
+    with iperf.open_log(log_path) as handle:  # plain or .gz
         for line in handle:
             section = SECTION.match(line.rstrip("\n"))
             flow = FLOW.match(line.rstrip("\n"))

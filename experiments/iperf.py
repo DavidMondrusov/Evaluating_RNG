@@ -1,8 +1,12 @@
 import csv
+import gzip
 import json
+import os
 import re
+import shutil
 import signal
 import subprocess
+import tempfile
 import time
 from collections.abc import Mapping
 from contextlib import nullcontext
@@ -355,12 +359,69 @@ def _block_size(demand_mbps):
     return int(min(1460, max(200, demand_mbps * 1e6 / 800)))
 
 
-def _start_at(start_time, command):
-    """Wrap command so it starts at start_time (time.monotonic) or at once."""
-    if start_time is None:
-        return command
-    delay = max(0.0, start_time - time.monotonic())
-    return ["sh", "-c", 'sleep "$0"; exec "$@"', f"{delay:.3f}", *command]
+def compress_log(path):
+    """Gzip a finished log in place and return the new path (path + .gz).
+
+    Logs keep every flow's full iperf3 JSON, 2-4 GB per large run; that filled
+    the disk once. They compress about 10x. Logs are written plain while the
+    run goes, so a crashed run still leaves a readable log.
+    """
+    path = Path(path)
+    packed = path.with_name(path.name + ".gz")
+    partial = path.with_name(packed.name + ".partial")
+    with path.open("rb") as source, gzip.open(partial, "wb") as target:
+        shutil.copyfileobj(source, target, 1 << 20)
+    os.replace(partial, packed)
+    path.unlink()
+    return packed
+
+
+def open_log(path):
+    """Open a run log for reading, plain or gzipped (path or path + .gz)."""
+    path = Path(path)
+    if not path.exists() and path.suffix != ".gz":
+        packed = path.with_name(path.name + ".gz")
+        if packed.exists():
+            path = packed
+    if path.suffix == ".gz":
+        return gzip.open(path, "rt", encoding="utf-8", errors="replace")
+    return path.open(encoding="utf-8", errors="replace")
+
+
+class StartGate:
+    """Hold commands until release(), however long launching them takes.
+
+    Each wrapped command first opens a FIFO for reading. Opening a FIFO
+    blocks until some process holds it open for writing, so every command
+    waits there without polling. release() opens the FIFO read-write and
+    keeps it open, which lets all waiting commands (and any that reach the
+    open later) continue at once. Mininet hosts share the file system, so
+    one FIFO works for every host.
+
+    A fixed start time (the old approach) broke on large runs: launching
+    took longer than the time allowed (e.g. 70 s for 1,728 flows against
+    18 s), so late clients started one after another and the 5 s flows
+    did not overlap.
+    """
+
+    def __init__(self):
+        self._directory = tempfile.mkdtemp(prefix="iperf-start-")
+        self.path = os.path.join(self._directory, "go")
+        os.mkfifo(self.path, 0o600)
+        self._fd = None
+
+    def wrap(self, command):
+        return ["sh", "-c", ': < "$0"; exec "$@"', self.path, *command]
+
+    def release(self):
+        if self._fd is None:
+            self._fd = os.open(self.path, os.O_RDWR)
+
+    def close(self):
+        """Release anything still waiting, then remove the FIFO."""
+        self.release()
+        os.close(self._fd)
+        shutil.rmtree(self._directory, ignore_errors=True)
 
 
 def _ping_command(destination_ip, duration_seconds=None):
@@ -398,10 +459,11 @@ def run_flows_concurrently(
     Datagram size stays sized for the whole flow, so splitting a flow does
     not multiply the packet rate the host has to generate.
 
-    With several streams, every client waits for one common start time.
-    iperf3 3.9 opens each UDP stream with a single handshake datagram and no
-    retry (30 s timeout), so clients launched one after another would lose
-    their handshakes in queues already filled by the earlier clients.
+    With several streams, every client waits at a StartGate that opens once
+    all clients are launched. iperf3 3.9 opens each UDP stream with a single
+    handshake datagram and no retry (30 s timeout), so clients launched one
+    after another would lose their handshakes in queues already filled by
+    the earlier clients.
     """
     if idle_latency is None:
         idle_latency = measure_idle(net, flows, host_names)
@@ -419,14 +481,10 @@ def run_flows_concurrently(
     client_read_errors = {}
     ping_read_errors = {}
     server_output = {}
+    gate = StartGate() if streams_per_flow > 1 else None
+    wrap = gate.wrap if gate else (lambda command: command)
     try:
         time.sleep(0.2)
-        # Launching takes about 6 ms per flow; leave room for all of them.
-        start_time = (
-            time.monotonic() + 1.0 + 0.01 * len(flows)
-            if streams_per_flow > 1
-            else None
-        )
         for flow_id, (source, destination, demand_mbps) in flows.items():
             if servers[flow_id].poll() is not None:
                 raise RuntimeError(
@@ -435,7 +493,7 @@ def run_flows_concurrently(
             client = net.get(host_names[source])
             destination_ip = net.get(host_names[destination]).IP()
             clients[flow_id] = client.popen(
-                _start_at(start_time, [
+                wrap([
                     "iperf3",
                     "-c",
                     destination_ip,
@@ -456,11 +514,11 @@ def run_flows_concurrently(
                 **PROCESS_KWARGS,
             )
             pings[flow_id] = client.popen(
-                _start_at(
-                    start_time, _ping_command(destination_ip, duration_seconds)
-                ),
+                wrap(_ping_command(destination_ip, duration_seconds)),
                 **PROCESS_KWARGS,
             )
+        if gate:
+            gate.release()
         if status:
             status.note(f"clients started ({len(clients)})")
         for flow_id in flows:
@@ -491,6 +549,8 @@ def run_flows_concurrently(
         for process in (*clients.values(), *pings.values()):
             if process.poll() is None:
                 process.kill()
+        if gate:
+            gate.close()
         for flow_id, process in servers.items():
             if process.poll() is None:
                 process.send_signal(signal.SIGINT)

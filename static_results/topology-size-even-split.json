@@ -1,5 +1,5 @@
 {
-  "metric": "maximum link utilization under equal-split ECMP over three matching seeds",
+  "metric": "maximum link utilization under equal-split routing over three matching seeds; each topology uses its own routing (RNG: Spraypoint, Clos fat-tree and Azure Clos: ECMP shortest path)",
   "matchings": {
     "RNG-01": {
       "topology": "RNG random graph",
@@ -18,11 +18,18 @@
         3
       ],
       "ecmp_even_split": [
-        4.5,
-        7.5,
-        6.0
+        5.999999999999999,
+        4.999999999999999,
+        4.999999999999999
       ],
-      "ecmp_even_split_worst": 7.5
+      "ecmp_even_split_worst": 5.999999999999999,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1
+        }
+      }
     },
     "FAT-01": {
       "topology": "Clos fat-tree",
@@ -42,7 +49,10 @@
         2.0,
         2.0
       ],
-      "ecmp_even_split_worst": 2.0
+      "ecmp_even_split_worst": 2.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-01": {
       "topology": "Azure Clos",
@@ -67,7 +77,10 @@
         2.6666666666666665,
         2.6666666666666665
       ],
-      "ecmp_even_split_worst": 2.6666666666666665
+      "ecmp_even_split_worst": 2.6666666666666665,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-02": {
       "topology": "RNG random graph",
@@ -86,11 +99,18 @@
         3
       ],
       "ecmp_even_split": [
+        7.0,
         8.0,
-        6.666666666666666,
-        8.0
+        6.0
       ],
-      "ecmp_even_split_worst": 8.0
+      "ecmp_even_split_worst": 8.0,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1
+        }
+      }
     },
     "FAT-02": {
       "topology": "Clos fat-tree",
@@ -110,7 +130,10 @@
         2.0,
         3.0
       ],
-      "ecmp_even_split_worst": 3.0
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-02": {
       "topology": "Azure Clos",
@@ -135,7 +158,10 @@
         1.3333333333333333,
         2.666666666666666
       ],
-      "ecmp_even_split_worst": 2.666666666666666
+      "ecmp_even_split_worst": 2.666666666666666,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-03": {
       "topology": "RNG random graph",
@@ -154,11 +180,18 @@
         3
       ],
       "ecmp_even_split": [
-        10.7,
-        12.0,
-        12.0
+        6.999999999999998,
+        8.0,
+        7.499999999999998
       ],
-      "ecmp_even_split_worst": 12.0
+      "ecmp_even_split_worst": 8.0,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-03": {
       "topology": "Clos fat-tree",
@@ -178,7 +211,10 @@
         2.333333333333333,
         2.333333333333333
       ],
-      "ecmp_even_split_worst": 2.999999999999999
+      "ecmp_even_split_worst": 2.999999999999999,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-03": {
       "topology": "Azure Clos",
@@ -203,7 +239,10 @@
         2.666666666666666,
         2.666666666666666
       ],
-      "ecmp_even_split_worst": 2.666666666666666
+      "ecmp_even_split_worst": 2.666666666666666,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-04": {
       "topology": "RNG random graph",
@@ -222,11 +261,18 @@
         3
       ],
       "ecmp_even_split": [
-        16.0,
-        18.0,
-        12.0
+        7.75,
+        8.25,
+        6.25
       ],
-      "ecmp_even_split_worst": 18.0
+      "ecmp_even_split_worst": 8.25,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-04": {
       "topology": "Clos fat-tree",
@@ -246,7 +292,10 @@
         3.0,
         3.0
       ],
-      "ecmp_even_split_worst": 3.0
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-04": {
       "topology": "Azure Clos",
@@ -271,7 +320,10 @@
         2.0,
         2.3333333333333335
       ],
-      "ecmp_even_split_worst": 2.3333333333333335
+      "ecmp_even_split_worst": 2.3333333333333335,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-05": {
       "topology": "RNG random graph",
@@ -290,11 +342,18 @@
         3
       ],
       "ecmp_even_split": [
-        16.0,
-        15.0,
-        15.0
+        7.25,
+        6.75,
+        7.0
       ],
-      "ecmp_even_split_worst": 16.0
+      "ecmp_even_split_worst": 7.25,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-05": {
       "topology": "Clos fat-tree",
@@ -314,7 +373,10 @@
         2.6,
         3.0
       ],
-      "ecmp_even_split_worst": 3.0
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-05": {
       "topology": "Azure Clos",
@@ -339,7 +401,10 @@
         1.6,
         2.3999999999999995
       ],
-      "ecmp_even_split_worst": 2.3999999999999995
+      "ecmp_even_split_worst": 2.3999999999999995,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-06": {
       "topology": "RNG random graph",
@@ -358,11 +423,18 @@
         3
       ],
       "ecmp_even_split": [
-        15.999999999999998,
-        18.0,
-        15.0
+        7.499999999999998,
+        7.75,
+        7.749999999999998
       ],
-      "ecmp_even_split_worst": 18.0
+      "ecmp_even_split_worst": 7.75,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-06": {
       "topology": "Clos fat-tree",
@@ -382,7 +454,10 @@
         2.666666666666667,
         2.666666666666667
       ],
-      "ecmp_even_split_worst": 2.666666666666667
+      "ecmp_even_split_worst": 2.666666666666667,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-06": {
       "topology": "Azure Clos",
@@ -407,7 +482,10 @@
         2.222222222222222,
         2.4444444444444438
       ],
-      "ecmp_even_split_worst": 2.4444444444444438
+      "ecmp_even_split_worst": 2.4444444444444438,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-07": {
       "topology": "RNG random graph",
@@ -426,11 +504,18 @@
         3
       ],
       "ecmp_even_split": [
-        18.666666666666664,
-        18.666666666666664,
-        18.666666666666664
+        7.4999999999999964,
+        8.5,
+        7.499999999999999
       ],
-      "ecmp_even_split_worst": 18.666666666666664
+      "ecmp_even_split_worst": 8.5,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-07": {
       "topology": "Clos fat-tree",
@@ -450,7 +535,10 @@
         3.0,
         3.0
       ],
-      "ecmp_even_split_worst": 3.0
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-07": {
       "topology": "Azure Clos",
@@ -475,7 +563,10 @@
         1.8333333333333335,
         2.1666666666666665
       ],
-      "ecmp_even_split_worst": 2.1666666666666665
+      "ecmp_even_split_worst": 2.1666666666666665,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-08": {
       "topology": "RNG random graph",
@@ -494,11 +585,18 @@
         3
       ],
       "ecmp_even_split": [
-        24.333333333333336,
-        18.38095238095238,
-        24.0
+        8.5,
+        9.25,
+        7.25
       ],
-      "ecmp_even_split_worst": 24.333333333333336
+      "ecmp_even_split_worst": 9.25,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-08": {
       "topology": "Clos fat-tree",
@@ -518,7 +616,10 @@
         2.6,
         2.8
       ],
-      "ecmp_even_split_worst": 2.8
+      "ecmp_even_split_worst": 2.8,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-08": {
       "topology": "Azure Clos",
@@ -543,7 +644,10 @@
         2.1333333333333337,
         2.266666666666667
       ],
-      "ecmp_even_split_worst": 2.266666666666667
+      "ecmp_even_split_worst": 2.266666666666667,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-09": {
       "topology": "RNG random graph",
@@ -562,11 +666,18 @@
         3
       ],
       "ecmp_even_split": [
-        30.0,
-        26.666666666666664,
-        40.0
+        8.5,
+        9.249999999999998,
+        10.75
       ],
-      "ecmp_even_split_worst": 40.0
+      "ecmp_even_split_worst": 10.75,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-09": {
       "topology": "Clos fat-tree",
@@ -586,7 +697,10 @@
         3.000000000000001,
         3.000000000000001
       ],
-      "ecmp_even_split_worst": 3.000000000000001
+      "ecmp_even_split_worst": 3.000000000000001,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-09": {
       "topology": "Azure Clos",
@@ -611,7 +725,10 @@
         2.2222222222222237,
         1.777777777777778
       ],
-      "ecmp_even_split_worst": 2.2222222222222237
+      "ecmp_even_split_worst": 2.2222222222222237,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-10": {
       "topology": "RNG random graph",
@@ -630,11 +747,18 @@
         3
       ],
       "ecmp_even_split": [
-        31.5,
-        31.5,
-        31.5
+        8.500000000000002,
+        9.999999999999998,
+        9.25
       ],
-      "ecmp_even_split_worst": 31.5
+      "ecmp_even_split_worst": 9.999999999999998,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-10": {
       "topology": "Clos fat-tree",
@@ -654,7 +778,10 @@
         2.4666666666666677,
         2.333333333333334
       ],
-      "ecmp_even_split_worst": 2.4666666666666677
+      "ecmp_even_split_worst": 2.4666666666666677,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-10": {
       "topology": "Azure Clos",
@@ -679,7 +806,10 @@
         1.9555555555555546,
         2.0444444444444434
       ],
-      "ecmp_even_split_worst": 2.0444444444444434
+      "ecmp_even_split_worst": 2.0444444444444434,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-11": {
       "topology": "RNG random graph",
@@ -698,11 +828,18 @@
         3
       ],
       "ecmp_even_split": [
-        31.5,
-        43.235294117647065,
-        31.91176470588235
+        8.5,
+        10.999999999999998,
+        8.75
       ],
-      "ecmp_even_split_worst": 43.235294117647065
+      "ecmp_even_split_worst": 10.999999999999998,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-11": {
       "topology": "Clos fat-tree",
@@ -722,7 +859,10 @@
         3.000000000000001,
         3.000000000000001
       ],
-      "ecmp_even_split_worst": 3.000000000000001
+      "ecmp_even_split_worst": 3.000000000000001,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-11": {
       "topology": "Azure Clos",
@@ -747,7 +887,10 @@
         1.9259259259259256,
         2.148148148148148
       ],
-      "ecmp_even_split_worst": 2.148148148148148
+      "ecmp_even_split_worst": 2.148148148148148,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-12": {
       "topology": "RNG random graph",
@@ -766,11 +909,18 @@
         3
       ],
       "ecmp_even_split": [
-        33.611111111111114,
-        44.0,
-        44.0
+        9.5,
+        10.500000000000002,
+        11.250000000000002
       ],
-      "ecmp_even_split_worst": 44.0
+      "ecmp_even_split_worst": 11.250000000000002,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-12": {
       "topology": "Clos fat-tree",
@@ -790,7 +940,10 @@
         2.2727272727272725,
         2.4545454545454537
       ],
-      "ecmp_even_split_worst": 2.636363636363635
+      "ecmp_even_split_worst": 2.636363636363635,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-12": {
       "topology": "Azure Clos",
@@ -815,7 +968,10 @@
         1.818181818181818,
         2.1212121212121224
       ],
-      "ecmp_even_split_worst": 2.1212121212121224
+      "ecmp_even_split_worst": 2.1212121212121224,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-13": {
       "topology": "RNG random graph",
@@ -834,11 +990,18 @@
         3
       ],
       "ecmp_even_split": [
-        44.0,
-        34.22222222222222,
-        34.22222222222222
+        12.000000000000002,
+        11.000000000000002,
+        10.250000000000002
       ],
-      "ecmp_even_split_worst": 44.0
+      "ecmp_even_split_worst": 12.000000000000002,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-13": {
       "topology": "Clos fat-tree",
@@ -858,7 +1021,10 @@
         2.2307692307692295,
         2.307692307692306
       ],
-      "ecmp_even_split_worst": 2.307692307692306
+      "ecmp_even_split_worst": 2.307692307692306,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-13": {
       "topology": "Azure Clos",
@@ -883,7 +1049,10 @@
         2.0512820512820524,
         2.0512820512820524
       ],
-      "ecmp_even_split_worst": 2.0512820512820524
+      "ecmp_even_split_worst": 2.0512820512820524,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-14": {
       "topology": "RNG random graph",
@@ -902,11 +1071,18 @@
         3
       ],
       "ecmp_even_split": [
-        36.14285714285714,
-        30.708333333333332,
-        44.0
+        10.250000000000002,
+        11.000000000000002,
+        10.0
       ],
-      "ecmp_even_split_worst": 44.0
+      "ecmp_even_split_worst": 11.000000000000002,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-14": {
       "topology": "Clos fat-tree",
@@ -926,7 +1102,10 @@
         2.2666666666666653,
         2.3333333333333317
       ],
-      "ecmp_even_split_worst": 2.399999999999998
+      "ecmp_even_split_worst": 2.399999999999998,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-14": {
       "topology": "Azure Clos",
@@ -951,7 +1130,10 @@
         1.8222222222222189,
         2.2222222222222174
       ],
-      "ecmp_even_split_worst": 2.2222222222222174
+      "ecmp_even_split_worst": 2.2222222222222174,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-15": {
       "topology": "RNG random graph",
@@ -970,11 +1152,18 @@
         3
       ],
       "ecmp_even_split": [
-        46.0,
-        34.5,
-        46.0
+        11.25,
+        11.5,
+        11.25
       ],
-      "ecmp_even_split_worst": 46.0
+      "ecmp_even_split_worst": 11.5,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-15": {
       "topology": "Clos fat-tree",
@@ -994,7 +1183,10 @@
         3.0,
         3.0
       ],
-      "ecmp_even_split_worst": 3.0
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-15": {
       "topology": "Azure Clos",
@@ -1019,7 +1211,10 @@
         1.8750000000000004,
         1.9166666666666667
       ],
-      "ecmp_even_split_worst": 2.0833333333333326
+      "ecmp_even_split_worst": 2.0833333333333326,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-16": {
       "topology": "RNG random graph",
@@ -1038,11 +1233,18 @@
         3
       ],
       "ecmp_even_split": [
-        46.0,
-        46.676470588235304,
-        46.0
+        11.499999999999998,
+        13.999999999999996,
+        11.499999999999998
       ],
-      "ecmp_even_split_worst": 46.676470588235304
+      "ecmp_even_split_worst": 13.999999999999996,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-16": {
       "topology": "Clos fat-tree",
@@ -1062,7 +1264,10 @@
         3.000000000000001,
         3.000000000000001
       ],
-      "ecmp_even_split_worst": 3.000000000000001
+      "ecmp_even_split_worst": 3.000000000000001,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-16": {
       "topology": "Azure Clos",
@@ -1087,7 +1292,10 @@
         1.777777777777779,
         2.000000000000003
       ],
-      "ecmp_even_split_worst": 2.2222222222222276
+      "ecmp_even_split_worst": 2.2222222222222276,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-17": {
       "topology": "RNG random graph",
@@ -1106,11 +1314,18 @@
         3
       ],
       "ecmp_even_split": [
-        34.5,
-        47.642857142857146,
-        35.21875
+        13.249999999999998,
+        18.0,
+        12.5
       ],
-      "ecmp_even_split_worst": 47.642857142857146
+      "ecmp_even_split_worst": 18.0,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-17": {
       "topology": "Clos fat-tree",
@@ -1130,7 +1345,10 @@
         2.7,
         2.9
       ],
-      "ecmp_even_split_worst": 2.9
+      "ecmp_even_split_worst": 2.9,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-17": {
       "topology": "Azure Clos",
@@ -1155,7 +1373,10 @@
         1.9666666666666668,
         1.9333333333333331
       ],
-      "ecmp_even_split_worst": 1.9666666666666668
+      "ecmp_even_split_worst": 1.9666666666666668,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-18": {
       "topology": "RNG random graph",
@@ -1174,11 +1395,18 @@
         3
       ],
       "ecmp_even_split": [
-        48.92307692307693,
-        37.99999999999999,
-        48.70588235294118
+        12.999999999999996,
+        13.249999999999998,
+        13.999999999999996
       ],
-      "ecmp_even_split_worst": 48.92307692307693
+      "ecmp_even_split_worst": 13.999999999999996,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-18": {
       "topology": "Clos fat-tree",
@@ -1198,7 +1426,10 @@
         2.818181818181816,
         2.7272727272727257
       ],
-      "ecmp_even_split_worst": 2.818181818181816
+      "ecmp_even_split_worst": 2.818181818181816,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-18": {
       "topology": "Azure Clos",
@@ -1223,7 +1454,10 @@
         2.0000000000000053,
         2.0303030303030356
       ],
-      "ecmp_even_split_worst": 2.242424242424249
+      "ecmp_even_split_worst": 2.242424242424249,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-19": {
       "topology": "RNG random graph",
@@ -1242,11 +1476,18 @@
         3
       ],
       "ecmp_even_split": [
-        49.333333333333336,
-        52.16176470588235,
-        49.714285714285715
+        14.875,
+        16.249999999999996,
+        15.749999999999995
       ],
-      "ecmp_even_split_worst": 52.16176470588235
+      "ecmp_even_split_worst": 16.249999999999996,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-19": {
       "topology": "Clos fat-tree",
@@ -1266,7 +1507,10 @@
         3.0,
         3.0
       ],
-      "ecmp_even_split_worst": 3.0
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-19": {
       "topology": "Azure Clos",
@@ -1291,7 +1535,10 @@
         1.866666666666664,
         2.0799999999999965
       ],
-      "ecmp_even_split_worst": 2.106666666666663
+      "ecmp_even_split_worst": 2.106666666666663,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "RNG-20": {
       "topology": "RNG random graph",
@@ -1310,11 +1557,18 @@
         3
       ],
       "ecmp_even_split": [
-        49.84615384615385,
-        48.8,
-        50.0
+        13.0,
+        14.749999999999998,
+        14.749999999999996
       ],
-      "ecmp_even_split_worst": 50.0
+      "ecmp_even_split_worst": 14.749999999999998,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
     },
     "FAT-20": {
       "topology": "Clos fat-tree",
@@ -1334,7 +1588,10 @@
         3.0000000000000036,
         2.888888888888892
       ],
-      "ecmp_even_split_worst": 3.0000000000000036
+      "ecmp_even_split_worst": 3.0000000000000036,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     },
     "AZ-20": {
       "topology": "Azure Clos",
@@ -1359,7 +1616,10 @@
         2.0740740740740717,
         1.9259259259259252
       ],
-      "ecmp_even_split_worst": 2.1975308641975273
+      "ecmp_even_split_worst": 2.1975308641975273,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
     }
   }
 }

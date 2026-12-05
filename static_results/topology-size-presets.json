@@ -33,7 +33,7 @@
         "equal_cost_paths_per_tor_pair": 3,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 7.5
+          "ecmp_even_split_worst_ratio": 5.999999999999999
         }
       },
       "results": {
@@ -373,7 +373,7 @@
         "equal_cost_paths_per_tor_pair": 6,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 12.0
+          "ecmp_even_split_worst_ratio": 8.0
         }
       },
       "results": {
@@ -543,7 +543,7 @@
         "equal_cost_paths_per_tor_pair": 8,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 18.0
+          "ecmp_even_split_worst_ratio": 8.25
         }
       },
       "results": {
@@ -713,7 +713,7 @@
         "equal_cost_paths_per_tor_pair": 10,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 16.0
+          "ecmp_even_split_worst_ratio": 7.25
         }
       },
       "results": {
@@ -883,7 +883,7 @@
         "equal_cost_paths_per_tor_pair": 12,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 18.0
+          "ecmp_even_split_worst_ratio": 7.75
         }
       },
       "results": {
@@ -1048,7 +1048,7 @@
         "equal_cost_paths_per_tor_pair": 14,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 18.666666666666664
+          "ecmp_even_split_worst_ratio": 8.5
         }
       },
       "results": {
@@ -1218,7 +1218,7 @@
         "equal_cost_paths_per_tor_pair": 16,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 24.333333333333336
+          "ecmp_even_split_worst_ratio": 9.25
         }
       },
       "results": {
@@ -1388,7 +1388,7 @@
         "equal_cost_paths_per_tor_pair": 20,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 40.0
+          "ecmp_even_split_worst_ratio": 10.75
         }
       },
       "results": {
@@ -1553,7 +1553,7 @@
         "equal_cost_paths_per_tor_pair": 21,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 31.5
+          "ecmp_even_split_worst_ratio": 9.999999999999998
         }
       },
       "results": {
@@ -1718,7 +1718,7 @@
         "equal_cost_paths_per_tor_pair": 21,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 43.235294117647065
+          "ecmp_even_split_worst_ratio": 10.999999999999998
         }
       },
       "results": {
@@ -1888,7 +1888,7 @@
         "equal_cost_paths_per_tor_pair": 22,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 44.0
+          "ecmp_even_split_worst_ratio": 11.250000000000002
         }
       },
       "results": {
@@ -2058,7 +2058,7 @@
         "equal_cost_paths_per_tor_pair": 22,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 44.0
+          "ecmp_even_split_worst_ratio": 12.000000000000002
         }
       },
       "results": {
@@ -2228,7 +2228,7 @@
         "equal_cost_paths_per_tor_pair": 22,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 44.0
+          "ecmp_even_split_worst_ratio": 11.000000000000002
         }
       },
       "results": {
@@ -2398,7 +2398,7 @@
         "equal_cost_paths_per_tor_pair": 23,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 46.0
+          "ecmp_even_split_worst_ratio": 11.5
         }
       },
       "results": {
@@ -2568,7 +2568,7 @@
         "equal_cost_paths_per_tor_pair": 23,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 46.676470588235304
+          "ecmp_even_split_worst_ratio": 13.999999999999996
         }
       },
       "results": {
@@ -2738,7 +2738,7 @@
         "equal_cost_paths_per_tor_pair": 23,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 47.642857142857146
+          "ecmp_even_split_worst_ratio": 18.0
         }
       },
       "results": {
@@ -2908,7 +2908,7 @@
         "equal_cost_paths_per_tor_pair": 24,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 48.92307692307693
+          "ecmp_even_split_worst_ratio": 13.999999999999996
         }
       },
       "results": {
@@ -3078,7 +3078,7 @@
         "equal_cost_paths_per_tor_pair": 24,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 52.16176470588235
+          "ecmp_even_split_worst_ratio": 16.249999999999996
         }
       },
       "results": {
@@ -3248,7 +3248,7 @@
         "equal_cost_paths_per_tor_pair": 24,
         "design_oversubscription": {
           "host_to_fabric_capacity_ratio": 1.0,
-          "ecmp_even_split_worst_ratio": 50.0
+          "ecmp_even_split_worst_ratio": 14.749999999999998
         }
       },
       "results": {
