@@ -322,7 +322,8 @@ Scripts: `extra_scripts/even_split_patterns.py` (results in
 2026-12-04/05).** Does the even-split calculation predict real traffic on
 every topology, not only RNG? Theory = even split, worst of 3 matchings,
 each topology with its own routing (fat tree and Azure: ECMP shortest path,
-from David's size presets in `static_results/topology-size-even-split.json`;
+from David's 4-hosts-per-ToR size presets, now in
+`results/presets-4-hosts-per-tor/theory/topology-size-even-split.json`;
 RNG: Spraypoint p=4 h=2). Real = rate search as above (16 streams per flow,
 5 s, 95% delivery, per-switch hash, worst of 3 matchings, failed flows
 ignored). Note "theory" here is the even split, **not** the paper's best

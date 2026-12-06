@@ -2,7 +2,7 @@
 
 Theory = worst of 3 matchings, every switch splitting traffic evenly over its
 own routing's next hops (RNG: Spraypoint p=4 h=2, Clos: ECMP shortest path),
-read from static_results/topology-size-even-split.json.
+read from results/presets-4-hosts-per-tor/theory/topology-size-even-split.json.
 Real = Mininet rate search (ECMP / Spraypoint with per_switch_hash, 16
 streams per flow, 95% delivery), worst of the same 3 matchings:
     fat tree  test-results/batch-20261204T202256117224Z-...fattree-presets-rate-search
@@ -33,6 +33,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
+# 4-hosts-per-ToR presets (David's original sizes), even-split theory.
+THEORY_4_HOSTS = "results/presets-4-hosts-per-tor/theory/topology-size-even-split.json"
+
 # Mininet rate search, worst of 3 matchings (ToRs -> ratio).
 REAL = {
     "FAT": {12: 2.37, 24: 3.17, 36: 3.24, 48: 3.46, 60: 3.27, 72: 2.84,
@@ -53,7 +56,7 @@ FAMILIES = (  # prefix, label, color, marker
 
 
 def theory():
-    rows = json.load(open(ROOT / "static_results/topology-size-even-split.json"))
+    rows = json.load(open(ROOT / THEORY_4_HOSTS))
     out = {prefix: {} for prefix, *_ in FAMILIES}
     for preset, row in rows["matchings"].items():
         prefix = preset.split("-")[0]

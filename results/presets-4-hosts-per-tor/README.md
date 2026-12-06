@@ -1,11 +1,14 @@
 # Preset sizes, 4 hosts per ToR
 
-David's topology-size presets (`static_results/topology-size-presets.json`).
+David's original topology-size presets (20 per family), kept in
+[`theory/`](theory/): `topology-size-presets.json`, `TOPOLOGY-SIZES.txt` and
+the even-split theory `topology-size-even-split.json`. (`static_results/` now
+holds the newer 2-hosts-per-ToR presets; see `../presets-2-hosts-per-tor/`.)
 **RNG and Azure use 4 hosts per ToR; fat tree uses radix/2 hosts per ToR**
 (so only FAT-01, 02 and 04 are exactly 4 per ToR; see the Hosts/ToR column).
 
 - **Theory** = even split, worst of 3 matchings
-  (`static_results/topology-size-even-split.json`).
+  (`theory/topology-size-even-split.json`).
 - **Real** = Mininet rate search, worst of the same 3 matchings
   (UDP iperf3, 16 streams per flow, 5 s, 95% delivery, per_switch_hash ECMP).
   Lower is better; 1 = no oversubscription.
@@ -49,8 +52,9 @@ Each `mininet/<preset>/` folder has `results.json`, `rate-search.csv`,
 
 ## Not here
 
-- **RNG-01..20 at 4 hosts per ToR**: static theory only (in `static_results/`),
-  never run in Mininet. Only RNG-01..12 fit the ~1,000 host limit.
+- **RNG-01..12 at 4 hosts per ToR**: theory only so far. Config ready:
+  `experiment-config.rng-presets-rate-search.json` (RNG-13+ is past the
+  ~1,000 host limit).
 - **AZ-13..15 (1,248+ hosts)**: ran but broken (past the ~1,000 host limit).
 - **FAT-08+**: not run (too many hosts).
 
