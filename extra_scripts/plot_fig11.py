@@ -13,6 +13,8 @@ Mininet runs use the per-switch ECMP hash fix ("per_switch_hash": true):
   all panels: test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash
   default point n=500 d=23 p=4 h=2:
      test-results/batch-20261130T200059443040Z-experiment-config.per-switch-hash
+  n=600 and n=650, rerun after the start-gate fix (first runs started late):
+     test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small
 Pre-fix values (hash polarization, ~5-15% higher): docs/fig11-oversubscription-before.png
 
 Needs matplotlib (not in the Mininet env):
@@ -33,7 +35,7 @@ PANELS = [
         "values": [250, 400, 500, 600, 650],
         "model": [3.14, 3.31, 3.41, 3.49, 3.53],
         "calc": [10.0, 13.0, 13.25, 16.0, 15.75],
-        "mininet": [10.89, 11.42, 11.89, 13.25, 12.55],
+        "mininet": [10.89, 11.42, 11.89, 13.42, 15.82],
         "lp": {250: 3.21, 400: 3.40, 500: 3.52, 600: 3.60, 650: 3.64},
     },
     {

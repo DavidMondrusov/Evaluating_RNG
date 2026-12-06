@@ -1,0 +1,380 @@
+{
+  "runs": [
+    {
+      "name": "az-01-12tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 2,
+          "tors_per_pod": 3,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 3,
+          "inter_podset_links": 2,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-02-24tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 4,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 4,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-03-36tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-04-48tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 4,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 4,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-05-60tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 5,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 5,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-06-72tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 6,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 6,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-07-96tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-08-120tor-ecmp-rate-search",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 10,
+          "servers_per_tor": 4,
+          "tier1_per_pod": 4,
+          "spines_per_podset": 10,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            1.5,
+            2,
+            2.5,
+            3,
+            3.5,
+            4,
+            5,
+            6
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    }
+  ]
+}
