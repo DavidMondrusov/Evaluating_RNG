@@ -75,7 +75,9 @@ def _read_csv(path):
 class RealStaticConfigTests(unittest.TestCase):
     def test_failure_static_config_batch(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch.object(rx, "RESULTS_ROOT", Path(tmp) / "results"):
+            # Own lock file, so a real run on the machine doesn't block this.
+            with mock.patch.object(rx, "RESULTS_ROOT", Path(tmp) / "results"), \
+                    mock.patch.object(rx.run_lock, "LOCK_PATH", Path(tmp) / "lock"):
                 with redirect_stdout(io.StringIO()):
                     code = rx.main(["--config", str(STATIC_CONFIG)])
             batches = sorted((Path(tmp) / "results").glob("batch-*"))
