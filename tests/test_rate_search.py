@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 import run_experiment as rx
-from experiments import rate_search
+from experiments.oversub_tests import rate_search
 from topologies import rng
 
 

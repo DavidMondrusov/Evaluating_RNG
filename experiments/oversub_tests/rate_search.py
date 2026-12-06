@@ -308,6 +308,7 @@ def run(
                     + ("PASS" if row["passed"] else "fail")
                 )
 
+    log_path = iperf.compress_log(log_path)
     result = summarize(rows, divisors)
     return {
         "rate_divisors": divisors,

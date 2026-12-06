@@ -107,6 +107,21 @@ builder rejects (radix must be a multiple of 4). `radix=4, tors=12` gives
 now, 36 hosts is not. Do not set every tier to 3:1: per-switch ratio is not
 end-to-end ratio in a multi-tier fabric.
 
+For fixed hosts per ToR while scaling, opt into the builder's fixed-host mode
+by setting `hosts_per_tor`. The mode keeps `hosts_per_tor` host links and the
+same number of ToR uplinks (1:1 at equal link rates). Each pod has one
+aggregation switch per ToR uplink; each aggregation switch has
+`tors_per_pod` ToR-facing links and `tors_per_pod/3` spine-facing links (3:1).
+`tors_per_pod` must be a multiple of 3, and `tors` must be a multiple of
+`tors_per_pod`. `aggregation_radix` and `spine_radix` cap the port counts.
+This keeps the paper's tier ratios but uses different radix at each tier, so
+it is paper-inspired rather than the paper's uniform-radix construction.
+
+Example fixed-host point: `tors=480`, `hosts_per_tor=2`,
+`tors_per_pod=6`, `aggregation_radix=128`, and `spine_radix=256` gives 960
+hosts, 80 pods, and 2 spines. Use matching ToR count, host count per ToR, and
+host-link rate in the RNG and other topology configs for a controlled sweep.
+
 `Azure Clos` is the three-tier podset fabric and is deliberately not in this
 set. Its per-ToR delivered rate is limited by the aggregate podset cut, not
 by one leaf uplink, so a single pair can use the full ToR rate while a

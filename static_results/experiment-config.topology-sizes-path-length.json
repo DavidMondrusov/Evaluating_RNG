@@ -1,0 +1,1084 @@
+{
+  "runs": [
+    {
+      "name": "rng-01-12tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 6.666666666666667,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-01-12tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 12,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-01-12tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 2,
+          "tors_per_pod": 3,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 3,
+          "inter_podset_links": 2,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-02-24tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 24,
+          "d": 4,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 5.0,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-02-24tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 24,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-02-24tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 4,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-03-36tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 36,
+          "d": 6,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.3333333333333335,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-03-36tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 36,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-03-36tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-04-48tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 48,
+          "d": 8,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.5,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-04-48tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 48,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-04-48tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 4,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 4,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-05-60tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 60,
+          "d": 10,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.0,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-05-60tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 60,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-05-60tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 5,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 5,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-06-72tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 72,
+          "d": 12,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.6666666666666667,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-06-72tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 72,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-06-72tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-07-96tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-07-96tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-07-96tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-08-120tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 120,
+          "d": 16,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.25,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-08-120tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 120,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-08-120tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 10,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 10,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-09-144tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 144,
+          "d": 20,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.0,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-09-144tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 144,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-09-144tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 8,
+          "tors_per_pod": 9,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 9,
+          "inter_podset_links": 8,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-10-180tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 180,
+          "d": 21,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9523809523809523,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-10-180tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 180,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-10-180tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 9,
+          "tors_per_pod": 10,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 10,
+          "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-11-216tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 216,
+          "d": 21,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9523809523809523,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-11-216tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 216,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-11-216tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 9,
+          "tors_per_pod": 12,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 12,
+          "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-12-264tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 264,
+          "d": 22,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9090909090909091,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-12-264tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 264,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-12-264tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 11,
+          "tors_per_pod": 12,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 12,
+          "inter_podset_links": 11,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-13-360tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 360,
+          "d": 22,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9090909090909091,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-13-360tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 360,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-13-360tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 15,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 15,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-14-432tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 432,
+          "d": 23,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.8695652173913043,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-14-432tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 432,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-14-432tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 18,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 18,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "rng-15-480tor-path-length",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 480,
+          "d": 23,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.8695652173913043,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "experiments": [
+        {
+          "name": "Spraypoint path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "fat-15-480tor-path-length",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 480,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    },
+    {
+      "name": "az-15-480tor-path-length",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 15,
+          "tors_per_pod": 16,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 16,
+          "inter_podset_links": 15,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path"
+      },
+      "experiments": [
+        {
+          "name": "ECMP shortest path length distribution"
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run_experiment as rx  # noqa: E402
-from experiments import max_concurrent_flow as mcf  # noqa: E402
+from experiments.oversub_tests import max_concurrent_flow as mcf  # noqa: E402
 
 
 def distances_to(adjacency, destination):

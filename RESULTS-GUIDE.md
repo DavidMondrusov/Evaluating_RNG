@@ -40,7 +40,17 @@ test-results/batch-<timestamp>-<config>/
 | How much did a failure hurt? | `Failure sweep` + `compare_failure_sweep.py` | `degradation_factor`, fail/base `oversubscription_ratio`, `fail_valid` |
 | What does one flow get, and at what latency? | `UDP per-flow probe` | `server_received_rate` vs `offered_mbps`; loaded ping RTT and loss; `flow_failed` |
 | What is the Spraypoint path-length distribution? | `Spraypoint path length distribution` | `mean_hops`, `median_hops`, `pair_mean_hops`, `unreachable_fraction`; the CSV CDF |
+| What are ECMP shortest-path lengths? | `ECMP shortest path length distribution` | `mean_hops`, `median_hops`, `pair_mean_hops`, `unreachable_fraction`; the CSV CDF |
 | What is the total congestion level? | `Load sweep` | `aggregate_offered_to_delivered_ratio` (secondary) |
+
+## Path-length distributions
+
+Both path-length experiments are static: they need no Mininet or traffic.
+`Spraypoint path length distribution` measures the paths induced by Spraypoint
+for every ordered ToR pair. `ECMP shortest path length distribution` measures
+the shortest fabric-hop distance for every ordered ToR pair; all ECMP paths
+between a pair have the same hop count. Each reports the reachable-pair hop
+distribution and the fraction of unreachable pairs.
 
 ## Static topology analysis
 
@@ -64,7 +74,8 @@ Primary result:
 
 Supporting:
 
-- `pair_analysis.shortest_path_hops` — path length of the edge-disjoint paths.
+- `pair_analysis.shortest_path_hops` — actual shortest fabric-hop distance for
+  each analyzed ToR pair; computed independently of edge-disjoint path search.
 - `tor-pairs.csv` has `single_path_capacity_min_mbps` and
   `single_path_oversubscription_ratio` per pair — what one hashed flow would
   get, not the fabric's aggregate ratio.

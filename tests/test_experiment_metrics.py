@@ -27,7 +27,9 @@ from experiments.load_sweep import (
     run as run_load_sweep,
 )
 from experiments.static_experiment import analyze, run
+from experiments import static_experiment
 from experiments import path_length
+from experiments import shortest_path_length
 from run_experiment import (
     DEFAULT_TRAFFIC,
     EXPERIMENTS,
@@ -277,6 +279,26 @@ class ExperimentMetricTests(unittest.TestCase):
         self.assertIsNone(result["max_oversubscription_switch"])
         self.assertEqual(result["switch_count"], 4)
 
+    def test_static_pair_shortest_hops_are_independent_of_disjoint_paths(self):
+        graph = networkx.Graph()
+        graph.add_edge("source", "short", capacity=1)
+        graph.add_edge("short", "target", capacity=1)
+        graph.add_edge("source", "long1", capacity=1)
+        graph.add_edge("long1", "long2", capacity=1)
+        graph.add_edge("long2", "target", capacity=1)
+        directed = static_experiment._directed_fabric(graph)
+
+        with patch(
+            "experiments.static_experiment.networkx.edge_disjoint_paths",
+            return_value=[["source", "long1", "long2", "target"]],
+        ):
+            result = static_experiment._pair_row(
+                graph, directed, "source", "target", 1.0
+            )
+
+        self.assertEqual(result["edge_disjoint_paths"], 1)
+        self.assertEqual(result["shortest_path_hops"], 2)
+
     def test_static_analysis_samples_pairs_deterministically(self):
         topology = leaf_spine.build_topology(
             leaves=8, spines=2, hosts_per_leaf=1, host_mode="stub"
@@ -372,6 +394,38 @@ class ExperimentMetricTests(unittest.TestCase):
                 },
                 "test config",
             )
+
+    def test_ecmp_shortest_path_distribution_and_csv(self):
+        topology = networkx.Graph()
+        topology.add_node("tor1", type="switch")
+        topology.add_node("tor2", type="switch")
+        topology.add_node("tor3", type="switch")
+        topology.add_node("agg", type="switch")
+        topology.add_node("host1", type="host")
+        topology.add_node("host2", type="host")
+        topology.add_node("host3", type="host")
+        topology.add_edges_from(
+            [
+                ("tor1", "agg"),
+                ("agg", "tor2"),
+                ("tor1", "host1"),
+                ("tor2", "host2"),
+                ("tor3", "host3"),
+            ]
+        )
+
+        with tempfile.TemporaryDirectory() as output_dir:
+            result = shortest_path_length.run(topology, output_dir)
+            csv_path = Path(output_dir) / result["csv_file"]
+            self.assertTrue(csv_path.is_file())
+
+        self.assertEqual(result["tor_count"], 3)
+        self.assertEqual(result["source_destination_pairs"], 6)
+        self.assertEqual(result["unreachable_pairs"], 4)
+        self.assertAlmostEqual(result["unreachable_fraction"], 2 / 3)
+        self.assertEqual(result["hop_distribution"][0]["hops"], 2)
+        self.assertEqual(result["mean_hops"], 2)
+        self.assertEqual(result["routing"]["name"], "ECMP shortest path")
 
     def test_interactive_path_length_pins_spraypoint(self):
         config, asked = self._asked_interactive(

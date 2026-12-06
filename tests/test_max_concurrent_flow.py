@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from experiments import max_concurrent_flow as mcf
+from experiments.oversub_tests import max_concurrent_flow as mcf
 from run_experiment import EXPERIMENTS
 from topologies import rng
 

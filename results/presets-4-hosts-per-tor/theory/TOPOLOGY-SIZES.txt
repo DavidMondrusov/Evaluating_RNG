@@ -1,0 +1,436 @@
+TOPOLOGY SIZE PRESETS - RNG, Azure Clos, Clos fat-tree
+======================================================================
+Generated from the builders in topologies/ and the matched experiment configs.
+All 60 topologies build successfully. Machine-readable data and computed
+metrics are in topology-size-presets.json; plain-ECMP matching runs are in
+topology-size-even-split.json.
+The three families share the same 20 ToR counts. RNG and Azure use four
+hosts per ToR; fat-tree host count follows radix/2.
+
+How to use
+  Copy a topology block into a run of your --config JSON:
+
+    {"name": "my-run",
+     "topology": {"name": "Clos fat-tree", "parameters": {...}},
+     "routing": {"name": "ECMP shortest path"},
+     "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+     "experiments": [{"name": "Load sweep", "duration_seconds": 5,
+                      "active_fractions": [0.25, 0.5, 0.75, 1.0],
+                      "matrix_repetitions": 3},
+                     {"name": "Static topology analysis"}]}
+
+  Static topology analysis needs no root or Mininet. Mininet experiments need
+  root: sudo ~/mininet-env/bin/python3 run_experiment.py --config <file>.
+
+Conventions
+  links      FNSS edges; paths = equal-cost paths per ToR pair (ECMP fan-out).
+  ratio      capacity/utilization result is workload-specific where noted.
+  rates      host links are 10 Mbps; scale all link rates equally for paper-scale.
+  budget     light <700, moderate 700-1599, heavy 1600-5000, static only >5000 links.
+
+All families use 12, 24, 36, 48, 60, 72, 96, 120, 144, 180, 216, 264, 312, 360, 384, 432, 480, 528, 600, 648. Each fat-tree size uses a radix
+and even pod count where the pod count divides the radix, yielding balanced
+pod-to-spine wiring and a four-hop maximum between ToRs.
+
+1. RNG random graph
+   Four hosts per ToR. Fabric link capacity is hosts_per_switch * host_link_mbps / d,
+   making each ToR 1:1 at its access layer. The matching ECMP ratio below is the
+   worst maximum-link-utilization ratio across three uniform random ToR pair
+   matchings (seeds 1-3), computed by even splitting over the Spraypoint next hops
+   (suggested p, h), the routing RNG is run with.
+----------------------------------------------------------------------
+[RNG-01] 12 ToRs / 48 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 12,"d": 3,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 13.333333333333334,"seed": 1}}
+  suggested Spraypoint: p=2, h=1
+  derived: links 66 (light) | degree 3 |
+             fabric link 13.3333 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 6.00 | path max 5 hops
+
+[RNG-02] 24 ToRs / 96 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 24,"d": 4,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 10.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=1
+  derived: links 144 (light) | degree 4 |
+             fabric link 10 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 8.00 | path max 5 hops
+
+[RNG-03] 36 ToRs / 144 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 36,"d": 6,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 6.666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 252 (light) | degree 6 |
+             fabric link 6.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 8.00 | path max 5 hops
+
+[RNG-04] 48 ToRs / 192 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 48,"d": 8,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 5.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 384 (light) | degree 8 |
+             fabric link 5 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 8.25 | path max 5 hops
+
+[RNG-05] 60 ToRs / 240 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 60,"d": 10,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 4.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 540 (light) | degree 10 |
+             fabric link 4 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 7.25 | path max 5 hops
+
+[RNG-06] 72 ToRs / 288 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 72,"d": 12,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 3.3333333333333335,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 720 (moderate) | degree 12 |
+             fabric link 3.33333 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 7.75 | path max 4 hops
+
+[RNG-07] 96 ToRs / 384 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 96,"d": 14,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 2.857142857142857,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 1056 (moderate) | degree 14 |
+             fabric link 2.85714 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 8.50 | path max 5 hops
+
+[RNG-08] 120 ToRs / 480 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 120,"d": 16,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 2.5,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 1440 (moderate) | degree 16 |
+             fabric link 2.5 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 9.25 | path max 5 hops
+
+[RNG-09] 144 ToRs / 576 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 144,"d": 20,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 2.0,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 2016 (heavy (mitigate.sh)) | degree 20 |
+             fabric link 2 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 10.75 | path max 4 hops
+
+[RNG-10] 180 ToRs / 720 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 180,"d": 21,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.9047619047619047,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 2610 (heavy (mitigate.sh)) | degree 21 |
+             fabric link 1.90476 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 10.00 | path max 4 hops
+
+[RNG-11] 216 ToRs / 864 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 216,"d": 21,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.9047619047619047,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 3132 (heavy (mitigate.sh)) | degree 21 |
+             fabric link 1.90476 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 11.00 | path max 5 hops
+
+[RNG-12] 264 ToRs / 1056 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 264,"d": 22,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.8181818181818181,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 3960 (heavy (mitigate.sh)) | degree 22 |
+             fabric link 1.81818 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 11.25 | path max 5 hops
+
+[RNG-13] 312 ToRs / 1248 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 312,"d": 22,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.8181818181818181,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 4680 (heavy (mitigate.sh)) | degree 22 |
+             fabric link 1.81818 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 12.00 | path max 5 hops
+
+[RNG-14] 360 ToRs / 1440 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 360,"d": 22,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.8181818181818181,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 5400 (static only) | degree 22 |
+             fabric link 1.81818 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 11.00 | path max 5 hops
+
+[RNG-15] 384 ToRs / 1536 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 384,"d": 23,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.7391304347826086,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 5952 (static only) | degree 23 |
+             fabric link 1.73913 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 11.50 | path max 5 hops
+
+[RNG-16] 432 ToRs / 1728 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 432,"d": 23,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.7391304347826086,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 6696 (static only) | degree 23 |
+             fabric link 1.73913 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 14.00 | path max 5 hops
+
+[RNG-17] 480 ToRs / 1920 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 480,"d": 23,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.7391304347826086,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 7440 (static only) | degree 23 |
+             fabric link 1.73913 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 18.00 | path max 5 hops
+
+[RNG-18] 528 ToRs / 2112 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 528,"d": 24,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.6666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 8448 (static only) | degree 24 |
+             fabric link 1.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 14.00 | path max 5 hops
+
+[RNG-19] 600 ToRs / 2400 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 600,"d": 24,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.6666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 9600 (static only) | degree 24 |
+             fabric link 1.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 16.25 | path max 5 hops
+
+[RNG-20] 648 ToRs / 2592 hosts
+  "topology": {"name": "RNG random graph","parameters": {"n": 648,"d": 24,"hosts_per_switch": 4,"host_link_mbps": 10,"fabric_link_mbps": 1.6666666666666667,"seed": 1}}
+  suggested Spraypoint: p=4, h=2
+  derived: links 10368 (static only) | degree 24 |
+             fabric link 1.66667 Mbps | ToR ratio 1.00 |
+             ECMP matching worst 14.75 | path max 5 hops
+
+2. Clos fat-tree
+   ToR host count is radix/2. Every matched size uses an even number of pods
+   that divides the radix; this gives balanced pod-to-spine wiring, four-hop
+   maximum ToR paths, 1:1 at the ToR, and 3:1 at aggregation.
+----------------------------------------------------------------------
+[FAT-01] 12 ToRs / 48 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 8,"tors": 12,"host_link_mbps": 10}}
+  derived: radix 8 | pods 2 | hosts/ToR 4 |
+             links 112 (light) | ECMP matching worst 2.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-02] 24 ToRs / 96 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 8,"tors": 24,"host_link_mbps": 10}}
+  derived: radix 8 | pods 4 | hosts/ToR 4 |
+             links 224 (light) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-03] 36 ToRs / 216 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 12,"tors": 36,"host_link_mbps": 10}}
+  derived: radix 12 | pods 4 | hosts/ToR 6 |
+             links 504 (light) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-04] 48 ToRs / 192 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 8,"tors": 48,"host_link_mbps": 10}}
+  derived: radix 8 | pods 8 | hosts/ToR 4 |
+             links 448 (light) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-05] 60 ToRs / 600 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 20,"tors": 60,"host_link_mbps": 10}}
+  derived: radix 20 | pods 4 | hosts/ToR 10 |
+             links 1400 (moderate) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-06] 72 ToRs / 864 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 72,"host_link_mbps": 10}}
+  derived: radix 24 | pods 4 | hosts/ToR 12 |
+             links 2016 (heavy (mitigate.sh)) | ECMP matching worst 2.67 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-07] 96 ToRs / 768 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 16,"tors": 96,"host_link_mbps": 10}}
+  derived: radix 16 | pods 8 | hosts/ToR 8 |
+             links 1792 (heavy (mitigate.sh)) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-08] 120 ToRs / 2400 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 40,"tors": 120,"host_link_mbps": 10}}
+  derived: radix 40 | pods 4 | hosts/ToR 20 |
+             links 5600 (static only) | ECMP matching worst 2.80 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-09] 144 ToRs / 1728 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 144,"host_link_mbps": 10}}
+  derived: radix 24 | pods 8 | hosts/ToR 12 |
+             links 4032 (heavy (mitigate.sh)) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-10] 180 ToRs / 5400 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 60,"tors": 180,"host_link_mbps": 10}}
+  derived: radix 60 | pods 4 | hosts/ToR 30 |
+             links 12600 (static only) | ECMP matching worst 2.47 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-11] 216 ToRs / 2592 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 216,"host_link_mbps": 10}}
+  derived: radix 24 | pods 12 | hosts/ToR 12 |
+             links 6048 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-12] 264 ToRs / 11616 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 88,"tors": 264,"host_link_mbps": 10}}
+  derived: radix 88 | pods 4 | hosts/ToR 44 |
+             links 27104 (static only) | ECMP matching worst 2.64 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-13] 312 ToRs / 16224 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 104,"tors": 312,"host_link_mbps": 10}}
+  derived: radix 104 | pods 4 | hosts/ToR 52 |
+             links 37856 (static only) | ECMP matching worst 2.31 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-14] 360 ToRs / 21600 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 120,"tors": 360,"host_link_mbps": 10}}
+  derived: radix 120 | pods 4 | hosts/ToR 60 |
+             links 50400 (static only) | ECMP matching worst 2.40 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-15] 384 ToRs / 6144 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 32,"tors": 384,"host_link_mbps": 10}}
+  derived: radix 32 | pods 16 | hosts/ToR 16 |
+             links 14336 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-16] 432 ToRs / 5184 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 24,"tors": 432,"host_link_mbps": 10}}
+  derived: radix 24 | pods 24 | hosts/ToR 12 |
+             links 12096 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-17] 480 ToRs / 19200 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 80,"tors": 480,"host_link_mbps": 10}}
+  derived: radix 80 | pods 8 | hosts/ToR 40 |
+             links 44800 (static only) | ECMP matching worst 2.90 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-18] 528 ToRs / 23232 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 88,"tors": 528,"host_link_mbps": 10}}
+  derived: radix 88 | pods 8 | hosts/ToR 44 |
+             links 54208 (static only) | ECMP matching worst 2.82 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-19] 600 ToRs / 12000 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 40,"tors": 600,"host_link_mbps": 10}}
+  derived: radix 40 | pods 20 | hosts/ToR 20 |
+             links 28000 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+[FAT-20] 648 ToRs / 23328 hosts
+  "topology": {"name": "Clos fat-tree","parameters": {"radix": 72,"tors": 648,"host_link_mbps": 10}}
+  derived: radix 72 | pods 12 | hosts/ToR 36 |
+             links 54432 (static only) | ECMP matching worst 3.00 |
+             static ratio 3.00 | path max 4 hops
+
+3. Azure Clos
+   Four hosts and four Tier1 uplinks per ToR. The presets retain 1:1 at the
+   ToR and Tier1 tiers and 4:1 across the podset cut.
+----------------------------------------------------------------------
+[AZ-01] 12 ToRs / 48 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 2,"tors_per_pod": 3,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 3,"inter_podset_links": 2,"host_link_mbps": 10}}
+  derived: links 150 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.67 |
+             path max 5 hops
+
+[AZ-02] 24 ToRs / 96 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 3,"tors_per_pod": 4,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 4,"inter_podset_links": 3,"host_link_mbps": 10}}
+  derived: links 300 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.67 |
+             path max 5 hops
+
+[AZ-03] 36 ToRs / 144 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 3,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 3,"host_link_mbps": 10}}
+  derived: links 450 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.67 |
+             path max 5 hops
+
+[AZ-04] 48 ToRs / 192 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 4,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 4,"host_link_mbps": 10}}
+  derived: links 600 (light) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.33 |
+             path max 5 hops
+
+[AZ-05] 60 ToRs / 240 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 5,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 5,"host_link_mbps": 10}}
+  derived: links 750 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.40 |
+             path max 5 hops
+
+[AZ-06] 72 ToRs / 288 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 6,"tors_per_pod": 6,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 6,"inter_podset_links": 6,"host_link_mbps": 10}}
+  derived: links 900 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.44 |
+             path max 5 hops
+
+[AZ-07] 96 ToRs / 384 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 6,"tors_per_pod": 8,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 8,"inter_podset_links": 6,"host_link_mbps": 10}}
+  derived: links 1200 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.17 |
+             path max 5 hops
+
+[AZ-08] 120 ToRs / 480 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 6,"tors_per_pod": 10,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 10,"inter_podset_links": 6,"host_link_mbps": 10}}
+  derived: links 1500 (moderate) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.27 |
+             path max 5 hops
+
+[AZ-09] 144 ToRs / 576 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 8,"tors_per_pod": 9,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 9,"inter_podset_links": 8,"host_link_mbps": 10}}
+  derived: links 1800 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.22 |
+             path max 5 hops
+
+[AZ-10] 180 ToRs / 720 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 9,"tors_per_pod": 10,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 10,"inter_podset_links": 9,"host_link_mbps": 10}}
+  derived: links 2250 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.04 |
+             path max 5 hops
+
+[AZ-11] 216 ToRs / 864 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 9,"tors_per_pod": 12,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 12,"inter_podset_links": 9,"host_link_mbps": 10}}
+  derived: links 2700 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.15 |
+             path max 5 hops
+
+[AZ-12] 264 ToRs / 1056 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 11,"tors_per_pod": 12,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 12,"inter_podset_links": 11,"host_link_mbps": 10}}
+  derived: links 3300 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.12 |
+             path max 5 hops
+
+[AZ-13] 312 ToRs / 1248 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 13,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 13,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 3900 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.05 |
+             path max 5 hops
+
+[AZ-14] 360 ToRs / 1440 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 15,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 15,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 4500 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.22 |
+             path max 5 hops
+
+[AZ-15] 384 ToRs / 1536 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 16,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 16,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 4800 (heavy (mitigate.sh)) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.08 |
+             path max 5 hops
+
+[AZ-16] 432 ToRs / 1728 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 18,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 18,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 5400 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.22 |
+             path max 5 hops
+
+[AZ-17] 480 ToRs / 1920 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 15,"tors_per_pod": 16,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 16,"inter_podset_links": 15,"host_link_mbps": 10}}
+  derived: links 6000 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 1.97 |
+             path max 5 hops
+
+[AZ-18] 528 ToRs / 2112 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 12,"tors_per_pod": 22,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 22,"inter_podset_links": 12,"host_link_mbps": 10}}
+  derived: links 6600 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.24 |
+             path max 5 hops
+
+[AZ-19] 600 ToRs / 2400 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 15,"tors_per_pod": 20,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 20,"inter_podset_links": 15,"host_link_mbps": 10}}
+  derived: links 7500 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.11 |
+             path max 5 hops
+
+[AZ-20] 648 ToRs / 2592 hosts
+  "topology": {"name": "Azure Clos","parameters": {"podsets": 2,"pods_per_podset": 18,"tors_per_pod": 18,"servers_per_tor": 4,"tier1_per_pod": 4,"spines_per_podset": 18,"inter_podset_links": 18,"host_link_mbps": 10}}
+  derived: links 8100 (static only) | paths per pair 4 |
+             ToR/Tier1/cut ratios 1:1 / 1:1 / 4:1 | ECMP matching worst 2.20 |
+             path max 5 hops
+
+Notes
+  - RNG host-to-fabric capacity is 1:1; its mesh-wide behavior is shown by the
+    matching ECMP ratio, not by the access ratio.
+  - Static pair analysis reports single-pair capacity, not concurrent
+    all-ToR oversubscription. ECMP ratios here use matching traffic.
+  - The paper-scale RNG and fat-tree anchors are outside this matched ladder.

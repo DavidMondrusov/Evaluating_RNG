@@ -124,10 +124,25 @@ and had to shrink aggregation-uplink rates to reach 3:1.
 Size is a radix plus a whole, even number of pods:
 `tors = pods * 3*radix/4`, `aggregation = pods * radix/2`,
 `spines = pods * radix/8`, and `tors * radix/2` servers. The paper
+comparison also requires `pods <= radix`, so a spine has enough ports to
+reach every pod. For balanced ECMP, the matched presets additionally choose
+pod counts that divide the radix; larger fabrics scale the radix instead of
+extending a small-radix topology into extra layers. The paper
 instance is `radix=128, tors=960` (64 servers per ToR, 640 aggregation
 switches, 160 spines, 1,760 switches against RNG's 960 routers); the
 default `radix=4, tors=12` is the paper's Figure 1a shape (12 ToRs,
 24 hosts) and stays small enough to build quickly.
+
+For matched load sweeps with a fixed host count per ToR, set `hosts_per_tor`
+instead of scaling the legacy uniform `radix`. For example,
+`tors=480`, `hosts_per_tor=2`, and `tors_per_pod=6` builds 960 hosts while
+keeping the ToR 1:1 split and aggregation 3:1 split. In this mode, each pod
+has one aggregation switch per ToR uplink; each aggregation switch connects
+to all ToRs in its pod and to `tors_per_pod/3` shared spine switches.
+`aggregation_radix` and `spine_radix` are maximum port counts for those tiers.
+`tors` must be a whole number of pods, and at least two pods are required.
+This fixed-host mode preserves the paper's tier ratios, but is no longer the
+paper's uniform-radix construction; `radix` is used only by the legacy mode.
 
 `traffic.scope` comes from the traffic model: `Uniform random host pairs` uses
 `host`; `Matching`, `Hub` and `Clique` use `tor`, applying the pattern to the

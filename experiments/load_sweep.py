@@ -375,6 +375,7 @@ def run(
             writer.writerow({**result, "valid": int(result["valid"])})
             csv_file.flush()
 
+    log_path = iperf.compress_log(log_path)
     return {
         "active_fractions": [count / len(leaves) for count in active_counts],
         "matrix_repetitions": matrix_repetitions,
