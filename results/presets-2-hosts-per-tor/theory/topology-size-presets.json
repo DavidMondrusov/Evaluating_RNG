@@ -1,0 +1,1461 @@
+{
+  "schema_version": 1,
+  "description": "Matched topology-size presets: 15 each for RNG, Clos fat-tree, and Azure Clos. All use two hosts per ToR and share the same 15 ToR counts; analysis results are intentionally deferred to the next update.",
+  "presets": [
+    {
+      "id": "RNG-01",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 6.666666666666667,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1
+        }
+      },
+      "derived": {
+        "tor_count": 12,
+        "total_switches": 12,
+        "host_count": 24,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 42,
+        "build_class": "light",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-02",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 24,
+          "d": 4,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 5.0,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1
+        }
+      },
+      "derived": {
+        "tor_count": 24,
+        "total_switches": 24,
+        "host_count": 48,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 96,
+        "build_class": "light",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-03",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 36,
+          "d": 6,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.3333333333333335,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 36,
+        "total_switches": 36,
+        "host_count": 72,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 180,
+        "build_class": "light",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-04",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 48,
+          "d": 8,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.5,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 48,
+        "total_switches": 48,
+        "host_count": 96,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 288,
+        "build_class": "light",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-05",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 60,
+          "d": 10,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.0,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 60,
+        "total_switches": 60,
+        "host_count": 120,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 420,
+        "build_class": "light",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-06",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 72,
+          "d": 12,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.6666666666666667,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 72,
+        "total_switches": 72,
+        "host_count": 144,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 576,
+        "build_class": "light",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-07",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 96,
+        "total_switches": 96,
+        "host_count": 192,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 864,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-08",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 120,
+          "d": 16,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.25,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 120,
+        "total_switches": 120,
+        "host_count": 240,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1200,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-09",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 144,
+          "d": 20,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.0,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 144,
+        "total_switches": 144,
+        "host_count": 288,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1728,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-10",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 180,
+          "d": 21,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9523809523809523,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 180,
+        "total_switches": 180,
+        "host_count": 360,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 2250,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-11",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 216,
+          "d": 21,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9523809523809523,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 216,
+        "total_switches": 216,
+        "host_count": 432,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 2700,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-12",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 264,
+          "d": 22,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9090909090909091,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 264,
+        "total_switches": 264,
+        "host_count": 528,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 3432,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-13",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 360,
+          "d": 22,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9090909090909091,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 360,
+        "total_switches": 360,
+        "host_count": 720,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 4680,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-14",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 432,
+          "d": 23,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.8695652173913043,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 432,
+        "total_switches": 432,
+        "host_count": 864,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 5832,
+        "build_class": "static only",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "RNG-15",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 480,
+          "d": 23,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.8695652173913043,
+          "seed": 1
+        }
+      },
+      "recommended_routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      },
+      "derived": {
+        "tor_count": 480,
+        "total_switches": 480,
+        "host_count": 960,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 6480,
+        "build_class": "static only",
+        "design_oversubscription": {
+          "host_to_fabric_capacity_ratio": 1.0
+        }
+      }
+    },
+    {
+      "id": "FAT-01",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 12,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 12,
+        "total_switches": 18,
+        "host_count": 24,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 56,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-02",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 24,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 24,
+        "total_switches": 34,
+        "host_count": 48,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 112,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-03",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 36,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 36,
+        "total_switches": 50,
+        "host_count": 72,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 168,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-04",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 48,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 48,
+        "total_switches": 66,
+        "host_count": 96,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 224,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-05",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 60,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 60,
+        "total_switches": 82,
+        "host_count": 120,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 280,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-06",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 72,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 72,
+        "total_switches": 98,
+        "host_count": 144,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 336,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-07",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 96,
+        "total_switches": 130,
+        "host_count": 192,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 448,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-08",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 120,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 120,
+        "total_switches": 162,
+        "host_count": 240,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 560,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-09",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 144,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 144,
+        "total_switches": 194,
+        "host_count": 288,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 672,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-10",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 180,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 180,
+        "total_switches": 242,
+        "host_count": 360,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 840,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-11",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 216,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 216,
+        "total_switches": 290,
+        "host_count": 432,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1008,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-12",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 264,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 264,
+        "total_switches": 354,
+        "host_count": 528,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1232,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-13",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 360,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 360,
+        "total_switches": 482,
+        "host_count": 720,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1680,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-14",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 432,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 432,
+        "total_switches": 578,
+        "host_count": 864,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 2016,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "FAT-15",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 480,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 480,
+        "total_switches": 642,
+        "host_count": 960,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 2240,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "aggregation": 3.0,
+          "end_to_end": 3.0
+        }
+      }
+    },
+    {
+      "id": "AZ-01",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 2,
+          "tors_per_pod": 3,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 3,
+          "inter_podset_links": 2,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 12,
+        "total_switches": 26,
+        "host_count": 24,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 78,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-02",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 4,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 24,
+        "total_switches": 44,
+        "host_count": 48,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 156,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-03",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 36,
+        "total_switches": 60,
+        "host_count": 72,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 234,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-04",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 4,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 4,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 48,
+        "total_switches": 76,
+        "host_count": 96,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 312,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-05",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 5,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 5,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 60,
+        "total_switches": 92,
+        "host_count": 120,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 390,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-06",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 6,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 6,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 72,
+        "total_switches": 108,
+        "host_count": 144,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 468,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-07",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 96,
+        "total_switches": 136,
+        "host_count": 192,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 624,
+        "build_class": "light",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-08",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 10,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 10,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 120,
+        "total_switches": 164,
+        "host_count": 240,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 780,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-09",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 8,
+          "tors_per_pod": 9,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 9,
+          "inter_podset_links": 8,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 144,
+        "total_switches": 194,
+        "host_count": 288,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 936,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-10",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 9,
+          "tors_per_pod": 10,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 10,
+          "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 180,
+        "total_switches": 236,
+        "host_count": 360,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1170,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-11",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 9,
+          "tors_per_pod": 12,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 12,
+          "inter_podset_links": 9,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 216,
+        "total_switches": 276,
+        "host_count": 432,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1404,
+        "build_class": "moderate",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-12",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 11,
+          "tors_per_pod": 12,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 12,
+          "inter_podset_links": 11,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 264,
+        "total_switches": 332,
+        "host_count": 528,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 1716,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-13",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 15,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 15,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 360,
+        "total_switches": 438,
+        "host_count": 720,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 2340,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-14",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 12,
+          "tors_per_pod": 18,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 18,
+          "inter_podset_links": 12,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 432,
+        "total_switches": 516,
+        "host_count": 864,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 2808,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    },
+    {
+      "id": "AZ-15",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 15,
+          "tors_per_pod": 16,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 16,
+          "inter_podset_links": 15,
+          "host_link_mbps": 10
+        }
+      },
+      "recommended_routing": {
+        "name": "ECMP shortest path"
+      },
+      "derived": {
+        "tor_count": 480,
+        "total_switches": 572,
+        "host_count": 960,
+        "hosts_per_tor": 2,
+        "host_capacity_per_tor_mbps": 20,
+        "link_count": 3120,
+        "build_class": "heavy",
+        "design_oversubscription": {
+          "tor": 1.0,
+          "tier1": 1.0,
+          "podset_cut": 2.0
+        }
+      }
+    }
+  ]
+}
