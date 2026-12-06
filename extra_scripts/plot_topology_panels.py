@@ -2,7 +2,8 @@
 
 Same data as plot_topology_sizes.py (REAL, RNG_FIG11, theory()). Each topology
 gets its own y-scale, so the small fat tree / Azure differences are visible.
-Writes docs/fig11-<topology>.png and docs/fig11-per-topology.png (all three).
+Writes docs/fig11-rng.png, docs/fig11-per-topology.png (all three) and the
+fat tree / Azure charts into results/presets-4-hosts-per-tor/.
 
     ~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_topology_panels.py
 """
@@ -20,7 +21,12 @@ from plot_topology_sizes import (  # noqa: E402
     FAMILIES, GRID, MUTED, REAL, RNG_FIG11, ROOT, TEXT, style, theory,
 )
 
-FILES = {"RNG": "rng", "FAT": "fattree", "AZ": "azure"}
+PRESETS_DIR = "results/presets-4-hosts-per-tor"
+FILES = {  # where each single-topology chart goes
+    "RNG": "docs/fig11-rng.png",
+    "FAT": f"{PRESETS_DIR}/fig11-fattree.png",
+    "AZ": f"{PRESETS_DIR}/fig11-azure.png",
+}
 NOTES = {
     "RNG": "Figure 11 runs: d=23, Spraypoint p=4 h=2, 1 host per ToR",
     "FAT": "Presets: hosts per ToR = radix/2, ECMP",
@@ -73,7 +79,7 @@ def main():
         draw(ax, prefix, label, color, marker, th)
         fig.text(0.01, 0.0, note, fontsize=7.5, color=MUTED)
         fig.tight_layout()
-        out = ROOT / f"docs/fig11-{FILES[prefix]}.png"
+        out = ROOT / FILES[prefix]
         fig.savefig(out, dpi=160, bbox_inches="tight", facecolor="white")
         plt.close(fig)
         print(f"wrote {out.relative_to(ROOT)}")
