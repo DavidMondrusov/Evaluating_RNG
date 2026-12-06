@@ -7,9 +7,9 @@
         "parameters": {
           "n": 12,
           "d": 3,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 13.333333333333334,
+          "fabric_link_mbps": 6.666666666666667,
           "seed": 1
         }
       },
@@ -31,8 +31,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 8,
           "tors": 12,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -53,8 +56,8 @@
           "podsets": 2,
           "pods_per_podset": 2,
           "tors_per_pod": 3,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 3,
           "inter_podset_links": 2,
           "host_link_mbps": 10
@@ -76,9 +79,9 @@
         "parameters": {
           "n": 24,
           "d": 4,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 10.0,
+          "fabric_link_mbps": 5.0,
           "seed": 1
         }
       },
@@ -100,8 +103,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 8,
           "tors": 24,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -122,8 +128,8 @@
           "podsets": 2,
           "pods_per_podset": 3,
           "tors_per_pod": 4,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 4,
           "inter_podset_links": 3,
           "host_link_mbps": 10
@@ -145,9 +151,9 @@
         "parameters": {
           "n": 36,
           "d": 6,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 6.666666666666667,
+          "fabric_link_mbps": 3.3333333333333335,
           "seed": 1
         }
       },
@@ -169,8 +175,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 12,
           "tors": 36,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -191,8 +200,8 @@
           "podsets": 2,
           "pods_per_podset": 3,
           "tors_per_pod": 6,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 6,
           "inter_podset_links": 3,
           "host_link_mbps": 10
@@ -214,9 +223,9 @@
         "parameters": {
           "n": 48,
           "d": 8,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 5.0,
+          "fabric_link_mbps": 2.5,
           "seed": 1
         }
       },
@@ -238,8 +247,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 8,
           "tors": 48,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -260,8 +272,8 @@
           "podsets": 2,
           "pods_per_podset": 4,
           "tors_per_pod": 6,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 6,
           "inter_podset_links": 4,
           "host_link_mbps": 10
@@ -283,9 +295,9 @@
         "parameters": {
           "n": 60,
           "d": 10,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 4.0,
+          "fabric_link_mbps": 2.0,
           "seed": 1
         }
       },
@@ -307,8 +319,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 20,
           "tors": 60,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -329,8 +344,8 @@
           "podsets": 2,
           "pods_per_podset": 5,
           "tors_per_pod": 6,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 6,
           "inter_podset_links": 5,
           "host_link_mbps": 10
@@ -352,9 +367,9 @@
         "parameters": {
           "n": 72,
           "d": 12,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 3.3333333333333335,
+          "fabric_link_mbps": 1.6666666666666667,
           "seed": 1
         }
       },
@@ -376,8 +391,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 24,
           "tors": 72,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -398,8 +416,8 @@
           "podsets": 2,
           "pods_per_podset": 6,
           "tors_per_pod": 6,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 6,
           "inter_podset_links": 6,
           "host_link_mbps": 10
@@ -421,9 +439,9 @@
         "parameters": {
           "n": 96,
           "d": 14,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 2.857142857142857,
+          "fabric_link_mbps": 1.4285714285714286,
           "seed": 1
         }
       },
@@ -445,8 +463,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 16,
           "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -467,8 +488,8 @@
           "podsets": 2,
           "pods_per_podset": 6,
           "tors_per_pod": 8,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
           "host_link_mbps": 10
@@ -490,9 +511,9 @@
         "parameters": {
           "n": 120,
           "d": 16,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 2.5,
+          "fabric_link_mbps": 1.25,
           "seed": 1
         }
       },
@@ -514,8 +535,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 40,
           "tors": 120,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -536,8 +560,8 @@
           "podsets": 2,
           "pods_per_podset": 6,
           "tors_per_pod": 10,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 10,
           "inter_podset_links": 6,
           "host_link_mbps": 10
@@ -559,9 +583,9 @@
         "parameters": {
           "n": 144,
           "d": 20,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 2.0,
+          "fabric_link_mbps": 1.0,
           "seed": 1
         }
       },
@@ -583,8 +607,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 24,
           "tors": 144,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -605,8 +632,8 @@
           "podsets": 2,
           "pods_per_podset": 8,
           "tors_per_pod": 9,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 9,
           "inter_podset_links": 8,
           "host_link_mbps": 10
@@ -628,9 +655,9 @@
         "parameters": {
           "n": 180,
           "d": 21,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.9047619047619047,
+          "fabric_link_mbps": 0.9523809523809523,
           "seed": 1
         }
       },
@@ -652,8 +679,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 60,
           "tors": 180,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -674,8 +704,8 @@
           "podsets": 2,
           "pods_per_podset": 9,
           "tors_per_pod": 10,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 10,
           "inter_podset_links": 9,
           "host_link_mbps": 10
@@ -697,9 +727,9 @@
         "parameters": {
           "n": 216,
           "d": 21,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.9047619047619047,
+          "fabric_link_mbps": 0.9523809523809523,
           "seed": 1
         }
       },
@@ -721,8 +751,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 24,
           "tors": 216,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -743,8 +776,8 @@
           "podsets": 2,
           "pods_per_podset": 9,
           "tors_per_pod": 12,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 12,
           "inter_podset_links": 9,
           "host_link_mbps": 10
@@ -766,9 +799,9 @@
         "parameters": {
           "n": 264,
           "d": 22,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.8181818181818181,
+          "fabric_link_mbps": 0.9090909090909091,
           "seed": 1
         }
       },
@@ -790,8 +823,11 @@
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 88,
           "tors": 264,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -812,8 +848,8 @@
           "podsets": 2,
           "pods_per_podset": 11,
           "tors_per_pod": 12,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 12,
           "inter_podset_links": 11,
           "host_link_mbps": 10
@@ -829,84 +865,15 @@
       ]
     },
     {
-      "name": "rng-13-312tor-path-length",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 312,
-          "d": 22,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.8181818181818181,
-          "seed": 1
-        }
-      },
-      "routing": {
-        "name": "Spraypoint",
-        "parameters": {
-          "p": 4,
-          "h": 2
-        }
-      },
-      "experiments": [
-        {
-          "name": "Spraypoint path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "fat-13-312tor-path-length",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 104,
-          "tors": 312,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "az-13-312tor-path-length",
-      "topology": {
-        "name": "Azure Clos",
-        "parameters": {
-          "podsets": 2,
-          "pods_per_podset": 12,
-          "tors_per_pod": 13,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
-          "spines_per_podset": 13,
-          "inter_podset_links": 12,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "rng-14-360tor-path-length",
+      "name": "rng-13-360tor-path-length",
       "topology": {
         "name": "RNG random graph",
         "parameters": {
           "n": 360,
           "d": 22,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.8181818181818181,
+          "fabric_link_mbps": 0.9090909090909091,
           "seed": 1
         }
       },
@@ -924,12 +891,15 @@
       ]
     },
     {
-      "name": "fat-14-360tor-path-length",
+      "name": "fat-13-360tor-path-length",
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 120,
           "tors": 360,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -943,15 +913,15 @@
       ]
     },
     {
-      "name": "az-14-360tor-path-length",
+      "name": "az-13-360tor-path-length",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
           "pods_per_podset": 12,
           "tors_per_pod": 15,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 15,
           "inter_podset_links": 12,
           "host_link_mbps": 10
@@ -967,84 +937,15 @@
       ]
     },
     {
-      "name": "rng-15-384tor-path-length",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 384,
-          "d": 23,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.7391304347826086,
-          "seed": 1
-        }
-      },
-      "routing": {
-        "name": "Spraypoint",
-        "parameters": {
-          "p": 4,
-          "h": 2
-        }
-      },
-      "experiments": [
-        {
-          "name": "Spraypoint path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "fat-15-384tor-path-length",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 32,
-          "tors": 384,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "az-15-384tor-path-length",
-      "topology": {
-        "name": "Azure Clos",
-        "parameters": {
-          "podsets": 2,
-          "pods_per_podset": 12,
-          "tors_per_pod": 16,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
-          "spines_per_podset": 16,
-          "inter_podset_links": 12,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "rng-16-432tor-path-length",
+      "name": "rng-14-432tor-path-length",
       "topology": {
         "name": "RNG random graph",
         "parameters": {
           "n": 432,
           "d": 23,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.7391304347826086,
+          "fabric_link_mbps": 0.8695652173913043,
           "seed": 1
         }
       },
@@ -1062,12 +963,15 @@
       ]
     },
     {
-      "name": "fat-16-432tor-path-length",
+      "name": "fat-14-432tor-path-length",
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 24,
           "tors": 432,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -1081,15 +985,15 @@
       ]
     },
     {
-      "name": "az-16-432tor-path-length",
+      "name": "az-14-432tor-path-length",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
           "pods_per_podset": 12,
           "tors_per_pod": 18,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 18,
           "inter_podset_links": 12,
           "host_link_mbps": 10
@@ -1105,15 +1009,15 @@
       ]
     },
     {
-      "name": "rng-17-480tor-path-length",
+      "name": "rng-15-480tor-path-length",
       "topology": {
         "name": "RNG random graph",
         "parameters": {
           "n": 480,
           "d": 23,
-          "hosts_per_switch": 4,
+          "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.7391304347826086,
+          "fabric_link_mbps": 0.8695652173913043,
           "seed": 1
         }
       },
@@ -1131,12 +1035,15 @@
       ]
     },
     {
-      "name": "fat-17-480tor-path-length",
+      "name": "fat-15-480tor-path-length",
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "radix": 80,
           "tors": 480,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
           "host_link_mbps": 10
         }
       },
@@ -1150,224 +1057,17 @@
       ]
     },
     {
-      "name": "az-17-480tor-path-length",
+      "name": "az-15-480tor-path-length",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
           "pods_per_podset": 15,
           "tors_per_pod": 16,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
           "spines_per_podset": 16,
           "inter_podset_links": 15,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "rng-18-528tor-path-length",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 528,
-          "d": 24,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.6666666666666667,
-          "seed": 1
-        }
-      },
-      "routing": {
-        "name": "Spraypoint",
-        "parameters": {
-          "p": 4,
-          "h": 2
-        }
-      },
-      "experiments": [
-        {
-          "name": "Spraypoint path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "fat-18-528tor-path-length",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 88,
-          "tors": 528,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "az-18-528tor-path-length",
-      "topology": {
-        "name": "Azure Clos",
-        "parameters": {
-          "podsets": 2,
-          "pods_per_podset": 12,
-          "tors_per_pod": 22,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
-          "spines_per_podset": 22,
-          "inter_podset_links": 12,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "rng-19-600tor-path-length",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 600,
-          "d": 24,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.6666666666666667,
-          "seed": 1
-        }
-      },
-      "routing": {
-        "name": "Spraypoint",
-        "parameters": {
-          "p": 4,
-          "h": 2
-        }
-      },
-      "experiments": [
-        {
-          "name": "Spraypoint path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "fat-19-600tor-path-length",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 40,
-          "tors": 600,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "az-19-600tor-path-length",
-      "topology": {
-        "name": "Azure Clos",
-        "parameters": {
-          "podsets": 2,
-          "pods_per_podset": 15,
-          "tors_per_pod": 20,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
-          "spines_per_podset": 20,
-          "inter_podset_links": 15,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "rng-20-648tor-path-length",
-      "topology": {
-        "name": "RNG random graph",
-        "parameters": {
-          "n": 648,
-          "d": 24,
-          "hosts_per_switch": 4,
-          "host_link_mbps": 10,
-          "fabric_link_mbps": 1.6666666666666667,
-          "seed": 1
-        }
-      },
-      "routing": {
-        "name": "Spraypoint",
-        "parameters": {
-          "p": 4,
-          "h": 2
-        }
-      },
-      "experiments": [
-        {
-          "name": "Spraypoint path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "fat-20-648tor-path-length",
-      "topology": {
-        "name": "Clos fat-tree",
-        "parameters": {
-          "radix": 72,
-          "tors": 648,
-          "host_link_mbps": 10
-        }
-      },
-      "routing": {
-        "name": "ECMP shortest path"
-      },
-      "experiments": [
-        {
-          "name": "ECMP shortest path length distribution"
-        }
-      ]
-    },
-    {
-      "name": "az-20-648tor-path-length",
-      "topology": {
-        "name": "Azure Clos",
-        "parameters": {
-          "podsets": 2,
-          "pods_per_podset": 18,
-          "tors_per_pod": 18,
-          "servers_per_tor": 4,
-          "tier1_per_pod": 4,
-          "spines_per_podset": 18,
-          "inter_podset_links": 18,
           "host_link_mbps": 10
         }
       },

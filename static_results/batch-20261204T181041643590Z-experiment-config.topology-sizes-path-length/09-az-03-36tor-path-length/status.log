@@ -1,6 +1,0 @@
-[    0.0s] run az-03-36tor-path-length source=/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-path-length.json
-[    0.0s] start topology build (name=Azure Clos podsets=2 pods_per_podset=3 tors_per_pod=6 servers_per_tor=4 tier1_per_pod=4 spines_per_podset=6 inter_podset_links=3 host_link_mbps=10 delay_ms=0.05 buffer_packets=1000 host_mode=server)
-[    0.0s] done  topology build in 0.0s
-[    0.0s] start experiment (name=ECMP shortest path length distribution)
-[    0.0s] done  experiment in 0.0s
-[    0.0s] run completed

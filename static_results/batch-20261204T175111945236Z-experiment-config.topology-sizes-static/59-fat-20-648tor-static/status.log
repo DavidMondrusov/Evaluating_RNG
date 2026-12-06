@@ -1,6 +1,0 @@
-[    0.0s] run fat-20-648tor-static source=/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-static.json
-[    0.0s] start topology build (name=Clos fat-tree radix=72 tors=648 host_link_mbps=10 delay_ms=1 buffer_packets=50)
-[    0.1s] done  topology build in 0.1s
-[    0.7s] start experiment (name=Static topology analysis)
-[  145.4s] done  experiment in 144.7s
-[  146.4s] run completed

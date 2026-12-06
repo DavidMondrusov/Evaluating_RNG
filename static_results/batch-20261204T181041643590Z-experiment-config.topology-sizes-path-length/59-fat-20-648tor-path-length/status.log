@@ -1,6 +1,0 @@
-[    0.0s] run fat-20-648tor-path-length source=/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-path-length.json
-[    0.0s] start topology build (name=Clos fat-tree radix=72 tors=648 host_link_mbps=10 delay_ms=1 buffer_packets=50)
-[    0.1s] done  topology build in 0.1s
-[    0.7s] start experiment (name=ECMP shortest path length distribution)
-[    1.1s] done  experiment in 0.5s
-[    2.1s] run completed

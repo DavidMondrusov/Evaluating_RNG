@@ -163,6 +163,64 @@ class GeneralizedFatTreeTests(unittest.TestCase):
         self.assertEqual(pairs["single_path_capacity_min_mbps"]["min"], 10.0)
         self.assertTrue(analysis["topology_summary"]["is_connected"])
 
+    def test_fixed_hosts_mode_preserves_ratios_and_scales_to_480_tors(self):
+        parameters = {
+            "hosts_per_tor": 2,
+            "tors_per_pod": 6,
+        }
+        topology = generalized_fat_tree.build_topology(
+            tors=24, **parameters
+        )
+        switches = [
+            node for node, attributes in topology.nodes(data=True)
+            if attributes["type"] == "switch"
+        ]
+        self.assertTrue(
+            networkx.is_connected(topology.subgraph(switches))
+        )
+        self.assertEqual(layers(topology)[("host", "leaf")], 48)
+        self.assertEqual(topology.graph["hosts_per_leaf"], 2)
+        self.assertEqual(
+            {topology.degree(node) for node in switches
+             if topology.nodes[node]["layer"] == "edge"},
+            {4},
+        )
+        self.assertEqual(
+            {topology.degree(node) for node in switches
+             if topology.nodes[node]["layer"] == "aggregation"},
+            {8},
+        )
+        analysis = static_experiment.analyze(topology, pair_sample=4)
+        self.assertEqual(analysis["maximum_oversubscription_ratio"], 3.0)
+        self.assertEqual(
+            analysis["pair_analysis"]["edge_disjoint_paths"]["min"], 2
+        )
+
+        large = generalized_fat_tree.build_topology(
+            tors=480, **parameters
+        )
+        self.assertEqual(layers(large)[("host", "leaf")], 960)
+        self.assertEqual(large.graph["pods"], 80)
+
+    def test_fixed_hosts_mode_rejects_unmatched_sizes_and_radices(self):
+        cases = (
+            {"tors": 25},
+            {"tors": 6},
+            {"tors_per_pod": 5},
+            {"aggregation_radix": 7},
+            {"tors": 480, "spine_radix": 159},
+        )
+        for parameters in cases:
+            with self.subTest(parameters=parameters):
+                with self.assertRaises(ValueError):
+                    generalized_fat_tree.build_topology(
+                        **{
+                            "hosts_per_tor": 2,
+                            "tors_per_pod": 6,
+                            **parameters,
+                        }
+                    )
+
     def test_invalid_parameters_rejected(self):
         cases = (
             {"radix": 10},
@@ -202,6 +260,23 @@ class GeneralizedFatTreeTests(unittest.TestCase):
                 "radix": 8,
                 "tors": 24,
             },
+        )
+        fixed_config = normalize_run_config(
+            {
+                "topology": {
+                    "name": "Clos fat-tree",
+                    "parameters": {
+                        "tors": 24,
+                        "hosts_per_tor": 2,
+                        "tors_per_pod": 6,
+                    },
+                },
+                "routing": {"name": "Spraypoint"},
+            },
+            "fixed-host config",
+        )
+        self.assertEqual(
+            fixed_config["topology"]["parameters"]["hosts_per_tor"], 2
         )
         with self.assertRaisesRegex(ValueError, "topology.parameters: tors"):
             normalize_run_config(

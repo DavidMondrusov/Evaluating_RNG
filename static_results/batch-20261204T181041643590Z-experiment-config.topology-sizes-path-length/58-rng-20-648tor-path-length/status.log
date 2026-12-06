@@ -1,6 +1,0 @@
-[    0.0s] run rng-20-648tor-path-length source=/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-path-length.json
-[    0.0s] start topology build (name=RNG random graph n=648 d=24 hosts_per_switch=4 host_link_mbps=10 fabric_link_mbps=1.6666666666666667 seed=1)
-[    0.0s] done  topology build in 0.0s
-[    0.1s] start experiment (name=Spraypoint path length distribution)
-[    6.6s] done  experiment in 6.5s
-[    6.8s] run completed

@@ -1,6 +1,0 @@
-[    0.0s] run az-16-432tor-static source=/home/rng/Evaluating_RNG/static_results/experiment-config.topology-sizes-static.json
-[    0.0s] start topology build (name=Azure Clos podsets=2 pods_per_podset=12 tors_per_pod=18 servers_per_tor=4 tier1_per_pod=4 spines_per_podset=18 inter_podset_links=12 host_link_mbps=10 delay_ms=0.05 buffer_packets=1000 host_mode=server)
-[    0.0s] done  topology build in 0.0s
-[    0.1s] start experiment (name=Static topology analysis)
-[   10.1s] done  experiment in 10.0s
-[   10.1s] run completed
