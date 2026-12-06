@@ -31,6 +31,7 @@ from experiments.oversub_tests import (
     rate_search,
 )
 
+from experiments import run_lock
 from experiments.status import StatusLog
 from routing import (
     DEFAULT_ROUTING,
@@ -1203,13 +1204,32 @@ def main(argv=None):
         type=Path,
         help="JSON file describing one or more runs; omit for interactive menus.",
     )
+    parser.add_argument(
+        "--wait",
+        action="store_true",
+        help="If another experiment run is in progress, wait for it to "
+        "finish instead of stopping.",
+    )
     args = parser.parse_args(argv)
-    if args.config is None:
-        run_experiment(interactive_config())
-        return 0
+    try:
+        if args.config is None:
+            config = interactive_config()
+            with run_lock.experiment_lock("interactive", wait=args.wait):
+                run_experiment(config)
+            return 0
 
-    config_path = args.config.expanduser().resolve()
-    runs = load_config(config_path)
+        config_path = args.config.expanduser().resolve()
+        runs = load_config(config_path)
+        # The lock covers the whole batch so nobody slips in between runs.
+        # Static runs lock too: their CPU use skews a Mininet run's results.
+        with run_lock.experiment_lock(config_path, wait=args.wait):
+            return run_batch(runs, config_path)
+    except run_lock.RunInProgress as busy:
+        print(busy, file=sys.stderr)
+        return 2
+
+
+def run_batch(runs, config_path):
     batch_dir = create_batch_directory(config_path)
     print(f"\nResults folder: {batch_dir}")
     failures = 0
