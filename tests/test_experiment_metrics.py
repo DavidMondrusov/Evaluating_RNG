@@ -111,7 +111,10 @@ class ExperimentMetricTests(unittest.TestCase):
             "s1": SimpleNamespace(flows=[MagicMock(), MagicMock()], groups={1: MagicMock()}),
             "s2": SimpleNamespace(flows=[MagicMock()], groups={}),
         }
-        net = SimpleNamespace(switches=[SimpleNamespace(name="s1"), SimpleNamespace(name="s2")])
+        net = SimpleNamespace(
+            switches=[SimpleNamespace(name="s1"), SimpleNamespace(name="s2")],
+            links=[],
+        )
         with patch.object(spraypoint, "SpraypointDeployer") as deployer_class, patch.object(
             spraypoint_routing.ecmp, "_configure_bridges"
         ), patch.object(spraypoint_routing.ecmp, "_run") as run, patch.object(
@@ -1056,6 +1059,113 @@ class ExperimentMetricTests(unittest.TestCase):
             ],
         )
         self.assertEqual([int(row["active_leaf_count"]) for row in rows], [2, 4])
+
+    def test_load_sweep_delivered_traffic_is_the_received_volume(self):
+        topology = leaf_spine.build_topology(leaves=2, spines=1, hosts_per_leaf=1)
+        hosts = sorted(
+            node
+            for node, attributes in topology.nodes(data=True)
+            if attributes.get("type") == "host"
+        )
+        host_names = {host: f"h{index}" for index, host in enumerate(hosts, 1)}
+
+        def throughput_measurements(
+            _net, flows, _host_names, duration, _log_file, idle_latency
+        ):
+            # Every byte arrived, but the server's clock ran 25% longer than
+            # the test, so iperf3's receive rate is 80% of the demand.
+            return {
+                flow_id: (
+                    demand * 0.8,
+                    demand,
+                    idle_latency[flow_id],
+                    {"avg_rtt_ms": 2.0},
+                    None,
+                    demand * 1e6 / 8 * duration,
+                )
+                for flow_id, (_, _, demand) in flows.items()
+            }
+
+        with tempfile.TemporaryDirectory() as output_dir:
+            with patch(
+                "experiments.load_sweep.iperf.measure_idle",
+                side_effect=lambda _net, flows, _names: {
+                    flow_id: {"avg_rtt_ms": 1.0} for flow_id in flows
+                },
+            ), patch(
+                "experiments.load_sweep.iperf.run_flows_concurrently",
+                side_effect=throughput_measurements,
+            ):
+                result = run_load_sweep(
+                    object(),
+                    None,
+                    host_names,
+                    topology,
+                    duration_seconds=4,
+                    active_fractions=[1.0],
+                    matrix_repetitions=1,
+                    traffic_name="Matching host pairs",
+                    traffic_builder=build_matching_traffic,
+                    traffic_parameters={"demand_mbps": 1.0, "seed": 1},
+                    output_dir=output_dir,
+                )
+
+        measurement = result["measurements"][0]
+        self.assertAlmostEqual(
+            measurement["delivered_mbps"], measurement["sent_mbps"]
+        )
+        self.assertAlmostEqual(measurement["packet_loss_percent"], 0.0)
+
+    def test_load_sweep_rate_divisor_scales_every_flow(self):
+        topology = leaf_spine.build_topology(leaves=2, spines=1, hosts_per_leaf=1)
+        hosts = sorted(
+            node
+            for node, attributes in topology.nodes(data=True)
+            if attributes.get("type") == "host"
+        )
+        host_names = {host: f"h{index}" for index, host in enumerate(hosts, 1)}
+        offered = []
+
+        def throughput_measurements(
+            _net, flows, _host_names, _duration, _log_file, idle_latency
+        ):
+            offered.extend(demand for _, _, demand in flows.values())
+            return {
+                flow_id: (demand, demand, idle_latency[flow_id], {"avg_rtt_ms": 2.0}, None)
+                for flow_id, (_, _, demand) in flows.items()
+            }
+
+        results = []
+        for divisor in (1, 4):
+            offered.clear()
+            with tempfile.TemporaryDirectory() as output_dir, patch(
+                "experiments.load_sweep.iperf.measure_idle",
+                side_effect=lambda _net, flows, _names: {
+                    flow_id: {"avg_rtt_ms": 1.0} for flow_id in flows
+                },
+            ), patch(
+                "experiments.load_sweep.iperf.run_flows_concurrently",
+                side_effect=throughput_measurements,
+            ):
+                run_load_sweep(
+                    object(),
+                    None,
+                    host_names,
+                    topology,
+                    duration_seconds=1,
+                    active_fractions=[1.0],
+                    matrix_repetitions=1,
+                    traffic_name="Matching host pairs",
+                    traffic_builder=build_matching_traffic,
+                    traffic_parameters={"demand_mbps": 1.0, "seed": 1},
+                    output_dir=output_dir,
+                    rate_divisor=divisor,
+                )
+            results.append(list(offered))
+
+        full, quarter = results
+        self.assertTrue(full)
+        self.assertEqual(quarter, [demand / 4 for demand in full])
 
 
 if __name__ == "__main__":

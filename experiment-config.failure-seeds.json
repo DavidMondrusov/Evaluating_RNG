@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "name": "clos-ecmp-links-seed1",
+      "topology": {"name": "Clos fat-tree", "parameters": {"radix": 4, "tors": 12}},
+      "routing": {"name": "ECMP shortest path", "parameters": {"per_switch_hash": true}},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [{"name": "Load sweep", "duration_seconds": 3, "active_fractions": [1.0], "matrix_repetitions": 1}],
+      "failure": {"mode": "link", "fraction": 0.1, "seed": 1}
+    },
+    {
+      "name": "clos-ecmp-links-seed2",
+      "topology": {"name": "Clos fat-tree", "parameters": {"radix": 4, "tors": 12}},
+      "routing": {"name": "ECMP shortest path", "parameters": {"per_switch_hash": true}},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [{"name": "Load sweep", "duration_seconds": 3, "active_fractions": [1.0], "matrix_repetitions": 1}],
+      "failure": {"mode": "link", "fraction": 0.1, "seed": 2}
+    },
+    {
+      "name": "clos-ecmp-links-seed3",
+      "topology": {"name": "Clos fat-tree", "parameters": {"radix": 4, "tors": 12}},
+      "routing": {"name": "ECMP shortest path", "parameters": {"per_switch_hash": true}},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [{"name": "Load sweep", "duration_seconds": 3, "active_fractions": [1.0], "matrix_repetitions": 1}],
+      "failure": {"mode": "link", "fraction": 0.1, "seed": 3}
+    },
+    {
+      "name": "rng-spraypoint-links-seed1",
+      "topology": {"name": "RNG random graph", "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3, "host_link_mbps": 10, "fabric_link_mbps": 3.3333333333333335}},
+      "routing": {"name": "Spraypoint", "parameters": {"per_switch_hash": true}},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [{"name": "Load sweep", "duration_seconds": 3, "active_fractions": [1.0], "matrix_repetitions": 1}],
+      "failure": {"mode": "link", "fraction": 0.1, "seed": 1}
+    },
+    {
+      "name": "rng-spraypoint-links-seed2",
+      "topology": {"name": "RNG random graph", "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3, "host_link_mbps": 10, "fabric_link_mbps": 3.3333333333333335}},
+      "routing": {"name": "Spraypoint", "parameters": {"per_switch_hash": true}},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [{"name": "Load sweep", "duration_seconds": 3, "active_fractions": [1.0], "matrix_repetitions": 1}],
+      "failure": {"mode": "link", "fraction": 0.1, "seed": 2}
+    },
+    {
+      "name": "rng-spraypoint-links-seed3",
+      "topology": {"name": "RNG random graph", "parameters": {"n": 12, "d": 3, "hosts_per_switch": 3, "host_link_mbps": 10, "fabric_link_mbps": 3.3333333333333335}},
+      "routing": {"name": "Spraypoint", "parameters": {"per_switch_hash": true}},
+      "traffic": {"name": "Matching host pairs", "demand_mbps": 1.0, "seed": 1},
+      "experiments": [{"name": "Load sweep", "duration_seconds": 3, "active_fractions": [1.0], "matrix_repetitions": 1}],
+      "failure": {"mode": "link", "fraction": 0.1, "seed": 3}
+    }
+  ]
+}

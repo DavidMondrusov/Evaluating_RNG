@@ -6,7 +6,7 @@ import shlex
 import tempfile
 from pathlib import Path
 
-from mininet_batch import static_arp
+from mininet_batch import link_is_up, static_arp
 
 from . import ecmp
 
@@ -118,6 +118,13 @@ def configure(net, parameters):
 
     params = SpraypointParams(**protocol_parameters(parameters))
     deployer = SpraypointDeployer(net, params, static_arp=False)
+    # Remove links that are down from Spraypoint's view of the network, so it
+    # computes routes from the surviving links, as its link-state protocol does.
+    for link in net.links:
+        if not link_is_up(link):
+            a, b = link.intf1.node.name, link.intf2.node.name
+            deployer.graph.ports.get(a, {}).pop(b, None)
+            deployer.graph.ports.get(b, {}).pop(a, None)
     installed = deployer.compiler.compile_full_mesh()
     seeded = bool(parameters.get(ecmp.PER_SWITCH_HASH))
     # Same fast path as ECMP: one ovs-vsctl transaction for all bridges, one

@@ -261,6 +261,7 @@ def run(
                 )
             else:
                 full_flows = _support.host_flows(matrix, capacities)
+            full_flows = _support.without_lost_hosts(full_flows, topology)
             for divisor in divisors:
                 flows = _scaled(full_flows, divisor)
                 message = (

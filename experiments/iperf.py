@@ -2,6 +2,7 @@ import csv
 import gzip
 import json
 import os
+import random
 import re
 import shutil
 import signal
@@ -427,7 +428,10 @@ class StartGate:
 def _ping_command(destination_ip, duration_seconds=None):
     command = ["ping", "-n", "-i", "0.1"]
     if duration_seconds is None:
-        command += ["-c", "10"]
+        # Stop after 3 seconds. Without this limit, ping keeps waiting for
+        # replies from an unreachable destination long after it has sent
+        # its 10 packets.
+        command += ["-c", "10", "-w", "3"]
     else:
         command += ["-w", str(duration_seconds)]
     return command + [destination_ip]
@@ -446,9 +450,21 @@ def measure_idle(net, flows, host_names):
     }
 
 
+def source_ports(flow_ids, seed):
+    """Choose a fixed UDP source port for each flow, based on the seed.
+
+    With fixed source ports and the routing parameter per_switch_hash, ECMP
+    and Spraypoint hash each flow onto the same path in every run with the
+    same seed. For up to 4,800 flows, the ports stay above the iperf3 server
+    ports and below 32768, where the ports Linux assigns automatically begin.
+    """
+    base = random.Random(seed).randrange(10000, 20000)
+    return {flow_id: base + flow_id for flow_id in flow_ids}
+
+
 def run_flows_concurrently(
     net, flows, host_names, duration_seconds, log_file, idle_latency=None,
-    status=None, streams_per_flow=1,
+    status=None, streams_per_flow=1, ports=None,
 ):
     """Run every flow at once, one port per flow, and return per-flow results.
 
@@ -464,6 +480,11 @@ def run_flows_concurrently(
     handshake datagram and no retry (30 s timeout), so clients launched one
     after another would lose their handshakes in queues already filled by
     the earlier clients.
+
+    `ports` optionally maps each flow to the UDP source port it must use. It
+    is ignored when a flow has several streams: iperf3 then gives each stream
+    its own port, counting up from the given one, so two flows from the same
+    host could ask for the same port.
     """
     if idle_latency is None:
         idle_latency = measure_idle(net, flows, host_names)
@@ -510,6 +531,11 @@ def run_flows_concurrently(
                     str(streams_per_flow),
                     "-J",
                     "--get-server-output",
+                    *(
+                        ["--cport", str(ports[flow_id])]
+                        if ports and streams_per_flow == 1
+                        else []
+                    ),
                 ]),
                 **PROCESS_KWARGS,
             )
@@ -692,8 +718,13 @@ def run(
     output_dir,
     concurrent=False,
     status=None,
+    traffic_seed=None,
 ):
-    """Measure UDP throughput and concurrent ICMP latency for each flow."""
+    """Measure UDP throughput and concurrent ICMP latency for each flow.
+
+    In concurrent mode, `traffic_seed` fixes each flow's UDP source port (see
+    `source_ports`).
+    """
     output_dir = Path(output_dir)
     phase = status.phase if status else (lambda *args, **kwargs: nullcontext())
     log_path = output_dir / "iperf.log"
@@ -737,6 +768,11 @@ def run(
                         host_names,
                         duration_seconds,
                         log_file,
+                        ports=(
+                            None
+                            if traffic_seed is None
+                            else source_ports(flows, traffic_seed)
+                        ),
                         **run_kwargs,
                     )
             for flow_id, (source, destination, demand_mbps) in flows.items():

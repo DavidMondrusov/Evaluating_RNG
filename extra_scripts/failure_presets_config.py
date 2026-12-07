@@ -1,0 +1,141 @@
+"""Write the config for the failure experiments on the matched size presets.
+
+The presets in ``static_results/topology-size-presets.json`` give an RNG, a
+Clos fat-tree and an Azure Clos with the same number of ToRs and the same
+host capacity per ToR. This script writes one run per ToR count, topology,
+failure size and failure seed. Every run is a load sweep with a ``failure``
+block, so it measures packet loss at each active fraction before and after
+the failure (see "Failure modeling" in the README).
+
+    python3 extra_scripts/failure_presets_config.py
+
+writes ``experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
+the switches failed, five failure seeds, matching traffic. Run it and
+combine the seeds with:
+
+    sudo ~/mininet-env/bin/python run_experiment.py --config experiment-config.failure-presets.json
+    sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
+
+Each fabric is offered the traffic it can carry when nothing has failed: every
+flow gets the full host rate divided by the fabric's oversubscription ratio
+from the even-split calculation in
+``results/presets-2-hosts-per-tor/theory/topology-size-even-split.json``.
+At the full host rate the RNG is overloaded several times over before any
+failure. ``--full-rate`` offers the full host rate instead.
+
+Other sizes and failures, for example a small trial:
+
+    python3 extra_scripts/failure_presets_config.py --tors 12 --seeds 1 \\
+        --output experiment-config.failure-presets-trial.json
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PRESETS = ROOT / "static_results" / "topology-size-presets.json"
+EVEN_SPLIT = (
+    ROOT / "results" / "presets-2-hosts-per-tor" / "theory"
+    / "topology-size-even-split.json"
+)
+
+# 16 streams per flow, 5 seconds and per_switch_hash are the settings the
+# oversubscription rate search was validated with on these presets. Matching
+# traffic needs an even number of active ToRs. With 96 ToRs these fractions
+# are 12, 24, 48, 72 and 96 ToRs; with other sizes the sweep rounds them.
+LOAD_SWEEP = {
+    "name": "Load sweep",
+    "duration_seconds": 5,
+    "active_fractions": [0.125, 0.25, 0.5, 0.75, 1.0],
+    "matrix_repetitions": 1,
+    "streams_per_flow": 16,
+}
+MODE_NAMES = {"node": "switch", "link": "link"}
+
+
+def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
+    """Return the runs, ordered so that each failure seed is complete in turn.
+
+    `ratios` maps a preset id to the divisor of its flows' rate, or is None to
+    offer the full host rate.
+    """
+    chosen = [
+        preset
+        for count in tors
+        for preset in presets
+        if preset["derived"]["tor_count"] == count
+    ]
+    missing = set(tors) - {preset["derived"]["tor_count"] for preset in chosen}
+    if missing:
+        raise ValueError(f"No preset has {sorted(missing)} ToRs")
+    runs = []
+    for seed in range(1, seeds + 1):
+        for fraction in fractions:
+            for preset in chosen:
+                routing = preset["recommended_routing"]
+                sweep = dict(LOAD_SWEEP)
+                if ratios is not None:
+                    sweep["rate_divisor"] = round(ratios[preset["id"]], 2)
+                runs.append(
+                    {
+                        "name": (
+                            f"{preset['id'].lower()}-"
+                            f"{preset['derived']['tor_count']}tor-"
+                            f"{MODE_NAMES[mode]}-{fraction * 100:g}pct-seed{seed}"
+                        ),
+                        "topology": preset["topology"],
+                        "routing": {
+                            "name": routing["name"],
+                            "parameters": {
+                                **routing.get("parameters", {}),
+                                "per_switch_hash": True,
+                            },
+                        },
+                        "traffic": {"name": traffic, "seed": 1},
+                        "experiments": [sweep],
+                        "failure": {"mode": mode, "fraction": fraction, "seed": seed},
+                    }
+                )
+    return runs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Write the config for the failure experiments on the size presets."
+    )
+    parser.add_argument("--tors", type=int, nargs="+", default=[96],
+                        help="ToR counts of the presets to use (default: 96)")
+    parser.add_argument("--mode", choices=sorted(MODE_NAMES), default="node",
+                        help="what fails: node (switches) or link (default: node)")
+    parser.add_argument("--fractions", type=float, nargs="+", default=[0.05, 0.1],
+                        help="share of the switches or links that fails (default: 0.05 0.1)")
+    parser.add_argument("--seeds", type=int, default=5,
+                        help="number of failure seeds, counted from 1 (default: 5)")
+    parser.add_argument("--traffic", default="Matching host pairs",
+                        help="traffic pattern (default: Matching host pairs)")
+    parser.add_argument("--full-rate", action="store_true",
+                        help="offer every flow the full host rate instead of "
+                        "the rate the intact fabric can carry")
+    parser.add_argument("--output", type=Path,
+                        default=ROOT / "experiment-config.failure-presets.json")
+    args = parser.parse_args(argv)
+
+    presets = json.loads(PRESETS.read_text(encoding="utf-8"))["presets"]
+    ratios = None
+    if not args.full_rate:
+        even_split = json.loads(EVEN_SPLIT.read_text(encoding="utf-8"))["matchings"]
+        ratios = {
+            name: max(1.0, entry["ecmp_even_split_worst"])
+            for name, entry in even_split.items()
+        }
+    runs = build_runs(
+        presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
+        args.traffic,
+    )
+    args.output.write_text(json.dumps({"runs": runs}, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(runs)} runs to {args.output}")
+
+
+if __name__ == "__main__":
+    main()

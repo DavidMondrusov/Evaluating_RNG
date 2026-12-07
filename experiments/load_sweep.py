@@ -130,6 +130,7 @@ def _summary(
         "delivered_mbps": delivered,
         "failed_flow_count": len(flows) - measured_flow_count,
         "measured_flow_count": measured_flow_count,
+        "measured_offered_mbps": measured_offered,
         "valid": (
             measured_flow_count == len(flows)
             and ratio is not None
@@ -169,6 +170,9 @@ def _combine_repetitions(rows):
         ),
         "measured_flow_count": round(
             _mean([row["measured_flow_count"] for row in rows])
+        ),
+        "measured_offered_mbps": _mean(
+            [row["measured_offered_mbps"] for row in rows]
         ),
         "valid": len(valid_rows) == len(rows),
         "minimum_flow_rate_fraction": _mean(
@@ -211,8 +215,15 @@ def run(
     traffic_scope="tor",
     status=None,
     streams_per_flow=1,
+    rate_divisor=1,
 ):
-    """Estimate worst-flow oversubscription for active leaf fractions."""
+    """Estimate worst-flow oversubscription for active leaf fractions.
+
+    Every flow is offered its full demand divided by `rate_divisor`.
+    """
+    # Imported here because the rate search imports this module.
+    from .oversub_tests.rate_search import _volume_based
+
     del traffic_matrix
     output_dir = Path(output_dir)
     phase = status.phase if status else (lambda *args, **kwargs: nullcontext())
@@ -254,6 +265,7 @@ def run(
         "active_leaf_count",
         "flow_count",
         "measured_flow_count",
+        "measured_offered_mbps",
         "failed_flow_count",
         "valid",
         "matrix_repetitions",
@@ -297,6 +309,11 @@ def run(
                         )
                     else:
                         flows = _support.host_flows(matrix, capacities)
+                    flows = _support.without_lost_hosts(flows, topology)
+                    flows = {
+                        flow_id: (source, destination, demand / rate_divisor)
+                        for flow_id, (source, destination, demand) in flows.items()
+                    }
                 print(
                     f"*** Load sweep: {fraction:.0%} active leaves "
                     f"({len(active_leaves)}/{len(leaves)}), matrix "
@@ -321,6 +338,7 @@ def run(
                         ) / out_degree[source]
                     else:
                         offered = capacities[source] / out_degree[source]
+                    offered /= rate_divisor
                     log_file.write(
                         f"{pair_kind}_flow={source}->{destination}, "
                         f"offered_mbps={offered}\n"
@@ -343,6 +361,12 @@ def run(
                         idle_latency,
                         **run_kwargs,
                     )
+                    # Delivered traffic is the volume that arrived over the
+                    # test's duration, as in the rate search. iperf3's own
+                    # receive rate divides by the server's clock, which runs
+                    # past the duration when a flow has several streams, so
+                    # a flow that lost nothing would look like it lost some.
+                    measured = _volume_based(measured, duration_seconds)
                 with phase("summary"):
                     rows.append(
                         _summary(
@@ -380,6 +404,7 @@ def run(
         "active_fractions": [count / len(leaves) for count in active_counts],
         "matrix_repetitions": matrix_repetitions,
         "streams_per_flow": streams_per_flow,
+        "rate_divisor": rate_divisor,
         "traffic_scope": traffic_scope,
         "leaf_count": len(leaves),
         "log_file": log_path.name,
