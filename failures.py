@@ -143,7 +143,11 @@ def _totals(result):
     The result is a list with one entry per active fraction of the load
     sweep, and a single entry for the UDP per-flow probe, which has no active
     fractions. `packet_loss_percent` is the share of the sent traffic that
-    was not delivered. For the load sweep, `minimum_flow_rate_fraction` is the
+    was not delivered. A flow for which iperf3 reports nothing counts as sent
+    at its offered rate and not delivered: that is a flow whose destination a
+    failure cut off from the rest of the network, or one that could not start
+    because the links were saturated. For the
+    load sweep, `minimum_flow_rate_fraction` is the
     delivered share of the worst pair of ToRs and `oversubscription_ratio` is
     one divided by it, both as the sweep reports them. Only the probe and the
     load sweep have totals; any other experiment returns nothing.
@@ -156,7 +160,10 @@ def _totals(result):
                 "flow_count": len(result["flows"]),
                 "failed_flow_count": len(result["flows"]) - len(measured),
                 "sent_mbps": sum(
-                    float(flow["client_reported_rate"] or 0.0) for flow in measured
+                    float(flow["offered_mbps"])
+                    if flow["flow_failed"]
+                    else float(flow["client_reported_rate"] or 0.0)
+                    for flow in result["flows"]
                 ),
                 "delivered_mbps": sum(_rate(flow) for flow in measured),
             }
@@ -164,16 +171,21 @@ def _totals(result):
     else:
         entries = [
             {
-                key: row[key]
-                for key in (
-                    "active_fraction",
-                    "flow_count",
-                    "failed_flow_count",
-                    "sent_mbps",
-                    "delivered_mbps",
-                    "minimum_flow_rate_fraction",
-                    "oversubscription_ratio",
-                )
+                **{
+                    key: row[key]
+                    for key in (
+                        "active_fraction",
+                        "flow_count",
+                        "failed_flow_count",
+                        "delivered_mbps",
+                        "minimum_flow_rate_fraction",
+                        "oversubscription_ratio",
+                    )
+                },
+                # The sweep's sent traffic leaves out the failed flows.
+                "sent_mbps": row["sent_mbps"]
+                + row["offered_mbps"]
+                - row["measured_offered_mbps"],
             }
             for row in result.get("measurements", [])
         ]

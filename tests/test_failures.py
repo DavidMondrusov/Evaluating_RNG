@@ -212,7 +212,7 @@ class SummarizeTests(unittest.TestCase):
     def probe(self, *flows):
         return [{"name": "UDP per-flow probe", "flows": list(flows)}]
 
-    def test_probe_totals_leave_out_failed_flows(self):
+    def test_a_failed_flow_counts_as_not_delivered(self):
         rows = self.summarize(
             {
                 "intact": self.probe(flow(1, "h1", "h2", 1.0), flow(2, "h3", "h4", 1.0)),
@@ -224,10 +224,11 @@ class SummarizeTests(unittest.TestCase):
         rerouted = rows[1]
         self.assertEqual(rerouted["flow_count"], 2)
         self.assertEqual(rerouted["failed_flow_count"], 1)
-        self.assertEqual(rerouted["sent_mbps"], 1.0)
+        self.assertEqual(rerouted["sent_mbps"], 2.0)
         self.assertEqual(rerouted["delivered_mbps"], 0.5)
-        self.assertEqual(rerouted["packet_loss_percent"], 50.0)
-        self.assertEqual(rerouted["packet_loss_change"], 50.0)
+        # The failed flow's offered 1 Mbps counts as sent and lost.
+        self.assertEqual(rerouted["packet_loss_percent"], 75.0)
+        self.assertEqual(rerouted["packet_loss_change"], 75.0)
 
     def sweep(self, fractions, delivered):
         return [
@@ -238,6 +239,8 @@ class SummarizeTests(unittest.TestCase):
                         "active_fraction": fraction,
                         "flow_count": 4,
                         "failed_flow_count": 0,
+                        "offered_mbps": 40.0,
+                        "measured_offered_mbps": 40.0,
                         "sent_mbps": 40.0,
                         "delivered_mbps": rate,
                         "minimum_flow_rate_fraction": rate / 80.0,
@@ -264,11 +267,26 @@ class SummarizeTests(unittest.TestCase):
         self.assertEqual(by_key["intact", 0.5]["minimum_flow_rate_fraction"], 0.25)
         self.assertEqual(by_key["intact", 0.5]["oversubscription_ratio"], 4.0)
 
-    def test_no_packet_loss_when_nothing_was_sent(self):
-        dead = self.probe(flow(1, "h1", "h2", 0.0, True))
-        rows = self.summarize({"intact": dead, "rerouted": dead})
+    def test_no_packet_loss_when_no_flow_is_left(self):
+        rows = self.summarize(
+            {"intact": self.probe(flow(1, "h1", "h2", 1.0)), "rerouted": self.probe()}
+        )
+        self.assertEqual(rows[1]["flow_count"], 0)
         self.assertIsNone(rows[1]["packet_loss_percent"])
         self.assertIsNone(rows[1]["packet_loss_change"])
+
+    def test_load_sweep_counts_failed_flows_as_not_delivered(self):
+        # Two of four flows go to ToRs that the failure cut off: iperf3 reports
+        # nothing for them, so the sweep's sent traffic covers only the others.
+        after = self.sweep((1.0,), (20.0,))
+        after[0]["measurements"][0].update(
+            failed_flow_count=2, sent_mbps=20.4, measured_offered_mbps=20.0
+        )
+        rows = self.summarize(
+            {"intact": self.sweep((1.0,), (40.0,)), "rerouted": after}
+        )
+        self.assertAlmostEqual(rows[1]["sent_mbps"], 40.4)
+        self.assertAlmostEqual(rows[1]["packet_loss_percent"], 100 * (1 - 20 / 40.4))
 
     def test_experiment_without_traffic_gets_no_rows(self):
         static = [{"name": "Static topology analysis"}]

@@ -151,6 +151,7 @@ EXPERIMENTS = {
             "active_fractions": [index / 10 for index in range(1, 11)],
             "matrix_repetitions": 1,
             "streams_per_flow": 1,
+            "rate_divisor": 1,
         },
         "requires_network": True,
         "needs_topology": True,
@@ -591,6 +592,18 @@ def normalize_run_config(config, location):
                 raise ValueError(
                     f"{experiment_location}.streams_per_flow must be an "
                     "integer from 1 to 128"
+                )
+        if "rate_divisor" in parameters:
+            divisor = parameters["rate_divisor"]
+            if (
+                not isinstance(divisor, (int, float))
+                or isinstance(divisor, bool)
+                or not math.isfinite(divisor)
+                or divisor < 1
+            ):
+                raise ValueError(
+                    f"{experiment_location}.rate_divisor must be a number "
+                    "of at least 1"
                 )
         experiments.append(
             {"name": experiment_name, "parameters": parameters}
