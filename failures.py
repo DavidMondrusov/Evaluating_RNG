@@ -67,7 +67,10 @@ def choose(topology, mode, count=1, seed=1, fraction=None):
         raise ValueError(
             f"Cannot fail {count} {mode}s: the topology has only {len(candidates)}"
         )
-    chosen = random.Random(seed).sample(candidates, count)
+    # The load sweep picks its active ToRs with random.Random(seed) as well.
+    # Seeded with the same number alone, the failure would pick switches
+    # from the front of that list, so they would all be active ToRs.
+    chosen = random.Random(f"failure {seed}").sample(candidates, count)
     if mode == "link":
         return [], sorted(chosen, key=str)
     nodes = sorted(chosen, key=str)

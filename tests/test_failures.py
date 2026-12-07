@@ -68,6 +68,14 @@ class ChooseTests(unittest.TestCase):
         picks = {tuple(failures.choose(self.topology, "link", 1, seed)[1]) for seed in range(10)}
         self.assertGreater(len(picks), 1)
 
+    def test_failed_switches_are_not_the_first_active_tors_of_the_same_seed(self):
+        switches = failures._of_type(self.topology, "switch")
+        for seed in range(1, 6):
+            nodes, _ = failures.choose(self.topology, "node", 3, seed=seed)
+            self.assertNotEqual(
+                set(nodes), set(load_sweep._select_active_leaves(switches, 3, seed))
+            )
+
     def test_node_mode_fails_every_link_of_the_switch(self):
         nodes, links = failures.choose(self.topology, "node", 1, seed=3)
         (node,) = nodes
