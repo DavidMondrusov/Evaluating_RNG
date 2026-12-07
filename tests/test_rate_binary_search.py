@@ -22,7 +22,9 @@ CAPACITY_FRACTION = 1 / 4.5  # every flow can carry 1/4.5 of the host rate
 LIMIT = 4.5 * 0.95
 
 
-def run_search(traffic="Matching host pairs", repetitions=1, **extra):
+def run_search(
+    traffic="Matching host pairs", repetitions=1, max_doublings=6, **extra
+):
     topology = rng.build_topology(n=12, d=3, hosts_per_switch=1, seed=1)
     calls = []
 
@@ -49,7 +51,7 @@ def run_search(traffic="Matching host pairs", repetitions=1, **extra):
             matrix_repetitions=repetitions,
             delivery_threshold=0.95,
             tolerance=0.05,
-            max_doublings=6,
+            max_doublings=max_doublings,
             traffic_name=traffic,
             traffic_builder=rx.TRAFFIC_MODELS[traffic]["builder"],
             traffic_parameters={"seed": 1},
@@ -105,6 +107,25 @@ class SearchTests(unittest.TestCase):
             rate_binary_search.search(passes, 1.0, 1.0, 64.0), (4.0, 2.0)
         )
         self.assertEqual(asked, [1.0, 2.0, 2.0, 4.0, 4.0])
+
+    def test_a_tolerance_finer_than_the_rounding_ends(self):
+        asked = []
+
+        def passes(divisor):
+            asked.append(divisor)
+            return divisor >= 1.004
+
+        passing, failing = rate_binary_search.search(passes, 1.0, 0.001, 64.0)
+        self.assertEqual((passing, failing), (1.01, 1.0))
+        self.assertLess(len(asked), 20)
+
+    def test_gives_up_when_the_repeats_keep_failing(self):
+        # 4 passes once, then every repeat and every higher divisor fails.
+        passes, asked = scripted([False, False, True] + [False] * 10)
+        self.assertEqual(
+            rate_binary_search.search(passes, 1.0, 1.0, 8.0), (None, 8.0)
+        )
+        self.assertEqual(asked, [1.0, 2.0, 4.0, 4.0, 8.0])
 
     def test_never_passing_gives_no_divisor(self):
         passes, asked = scripted([False] * 10)
@@ -169,6 +190,17 @@ class RunTests(unittest.TestCase):
         _, calls, _ = run_search(streams_per_flow=16)
         self.assertEqual(calls[0]["streams_per_flow"], 16)
 
+    def test_a_matrix_that_never_passes_gives_no_divisor(self):
+        # Two doublings reach divisor 4, below the limit of 4.275.
+        result, calls, _ = run_search(max_doublings=2)
+        self.assertIsNone(result["passing_divisor"])
+        self.assertIsNone(result["matrices"][0]["passing_divisor"])
+        self.assertEqual(result["matrices"][0]["failing_divisor"], 4.0)
+        self.assertEqual(len(calls), 3)
+
+    def test_no_flows_need_no_slowdown(self):
+        self.assertEqual(rate_binary_search.host_link_divisor({}, {}), 1.0)
+
 
 class RunnerConfigTests(unittest.TestCase):
     def config(self, **experiment):
@@ -190,6 +222,18 @@ class RunnerConfigTests(unittest.TestCase):
         self.assertEqual(parameters["tolerance"], 0.05)
         self.assertEqual(parameters["delivery_threshold"], 0.95)
         self.assertEqual(parameters["max_doublings"], 6)
+
+    def test_baseline_config_is_valid(self):
+        runs = rx.load_config(
+            Path(__file__).resolve().parent.parent
+            / "experiment-config.binary-search-baseline.json"
+        )
+        self.assertEqual(len(runs), 15)
+        self.assertEqual(len({run["name"] for run in runs}), 15)
+        for run in runs:
+            experiment = run["experiments"][0]
+            self.assertEqual(experiment["name"], "Oversubscription binary search")
+            self.assertEqual(experiment["parameters"]["tolerance"], 0.05)
 
     def test_rejects_bad_parameters(self):
         for bad in (

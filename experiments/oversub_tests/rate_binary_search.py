@@ -9,20 +9,32 @@ as the rate search does, whether every leaf pair receives at least
 1. It starts at the host link divisor: the smallest r at which no host is
    asked to send or receive more than its own link carries. This is 1 for
    matching traffic. With the Hub pattern it is large, because many hosts
-   send to the hosts of one leaf. No smaller r can pass.
-2. It doubles r until a measurement passes.
-3. It halves the gap between the largest failing r and the smallest passing
-   r until they differ by at most `tolerance` (0.05 is 5%).
-4. It measures the passing r again. A divisor near the limit can pass once
-   by chance, so the result is a divisor that passed twice in a row.
+   send to the hosts of one leaf. A smaller r would offer a host more than
+   its link carries, so the search never goes below it.
+2. It doubles r until a measurement passes, at most `max_doublings` times.
+3. It measures the r between the largest failing r and the smallest passing
+   r (their geometric mean) until the two differ by at most `tolerance`
+   (0.05 is 5%).
+4. It measures the passing r once more. A divisor near the limit can pass
+   once by chance, so the result is a divisor that passed twice. If the
+   repeat fails, it raises r by the tolerance and measures that r twice.
 
 Per matrix it reports `passing_divisor`, `failing_divisor` (the largest r
 that failed, so the limit lies between the two) and `host_link_divisor`. The
-run's `passing_divisor` is that of its worst matrix.
+passing divisor is None if the search reached its largest r, the host link
+divisor times 2 to the power of `max_doublings`, without a pass. The run's
+`passing_divisor` is that of its worst matrix.
+
+The passing divisor includes what the measurement itself adds to the links:
+packet headers, the pings that measure latency, and iperf3 sending slightly
+more than asked when a flow is split into many slow streams. This is small
+for large flows and large for small ones: with Hub and 96 leaves, each flow
+is about 0.1 Mbps and the headers alone add about 20%.
 
 A fabric offered k times the rate of its passing divisor behaves like a k:1
 oversubscribed fabric for that matrix, so the divisor for k:1 is
-`passing_divisor / k`. It cannot be smaller than the host link divisor.
+`passing_divisor / k`. That rate can only be offered if the divisor is not
+below the host link divisor.
 """
 
 import csv
@@ -76,7 +88,7 @@ def host_link_divisor(flows, capacities):
     for source, destination, demand in flows.values():
         for end in ((source, "sends"), (destination, "receives")):
             load[end] = load.get(end, 0.0) + demand / capacities[end[0]]
-    return max(1.0, *load.values())
+    return max([1.0, *load.values()])
 
 
 def search(passes, first, tolerance, last):
@@ -94,6 +106,9 @@ def search(passes, first, tolerance, last):
             return None, low
     while low is not None and high > low * (1 + tolerance):
         middle = round(math.sqrt(low * high), 2)
+        if not low < middle < high:
+            # The two are closer than the rounding of a divisor.
+            break
         if passes(middle):
             high = middle
         else:

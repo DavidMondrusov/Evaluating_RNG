@@ -367,15 +367,15 @@
       ]
     },
     {
-      "name": "rng-07-graph1-clique",
+      "name": "rng-02-graph1-clique",
       "topology": {
         "name": "RNG random graph",
         "parameters": {
-          "n": 96,
-          "d": 14,
+          "n": 24,
+          "d": 4,
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.4285714285714286,
+          "fabric_link_mbps": 5.0,
           "seed": 1
         }
       },
@@ -383,7 +383,7 @@
         "name": "Spraypoint",
         "parameters": {
           "p": 4,
-          "h": 2,
+          "h": 1,
           "per_switch_hash": true
         }
       },
@@ -395,7 +395,7 @@
         {
           "name": "Oversubscription binary search",
           "duration_seconds": 5,
-          "active_fraction": 0.25,
+          "active_fraction": 1.0,
           "matrix_repetitions": 1,
           "delivery_threshold": 0.95,
           "tolerance": 0.05,
@@ -404,15 +404,15 @@
       ]
     },
     {
-      "name": "rng-07-graph2-clique",
+      "name": "rng-02-graph2-clique",
       "topology": {
         "name": "RNG random graph",
         "parameters": {
-          "n": 96,
-          "d": 14,
+          "n": 24,
+          "d": 4,
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.4285714285714286,
+          "fabric_link_mbps": 5.0,
           "seed": 2
         }
       },
@@ -420,7 +420,7 @@
         "name": "Spraypoint",
         "parameters": {
           "p": 4,
-          "h": 2,
+          "h": 1,
           "per_switch_hash": true
         }
       },
@@ -432,7 +432,7 @@
         {
           "name": "Oversubscription binary search",
           "duration_seconds": 5,
-          "active_fraction": 0.25,
+          "active_fraction": 1.0,
           "matrix_repetitions": 1,
           "delivery_threshold": 0.95,
           "tolerance": 0.05,
@@ -441,15 +441,15 @@
       ]
     },
     {
-      "name": "rng-07-graph3-clique",
+      "name": "rng-02-graph3-clique",
       "topology": {
         "name": "RNG random graph",
         "parameters": {
-          "n": 96,
-          "d": 14,
+          "n": 24,
+          "d": 4,
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
-          "fabric_link_mbps": 1.4285714285714286,
+          "fabric_link_mbps": 5.0,
           "seed": 3
         }
       },
@@ -457,7 +457,7 @@
         "name": "Spraypoint",
         "parameters": {
           "p": 4,
-          "h": 2,
+          "h": 1,
           "per_switch_hash": true
         }
       },
@@ -469,7 +469,7 @@
         {
           "name": "Oversubscription binary search",
           "duration_seconds": 5,
-          "active_fraction": 0.25,
+          "active_fraction": 1.0,
           "matrix_repetitions": 1,
           "delivery_threshold": 0.95,
           "tolerance": 0.05,
@@ -478,11 +478,11 @@
       ]
     },
     {
-      "name": "fat-07-clique",
+      "name": "fat-02-clique",
       "topology": {
         "name": "Clos fat-tree",
         "parameters": {
-          "tors": 96,
+          "tors": 24,
           "hosts_per_tor": 2,
           "tors_per_pod": 6,
           "aggregation_radix": 128,
@@ -504,7 +504,7 @@
         {
           "name": "Oversubscription binary search",
           "duration_seconds": 5,
-          "active_fraction": 0.25,
+          "active_fraction": 1.0,
           "matrix_repetitions": 1,
           "delivery_threshold": 0.95,
           "tolerance": 0.05,
@@ -513,17 +513,17 @@
       ]
     },
     {
-      "name": "az-07-clique",
+      "name": "az-02-clique",
       "topology": {
         "name": "Azure Clos",
         "parameters": {
           "podsets": 2,
-          "pods_per_podset": 6,
-          "tors_per_pod": 8,
+          "pods_per_podset": 3,
+          "tors_per_pod": 4,
           "servers_per_tor": 2,
           "tier1_per_pod": 2,
-          "spines_per_podset": 8,
-          "inter_podset_links": 6,
+          "spines_per_podset": 4,
+          "inter_podset_links": 3,
           "host_link_mbps": 10
         }
       },
@@ -541,7 +541,7 @@
         {
           "name": "Oversubscription binary search",
           "duration_seconds": 5,
-          "active_fraction": 0.25,
+          "active_fraction": 1.0,
           "matrix_repetitions": 1,
           "delivery_threshold": 0.95,
           "tolerance": 0.05,
