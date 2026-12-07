@@ -561,22 +561,9 @@ It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
 that differ only in the failure seed, for one experiment, active fraction and
 measurement, and gives the seeds and the mean, lowest and highest packet
 loss, change in packet loss and share of failed flows across them. A
-measurement in which no flow is left has no packet loss and is left out of
-those values. That happens when every flow had an end on a failed switch: in
-the Hub pattern when the hub fails, or in a matching with two active ToRs
-when one of them fails.
-
-The packet loss covers only the flows that are still measured after the
-failure. Three more columns count the flows from or to a host on a failed
-switch as traffic that did not arrive:
-
-- `undelivered_percent`: the share of the traffic sent before the failure
-  that did not arrive in this measurement.
-- `lost_host_flow_percent`: the share of the flows that had an end on a
-  failed switch. Every flow of a run is offered the same rate, so this is
-  also their share of the traffic.
-- `undelivered_in_fabric_percent`: the first minus the second, which is the
-  traffic of the remaining flows that the network did not deliver.
+measurement in which no flow is left is not counted. That happens when every
+flow had an end on a failed switch: in the Hub pattern when the hub fails, or
+in a matching with two active ToRs when one of them fails.
 
 To compare the three fabrics at the same size, use
 `experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
