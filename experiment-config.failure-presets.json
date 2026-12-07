@@ -1,0 +1,1364 @@
+{
+  "runs": [
+    {
+      "name": "rng-07-96tor-switch-5pct-seed1",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 1
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-5pct-seed1",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 1
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-5pct-seed1",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 1
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-10pct-seed1",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 1
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-10pct-seed1",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 1
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-10pct-seed1",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 1
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-5pct-seed2",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 2
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-5pct-seed2",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 2
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-5pct-seed2",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 2
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-10pct-seed2",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 2
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-10pct-seed2",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 2
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-10pct-seed2",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 2
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-5pct-seed3",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 3
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-5pct-seed3",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 3
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-5pct-seed3",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 3
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-10pct-seed3",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 3
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-10pct-seed3",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 3
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-10pct-seed3",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 3
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-5pct-seed4",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 4
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-5pct-seed4",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 4
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-5pct-seed4",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 4
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-10pct-seed4",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 4
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-10pct-seed4",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 4
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-10pct-seed4",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 4
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-5pct-seed5",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 5
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-5pct-seed5",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 5
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-5pct-seed5",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.05,
+        "seed": 5
+      }
+    },
+    {
+      "name": "rng-07-96tor-switch-10pct-seed5",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 5
+      }
+    },
+    {
+      "name": "fat-07-96tor-switch-10pct-seed5",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 5
+      }
+    },
+    {
+      "name": "az-07-96tor-switch-10pct-seed5",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16
+        }
+      ],
+      "failure": {
+        "mode": "node",
+        "fraction": 0.1,
+        "seed": 5
+      }
+    }
+  ]
+}

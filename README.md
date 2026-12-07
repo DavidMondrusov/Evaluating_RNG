@@ -555,6 +555,23 @@ loss, change in packet loss and share of failed flows across them. A
 measurement in which no flow is left is not counted. That happens in the Hub
 pattern when the failed switch is the hub.
 
+To compare the three fabrics at the same size, use
+`experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
+the Azure Clos with 96 ToRs and two hosts per ToR from
+`static_results/topology-size-presets.json`, fails 5% and 10% of the
+switches of each with five failure seeds, and runs a load sweep with matching
+traffic at active fractions 0.2 to 1.0. Run it and combine the seeds as
+above. `failure-seeds.csv` then has, for each fabric, failure size and active
+fraction, the packet loss before the failure, after it, and the change.
+
+[extra_scripts/failure_presets_config.py](./extra_scripts/failure_presets_config.py)
+writes that config. To use other preset sizes, failure sizes, link failures,
+more seeds or another traffic pattern, run it with different options:
+
+```bash
+python3 extra_scripts/failure_presets_config.py --help
+```
+
 ## Running large topologies
 
 Large fabrics create tens of thousands of virtual interfaces in the root
