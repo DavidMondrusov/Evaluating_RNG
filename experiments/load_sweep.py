@@ -213,6 +213,9 @@ def run(
     streams_per_flow=1,
 ):
     """Estimate worst-flow oversubscription for active leaf fractions."""
+    # Imported here because the rate search imports this module.
+    from .oversub_tests.rate_search import _volume_based
+
     del traffic_matrix
     output_dir = Path(output_dir)
     phase = status.phase if status else (lambda *args, **kwargs: nullcontext())
@@ -344,6 +347,12 @@ def run(
                         idle_latency,
                         **run_kwargs,
                     )
+                    # Delivered traffic is the volume that arrived over the
+                    # test's duration, as in the rate search. iperf3's own
+                    # receive rate divides by the server's clock, which runs
+                    # past the duration when a flow has several streams, so
+                    # a flow that lost nothing would look like it lost some.
+                    measured = _volume_based(measured, duration_seconds)
                 with phase("summary"):
                     rows.append(
                         _summary(
