@@ -1,0 +1,4509 @@
+{
+  "completed_at": "2026-12-07T00:26:35.052610+00:00",
+  "config_source": "/home/rng/spraypoint-test/Evaluating_RNG/experiment-config.rng-2hosts-rate-search.json",
+  "experiments": [
+    {
+      "active_fraction": 1.0,
+      "all_matrices_passed": true,
+      "csv_file": "rate-search.csv",
+      "delivery_threshold": 0.95,
+      "estimated_ratio": 6.768097893767934,
+      "log_file": "rate-search.log.gz",
+      "matrices": [
+        {
+          "complete_divisors": 10,
+          "estimated_ratio": 6.768097893767934,
+          "passing_divisor": 8.0,
+          "repetition": 1
+        },
+        {
+          "complete_divisors": 10,
+          "estimated_ratio": 6.181692300084071,
+          "passing_divisor": 10.0,
+          "repetition": 2
+        },
+        {
+          "complete_divisors": 10,
+          "estimated_ratio": 6.235720200740304,
+          "passing_divisor": 8.0,
+          "repetition": 3
+        }
+      ],
+      "matrix_repetitions": 3,
+      "median_estimated_ratio": 6.235720200740304,
+      "name": "Oversubscription rate search",
+      "parameters": {
+        "active_fraction": 1.0,
+        "delivery_threshold": 0.95,
+        "duration_seconds": 5,
+        "matrix_repetitions": 3,
+        "rate_divisors": [
+          4,
+          5,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          20,
+          24
+        ],
+        "streams_per_flow": 16
+      },
+      "passing_divisor": 10.0,
+      "rate_divisors": [
+        4.0,
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        20.0,
+        24.0
+      ],
+      "streams_per_flow": 16,
+      "traffic_scope": "tor"
+    }
+  ],
+  "machine": "rng",
+  "routing": {
+    "name": "Spraypoint",
+    "parameters": {
+      "h": 2,
+      "hash_key": "spraypoint",
+      "l": null,
+      "p": 4,
+      "per_switch_hash": true
+    }
+  },
+  "routing_setup": {
+    "deployed": true,
+    "deployment_mode": "full_mesh",
+    "flow_count": 20916,
+    "group_count": 2628,
+    "per_switch_hash": true,
+    "switch_count": 48
+  },
+  "run_id": "20261207T002212373771Z",
+  "run_name": "rng-04-48tor-96hosts-2h-rate-search",
+  "software": {
+    "fnss": "0.9.1",
+    "mininet_module_path": "/home/rng/mininet-env/lib/python3.10/site-packages/mininet/__init__.py",
+    "networkx": "3.4.2",
+    "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+  },
+  "started_at": "2026-12-07T00:22:12.377457+00:00",
+  "status": "completed",
+  "teardown": {
+    "del_dp_s": 1.15,
+    "delete_bridges_s": 0.02,
+    "delete_links_s": 1.71,
+    "link_errors": "",
+    "net_stop_rest_s": 0.05,
+    "offline": true,
+    "start_vswitchd_s": 0.05,
+    "stop_vswitchd_s": 0.32
+  },
+  "topology": {
+    "edge_count": 288,
+    "edges": [
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "26"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "48"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "49"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "27"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "50"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "51"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "3"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "8"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "52"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "53"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "11"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "54"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "55"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "56"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "57"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "26"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "31"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "58"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "59"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "7"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "60"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "61"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "26"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "28"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "62"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "63"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "64"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "65"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "66"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "67"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "25"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "68"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "69"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "70"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "71"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "72"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "73"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "26"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "27"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "74"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "75"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "76"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "77"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "78"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "79"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "31"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "80"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "81"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "17",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "17",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "17",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "17",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "82"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "83"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "18",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "18",
+        "target": "25"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "18",
+        "target": "31"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "84"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "85"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "25"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "86"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "87"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "88"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "89"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "90"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "91"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "22",
+        "target": "25"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "22",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "22",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "22",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "92"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "93"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "23",
+        "target": "27"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "23",
+        "target": "28"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "23",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "23",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "23",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "94"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "95"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "24",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "24",
+        "target": "96"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "24",
+        "target": "97"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "25",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "25",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "25",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "25",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "25",
+        "target": "98"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "25",
+        "target": "99"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "26",
+        "target": "28"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "26",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "26",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "26",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "26",
+        "target": "100"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "26",
+        "target": "101"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "27",
+        "target": "31"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "27",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "27",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "27",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "27",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "27",
+        "target": "102"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "27",
+        "target": "103"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "28",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "28",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "28",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "28",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "28",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "28",
+        "target": "104"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "28",
+        "target": "105"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "29",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "29",
+        "target": "106"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "29",
+        "target": "107"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "30",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "30",
+        "target": "108"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "30",
+        "target": "109"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "31",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "31",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "31",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "31",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "31",
+        "target": "110"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "31",
+        "target": "111"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "32",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "32",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "32",
+        "target": "112"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "32",
+        "target": "113"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "33",
+        "target": "114"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "33",
+        "target": "115"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "34",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "34",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "34",
+        "target": "116"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "34",
+        "target": "117"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "35",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "35",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "35",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "35",
+        "target": "118"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "35",
+        "target": "119"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "36",
+        "target": "120"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "36",
+        "target": "121"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "37",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "37",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "37",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "37",
+        "target": "122"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "37",
+        "target": "123"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "38",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "38",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "38",
+        "target": "124"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "38",
+        "target": "125"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "39",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "39",
+        "target": "126"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "39",
+        "target": "127"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "40",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "40",
+        "target": "128"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "40",
+        "target": "129"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "41",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "41",
+        "target": "130"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "41",
+        "target": "131"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "42",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "42",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "42",
+        "target": "132"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "42",
+        "target": "133"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "43",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "43",
+        "target": "134"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "43",
+        "target": "135"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "44",
+        "target": "136"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "44",
+        "target": "137"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "45",
+        "target": "138"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "45",
+        "target": "139"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 2.5,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "46",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "46",
+        "target": "140"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "46",
+        "target": "141"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "47",
+        "target": "142"
+      },
+      {
+        "attributes": {
+          "buffer": 50,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "47",
+        "target": "143"
+      }
+    ],
+    "name": "RNG random graph",
+    "node_count": 144,
+    "nodes": [
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "0"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "1"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "2"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "3"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "4"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "5"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "6"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "7"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "8"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "9"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "10"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "11"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "12"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "13"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "14"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "15"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "16"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "17"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "18"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "19"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "20"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "21"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "22"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "23"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "24"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "25"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "26"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "27"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "28"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "29"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "30"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "31"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "32"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "33"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "34"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "35"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "36"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "37"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "38"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "39"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "40"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "41"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "42"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "43"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "44"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "45"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "46"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "47"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "48"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "49"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "50"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "51"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "52"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "53"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "54"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "55"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "56"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "57"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "58"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "59"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "60"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "61"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "62"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "63"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "64"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "65"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "66"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "67"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "68"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "69"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "70"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "71"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "72"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "73"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "74"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "75"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "76"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "77"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "78"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "79"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "80"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "81"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "82"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "83"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "84"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "85"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "86"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "87"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "88"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "89"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "90"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "91"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "92"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "93"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "94"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "95"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "96"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "97"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "98"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "99"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "100"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "101"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "102"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "103"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "104"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "105"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "106"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "107"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "108"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "109"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "110"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "111"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "112"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "113"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "114"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "115"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "116"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "117"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "118"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "119"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "120"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "121"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "122"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "123"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "124"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "125"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "126"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "127"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "128"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "129"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "130"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "131"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "132"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "133"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "134"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "135"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "136"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "137"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "138"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "139"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "140"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "141"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "142"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "143"
+      }
+    ],
+    "parameters": {
+      "d": 8,
+      "fabric_link_mbps": 2.5,
+      "host_link_mbps": 10,
+      "hosts_per_switch": 2,
+      "n": 48,
+      "seed": 1
+    }
+  },
+  "traffic": {
+    "demand_mbps": 1.0,
+    "file": "traffic-matrix.xml",
+    "flow_count": 96,
+    "flows": [
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "78",
+        "source_node": "136"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "79",
+        "source_node": "137"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "137",
+        "source_node": "78"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "136",
+        "source_node": "79"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "67",
+        "source_node": "138"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "66",
+        "source_node": "139"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "139",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "138",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "119",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "118",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "59",
+        "source_node": "118"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "58",
+        "source_node": "119"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "76",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "77",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "52",
+        "source_node": "76"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "53",
+        "source_node": "77"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "117",
+        "source_node": "86"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "116",
+        "source_node": "87"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "86",
+        "source_node": "116"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "87",
+        "source_node": "117"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "141",
+        "source_node": "114"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "140",
+        "source_node": "115"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "114",
+        "source_node": "140"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "115",
+        "source_node": "141"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "100",
+        "source_node": "128"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "101",
+        "source_node": "129"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "128",
+        "source_node": "100"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "129",
+        "source_node": "101"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "125",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "124",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "70",
+        "source_node": "124"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "71",
+        "source_node": "125"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "73",
+        "source_node": "122"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "72",
+        "source_node": "123"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "122",
+        "source_node": "72"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "123",
+        "source_node": "73"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "83",
+        "source_node": "90"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "82",
+        "source_node": "91"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "91",
+        "source_node": "82"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "90",
+        "source_node": "83"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "92",
+        "source_node": "88"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "93",
+        "source_node": "89"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "88",
+        "source_node": "92"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "89",
+        "source_node": "93"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "113",
+        "source_node": "106"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "112",
+        "source_node": "107"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "106",
+        "source_node": "112"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "107",
+        "source_node": "113"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "54",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "55",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "69",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "68",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "134",
+        "source_node": "84"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "135",
+        "source_node": "85"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "85",
+        "source_node": "134"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "84",
+        "source_node": "135"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "95",
+        "source_node": "98"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "94",
+        "source_node": "99"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "99",
+        "source_node": "94"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "98",
+        "source_node": "95"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "131",
+        "source_node": "142"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "130",
+        "source_node": "143"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "143",
+        "source_node": "130"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "142",
+        "source_node": "131"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "102",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "103",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "49",
+        "source_node": "102"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "48",
+        "source_node": "103"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "51",
+        "source_node": "126"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "50",
+        "source_node": "127"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "127",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "126",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "60",
+        "source_node": "132"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "61",
+        "source_node": "133"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "132",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "133",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "97",
+        "source_node": "74"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "96",
+        "source_node": "75"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "74",
+        "source_node": "96"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "75",
+        "source_node": "97"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "104",
+        "source_node": "108"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "105",
+        "source_node": "109"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "108",
+        "source_node": "104"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "109",
+        "source_node": "105"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "63",
+        "source_node": "110"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "62",
+        "source_node": "111"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "111",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "110",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "56",
+        "source_node": "80"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "57",
+        "source_node": "81"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "80",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "81",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "64",
+        "source_node": "120"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "65",
+        "source_node": "121"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "120",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 10.0,
+        "destination_node": "121",
+        "source_node": "65"
+      }
+    ],
+    "matrix_flow_count": 48,
+    "name": "Matching host pairs",
+    "scope": "tor",
+    "seed": 1,
+    "volume_unit": "Mbps"
+  },
+  "working_directory": "/home/rng/spraypoint-test/Evaluating_RNG"
+}

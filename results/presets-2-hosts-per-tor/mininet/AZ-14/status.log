@@ -1,0 +1,141 @@
+[    0.0s] run az-14-432tor-864hosts-2h-rate-search source=/home/rng/spraypoint-test/Evaluating_RNG/experiment-config.azure-2hosts-rate-search.json
+[    0.0s] start topology build (name=Azure Clos podsets=2 pods_per_podset=12 tors_per_pod=18 servers_per_tor=2 tier1_per_pod=2 spines_per_podset=18 inter_podset_links=12 host_link_mbps=10 delay_ms=0.05 buffer_packets=1000 host_mode=stub)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start traffic plan (model=Matching host pairs scope=tor)
+[    0.0s] done  traffic plan in 0.0s
+[    0.0s] traffic plan: 864 host flows from 432 matrix flows
+[    0.0s] start mininet convert
+[    0.1s] done  mininet convert in 0.0s
+[    0.1s] start mininet cleanup
+[    1.2s] done  mininet cleanup in 1.2s
+[    1.2s] start mininet build (nodes=948 links=2376)
+[   36.0s] done  mininet build in 34.8s
+[   36.0s] start mininet start
+[   59.2s] done  mininet start in 23.2s
+[   59.2s] start routing configure (name=ECMP shortest path)
+[  121.1s] done  routing configure in 61.9s
+[  121.1s] start experiment (name=Oversubscription rate search)
+[  121.1s] start rate search (repetition=1 divisor=1.0)
+[  131.6s] servers started (864)
+[  143.8s] clients started (864)
+[  161.8s] flows collected (864)
+[  165.2s] done  rate search in 44.1s
+[  165.2s] start rate search (repetition=1 divisor=1.25)
+[  175.6s] servers started (864)
+[  187.8s] clients started (864)
+[  205.3s] flows collected (864)
+[  208.6s] done  rate search in 43.4s
+[  208.6s] start rate search (repetition=1 divisor=1.5)
+[  219.1s] servers started (864)
+[  231.5s] clients started (864)
+[  248.2s] flows collected (864)
+[  251.5s] done  rate search in 42.9s
+[  251.5s] start rate search (repetition=1 divisor=1.75)
+[  262.2s] servers started (864)
+[  274.5s] clients started (864)
+[  290.7s] flows collected (864)
+[  294.1s] done  rate search in 42.5s
+[  294.1s] start rate search (repetition=1 divisor=2.0)
+[  304.6s] servers started (864)
+[  317.0s] clients started (864)
+[  333.1s] flows collected (864)
+[  336.5s] done  rate search in 42.4s
+[  336.5s] start rate search (repetition=1 divisor=2.5)
+[  347.1s] servers started (864)
+[  359.6s] clients started (864)
+[  375.6s] flows collected (864)
+[  379.1s] done  rate search in 42.6s
+[  379.1s] start rate search (repetition=1 divisor=3.0)
+[  389.7s] servers started (864)
+[  402.3s] clients started (864)
+[  418.2s] flows collected (864)
+[  421.5s] done  rate search in 42.5s
+[  421.5s] start rate search (repetition=1 divisor=4.0)
+[  432.2s] servers started (864)
+[  444.7s] clients started (864)
+[  460.4s] flows collected (864)
+[  463.7s] done  rate search in 42.2s
+[  463.8s] start rate search (repetition=2 divisor=1.0)
+[  474.4s] servers started (864)
+[  487.0s] clients started (864)
+[  505.4s] flows collected (864)
+[  508.8s] done  rate search in 45.1s
+[  508.8s] start rate search (repetition=2 divisor=1.25)
+[  519.7s] servers started (864)
+[  532.2s] clients started (864)
+[  549.3s] flows collected (864)
+[  552.7s] done  rate search in 43.9s
+[  552.7s] start rate search (repetition=2 divisor=1.5)
+[  563.4s] servers started (864)
+[  575.9s] clients started (864)
+[  592.1s] flows collected (864)
+[  595.5s] done  rate search in 42.8s
+[  595.5s] start rate search (repetition=2 divisor=1.75)
+[  605.9s] servers started (864)
+[  618.2s] clients started (864)
+[  635.2s] flows collected (864)
+[  638.7s] done  rate search in 43.1s
+[  638.7s] start rate search (repetition=2 divisor=2.0)
+[  649.1s] servers started (864)
+[  661.7s] clients started (864)
+[  677.8s] flows collected (864)
+[  681.2s] done  rate search in 42.5s
+[  681.2s] start rate search (repetition=2 divisor=2.5)
+[  691.5s] servers started (864)
+[  703.3s] clients started (864)
+[  718.8s] flows collected (864)
+[  722.2s] done  rate search in 41.1s
+[  722.2s] start rate search (repetition=2 divisor=3.0)
+[  732.7s] servers started (864)
+[  745.0s] clients started (864)
+[  760.9s] flows collected (864)
+[  764.3s] done  rate search in 42.0s
+[  764.3s] start rate search (repetition=2 divisor=4.0)
+[  774.9s] servers started (864)
+[  787.3s] clients started (864)
+[  803.0s] flows collected (864)
+[  806.3s] done  rate search in 42.0s
+[  806.3s] start rate search (repetition=3 divisor=1.0)
+[  816.9s] servers started (864)
+[  829.3s] clients started (864)
+[  847.2s] flows collected (864)
+[  850.7s] done  rate search in 44.4s
+[  850.7s] start rate search (repetition=3 divisor=1.25)
+[  861.1s] servers started (864)
+[  873.3s] clients started (864)
+[  891.2s] flows collected (864)
+[  894.7s] done  rate search in 43.9s
+[  894.7s] start rate search (repetition=3 divisor=1.5)
+[  905.3s] servers started (864)
+[  917.7s] clients started (864)
+[  934.3s] flows collected (864)
+[  937.7s] done  rate search in 43.0s
+[  937.7s] start rate search (repetition=3 divisor=1.75)
+[  948.4s] servers started (864)
+[  961.1s] clients started (864)
+[  977.0s] flows collected (864)
+[  980.4s] done  rate search in 42.8s
+[  980.4s] start rate search (repetition=3 divisor=2.0)
+[  991.1s] servers started (864)
+[ 1003.5s] clients started (864)
+[ 1019.3s] flows collected (864)
+[ 1022.7s] done  rate search in 42.3s
+[ 1022.7s] start rate search (repetition=3 divisor=2.5)
+[ 1033.3s] servers started (864)
+[ 1045.8s] clients started (864)
+[ 1061.7s] flows collected (864)
+[ 1065.2s] done  rate search in 42.5s
+[ 1065.2s] start rate search (repetition=3 divisor=3.0)
+[ 1075.9s] servers started (864)
+[ 1088.4s] clients started (864)
+[ 1104.2s] flows collected (864)
+[ 1107.6s] done  rate search in 42.4s
+[ 1107.6s] start rate search (repetition=3 divisor=4.0)
+[ 1118.3s] servers started (864)
+[ 1130.8s] clients started (864)
+[ 1146.5s] flows collected (864)
+[ 1150.0s] done  rate search in 42.4s
+[ 1262.3s] done  experiment in 1141.2s
+[ 1262.4s] start mininet stop
+[ 1308.5s] done  mininet stop in 46.1s
+[ 1308.5s] run completed

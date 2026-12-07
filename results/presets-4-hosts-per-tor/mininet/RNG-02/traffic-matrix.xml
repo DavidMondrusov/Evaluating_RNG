@@ -1,0 +1,77 @@
+<traffic-matrix type="single">
+  <time seq="0">
+    <property name="volume_unit" type="string">Mbps</property>
+    <origin id="20" id.type="int">
+      <destination id="11" id.type="int">1.0</destination>
+    </origin>
+    <origin id="11" id.type="int">
+      <destination id="20" id.type="int">1.0</destination>
+    </origin>
+    <origin id="23" id.type="int">
+      <destination id="17" id.type="int">1.0</destination>
+    </origin>
+    <origin id="17" id.type="int">
+      <destination id="23" id.type="int">1.0</destination>
+    </origin>
+    <origin id="21" id.type="int">
+      <destination id="13" id.type="int">1.0</destination>
+    </origin>
+    <origin id="13" id.type="int">
+      <destination id="21" id.type="int">1.0</destination>
+    </origin>
+    <origin id="5" id.type="int">
+      <destination id="10" id.type="int">1.0</destination>
+    </origin>
+    <origin id="10" id.type="int">
+      <destination id="5" id.type="int">1.0</destination>
+    </origin>
+    <origin id="9" id.type="int">
+      <destination id="6" id.type="int">1.0</destination>
+    </origin>
+    <origin id="6" id.type="int">
+      <destination id="9" id.type="int">1.0</destination>
+    </origin>
+    <origin id="0" id.type="int">
+      <destination id="7" id.type="int">1.0</destination>
+    </origin>
+    <origin id="7" id.type="int">
+      <destination id="0" id.type="int">1.0</destination>
+    </origin>
+    <origin id="1" id.type="int">
+      <destination id="19" id.type="int">1.0</destination>
+    </origin>
+    <origin id="19" id.type="int">
+      <destination id="1" id.type="int">1.0</destination>
+    </origin>
+    <origin id="16" id.type="int">
+      <destination id="12" id.type="int">1.0</destination>
+    </origin>
+    <origin id="12" id.type="int">
+      <destination id="16" id.type="int">1.0</destination>
+    </origin>
+    <origin id="22" id.type="int">
+      <destination id="14" id.type="int">1.0</destination>
+    </origin>
+    <origin id="14" id.type="int">
+      <destination id="22" id.type="int">1.0</destination>
+    </origin>
+    <origin id="15" id.type="int">
+      <destination id="3" id.type="int">1.0</destination>
+    </origin>
+    <origin id="3" id.type="int">
+      <destination id="15" id.type="int">1.0</destination>
+    </origin>
+    <origin id="8" id.type="int">
+      <destination id="2" id.type="int">1.0</destination>
+    </origin>
+    <origin id="2" id.type="int">
+      <destination id="8" id.type="int">1.0</destination>
+    </origin>
+    <origin id="18" id.type="int">
+      <destination id="4" id.type="int">1.0</destination>
+    </origin>
+    <origin id="4" id.type="int">
+      <destination id="18" id.type="int">1.0</destination>
+    </origin>
+  </time>
+</traffic-matrix>

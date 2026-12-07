@@ -1,0 +1,41 @@
+<traffic-matrix type="single">
+  <time seq="0">
+    <property name="volume_unit" type="string">Mbps</property>
+    <origin id="7" id.type="int">
+      <destination id="11" id.type="int">1.0</destination>
+    </origin>
+    <origin id="11" id.type="int">
+      <destination id="7" id.type="int">1.0</destination>
+    </origin>
+    <origin id="0" id.type="int">
+      <destination id="8" id.type="int">1.0</destination>
+    </origin>
+    <origin id="8" id.type="int">
+      <destination id="0" id.type="int">1.0</destination>
+    </origin>
+    <origin id="5" id.type="int">
+      <destination id="6" id.type="int">1.0</destination>
+    </origin>
+    <origin id="6" id.type="int">
+      <destination id="5" id.type="int">1.0</destination>
+    </origin>
+    <origin id="3" id.type="int">
+      <destination id="10" id.type="int">1.0</destination>
+    </origin>
+    <origin id="10" id.type="int">
+      <destination id="3" id.type="int">1.0</destination>
+    </origin>
+    <origin id="4" id.type="int">
+      <destination id="1" id.type="int">1.0</destination>
+    </origin>
+    <origin id="1" id.type="int">
+      <destination id="4" id.type="int">1.0</destination>
+    </origin>
+    <origin id="9" id.type="int">
+      <destination id="2" id.type="int">1.0</destination>
+    </origin>
+    <origin id="2" id.type="int">
+      <destination id="9" id.type="int">1.0</destination>
+    </origin>
+  </time>
+</traffic-matrix>

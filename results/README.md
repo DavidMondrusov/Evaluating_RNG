@@ -7,8 +7,8 @@ the folders here keep the small summary files plus the source path.
 
 | Folder | Presets | Hosts per ToR | Theory | Mininet (real traffic) |
 |---|---|---|---|---|
-| [presets-4-hosts-per-tor/](presets-4-hosts-per-tor/) | David's original 20 sizes per family (12-648 ToRs) | RNG 4, Azure 4, fat tree radix/2 | ✅ | Azure AZ-01..12, fat tree FAT-01..07; RNG config ready, not run |
-| [presets-2-hosts-per-tor/](presets-2-hosts-per-tor/) | David's newer 15 sizes per family (12-480 ToRs) | 2 for every family | ✅ | not run yet |
+| [presets-4-hosts-per-tor/](presets-4-hosts-per-tor/) | David's original 20 sizes per family (12-648 ToRs) | RNG 4, Azure 4, fat tree radix/2 | ✅ | RNG RNG-01..12, Azure AZ-01..12, fat tree FAT-01..07 |
+| [presets-2-hosts-per-tor/](presets-2-hosts-per-tor/) | David's newer 15 sizes per family (12-480 ToRs) | 2 for every family | ✅ | all 45: RNG-01..15, FAT-01..15, AZ-01..15 |
 
 Not mixed into these folders:
 - **RNG Figure 11 (1 host per ToR)**: `OVERSUBSCRIPTION-FINDINGS.md` and
