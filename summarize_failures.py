@@ -18,6 +18,18 @@ seeds and gives the mean, lowest and highest value across them of:
 * ``failed_flow_share``: the failed flows divided by all flows,
 * ``minimum_flow_rate_fraction``: the delivered share of the worst pair of
   ToRs (load sweep only).
+
+After a switch failure, the flows from or to a host on a failed switch are not
+measured, so the values above describe the remaining flows only. Three more
+values count those flows as traffic that did not arrive:
+
+* ``undelivered_percent``: the share of the traffic sent before the failure
+  that did not arrive in this measurement,
+* ``lost_host_flow_percent``: the share of the flows that had an end on a
+  failed switch. Every flow of a run is offered the same rate, so this is
+  also their share of the traffic,
+* ``undelivered_in_fabric_percent``: the first minus the second, which is the
+  traffic of the remaining flows that the network did not deliver.
 """
 
 import argparse
@@ -46,6 +58,9 @@ METRICS = (
     "packet_loss_change",
     "failed_flow_share",
     "minimum_flow_rate_fraction",
+    "undelivered_percent",
+    "lost_host_flow_percent",
+    "undelivered_in_fabric_percent",
 )
 COLUMNS = (
     *GROUP_COLUMNS,
@@ -61,6 +76,24 @@ COLUMNS = (
 
 def _compact(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def _undelivered(row, before):
+    """Return what one measurement did not deliver, lost hosts' flows included.
+
+    `before` is the row of the same experiment and active fraction before the
+    failure. Returns nothing if that row has no flows or no sent traffic.
+    """
+    sent, flows = before.get("sent_mbps"), before["flow_count"]
+    if not sent or not flows:
+        return {}
+    total = 100 * (1 - (row.get("delivered_mbps") or 0.0) / sent)
+    lost = 100 * (flows - row["flow_count"]) / flows
+    return {
+        "undelivered_percent": total,
+        "lost_host_flow_percent": lost,
+        "undelivered_in_fabric_percent": total - lost,
+    }
 
 
 def _run_rows(result):
@@ -90,11 +123,12 @@ def _run_rows(result):
         size,
     )
     experiments = result["phases"]["intact"]
+    intact = {
+        (row["experiment_index"], row["active_fraction"]): row
+        for row in failure["summary"]
+        if row["phase"] == "intact"
+    }
     for row in failure["summary"]:
-        if not row["flow_count"]:
-            # No flow is left to measure: every flow had an end on a failed
-            # switch.
-            continue
         group = (
             *run,
             row["experiment_index"],
@@ -103,6 +137,9 @@ def _run_rows(result):
             row["active_fraction"],
             row["phase"],
         )
+        # If every flow had an end on a failed switch, no flow is left to
+        # measure. Such a row has no packet loss, and all of its traffic
+        # counts as undelivered.
         yield group, failure["seed"], {
             "packet_loss_percent": row["packet_loss_percent"],
             "packet_loss_change": row["packet_loss_change"],
@@ -112,6 +149,9 @@ def _run_rows(result):
                 else None
             ),
             "minimum_flow_rate_fraction": row.get("minimum_flow_rate_fraction"),
+            **_undelivered(
+                row, intact[row["experiment_index"], row["active_fraction"]]
+            ),
         }
 
 
@@ -143,7 +183,7 @@ def summarize(batch_dir):
             "failure_seeds": " ".join(str(seed) for seed, _ in sorted(runs, key=lambda run: run[0])),
         }
         for metric in METRICS:
-            values = [v[metric] for _, v in runs if v[metric] is not None]
+            values = [v[metric] for _, v in runs if v.get(metric) is not None]
             row[f"{metric}_mean"] = sum(values) / len(values) if values else None
             row[f"{metric}_min"] = min(values) if values else None
             row[f"{metric}_max"] = max(values) if values else None

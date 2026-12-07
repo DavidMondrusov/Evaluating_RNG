@@ -353,7 +353,7 @@ class SeedSummaryTests(unittest.TestCase):
         self.assertIsNone(fat_tree["minimum_flow_rate_fraction_mean"])
         self.assertEqual(rerouted["RNG random graph"]["runs"], 1)
 
-    def test_a_measurement_without_flows_is_left_out(self):
+    def test_a_measurement_without_flows_has_no_packet_loss(self):
         with tempfile.TemporaryDirectory() as directory:
             batch = Path(directory)
             self.write_run(batch, "01-a", "Clos fat-tree", 1, 40.0, 0)
@@ -367,9 +367,42 @@ class SeedSummaryTests(unittest.TestCase):
             rows, _ = summarize_failures.summarize(batch)
         by_phase = {row["phase"]: row for row in rows}
         self.assertEqual(by_phase["intact"]["runs"], 2)
-        self.assertEqual(by_phase["rerouted"]["runs"], 1)
-        self.assertEqual(by_phase["rerouted"]["failure_seeds"], "1")
+        self.assertEqual(by_phase["rerouted"]["runs"], 2)
         self.assertEqual(by_phase["rerouted"]["packet_loss_percent_mean"], 40.0)
+        self.assertEqual(by_phase["rerouted"]["packet_loss_percent_min"], 40.0)
+        self.assertIsNone(by_phase["rerouted"]["undelivered_percent_mean"])
+
+    def test_flows_of_lost_hosts_count_as_undelivered(self):
+        with tempfile.TemporaryDirectory() as directory:
+            batch = Path(directory)
+            self.write_run(batch, "01-a", "Clos fat-tree", 1, 25.0, 0)
+            self.write_run(batch, "02-hub-failed", "Clos fat-tree", 2, 0.0, 0)
+            # Before the failure, 24 flows send 120 Mbps. In run 1, 18 flows
+            # are left, send 90 Mbps and deliver 67.5. In run 2, none is left.
+            for name, flows, sent, delivered in (
+                ("01-a", 18, 90.0, 67.5),
+                ("02-hub-failed", 0, 0.0, 0.0),
+            ):
+                path = batch / name / "results.json"
+                result = json.loads(path.read_text())
+                intact, rerouted = result["failure"]["summary"]
+                intact.update(sent_mbps=120.0, delivered_mbps=108.0)
+                rerouted.update(
+                    flow_count=flows, sent_mbps=sent, delivered_mbps=delivered
+                )
+                path.write_text(json.dumps(result))
+            rows, _ = summarize_failures.summarize(batch)
+        by_phase = {row["phase"]: row for row in rows}
+        intact, rerouted = by_phase["intact"], by_phase["rerouted"]
+        self.assertAlmostEqual(intact["undelivered_percent_mean"], 10.0)
+        self.assertEqual(intact["lost_host_flow_percent_max"], 0.0)
+        self.assertAlmostEqual(intact["undelivered_in_fabric_percent_mean"], 10.0)
+        self.assertAlmostEqual(rerouted["undelivered_percent_min"], 43.75)
+        self.assertAlmostEqual(rerouted["undelivered_percent_max"], 100.0)
+        self.assertAlmostEqual(rerouted["lost_host_flow_percent_min"], 25.0)
+        self.assertAlmostEqual(rerouted["lost_host_flow_percent_max"], 100.0)
+        self.assertAlmostEqual(rerouted["undelivered_in_fabric_percent_min"], 0.0)
+        self.assertAlmostEqual(rerouted["undelivered_in_fabric_percent_max"], 18.75)
 
     def test_runs_with_different_traffic_are_not_combined(self):
         with tempfile.TemporaryDirectory() as directory:
