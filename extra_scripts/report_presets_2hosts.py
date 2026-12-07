@@ -35,6 +35,15 @@ NOTES = {
     "AZ": "2 hosts per ToR, ECMP",
 }
 DIP = 0.05  # worst-flow delivery drop at a lighter load that counts as a dip
+# Runs where the VM, not the network, set the result: at the rate that set
+# it (4.8-7.2 Gbit/s in total) many iperf clients sent less than asked. The
+# measured ratio is an upper bound; counting only what was sent gives the
+# lower value in brackets (optimistic: less sent also means less load).
+VM_LIMITED = {
+    "AZ-13": "246 of 720 senders short at 1/1; network-only 1.47",
+    "AZ-14": "44 of 864 senders short at 1/1.75; network-only 1.63",
+    "AZ-15": "21 of 960 senders short at 1/2; network-only 1.65",
+}
 
 
 def tors_of(row):
@@ -118,7 +127,10 @@ def main():
             "real_mininet": round(result["real"], 2),
             "real_over_theory": round(result["real"] / th["ecmp_even_split_worst"], 2),
             "all_flows_pass_at": " ".join(divisor(d) for d in result["first_pass"]),
-            "status": status(result),
+            "status": (
+                f"upper bound: VM limit ({VM_LIMITED[preset]})" if preset in VM_LIMITED
+                else status(result)
+            ),
         })
     order = {prefix: i for i, (prefix, *_) in enumerate(FAMILIES)}
     rows.sort(key=lambda r: (order[r["preset"].split("-")[0]], r["tors"]))
@@ -141,9 +153,16 @@ def main():
         name = f"{label}: " if prefix_label else ""
         ax.plot(xs, [r["theory_even_split"] for r in family], color=color, lw=2,
                 label=f"{name}theory (even split)")
-        ax.plot(xs, [r["real_mininet"] for r in family], ls="none", marker=marker,
-                ms=8, color=color, mec="white", mew=1.5,
-                label=f"{name}real traffic (Mininet)")
+        clean = [r for r in family if r["preset"] not in VM_LIMITED]
+        ax.plot([r["tors"] for r in clean], [r["real_mininet"] for r in clean],
+                ls="none", marker=marker, ms=8, color=color, mec="white",
+                mew=1.5, label=f"{name}real traffic (Mininet)")
+        limited = [r for r in family if r["preset"] in VM_LIMITED]
+        if limited:  # hollow: upper bound, the VM could not send it all
+            ax.plot([r["tors"] for r in limited],
+                    [r["real_mininet"] for r in limited], ls="none",
+                    marker=marker, ms=8, mfc="white", mec=color, mew=1.5,
+                    label=f"{name}upper bound (VM limit)")
 
     for prefix, label, color, marker in FAMILIES:
         fig, ax = plt.subplots(figsize=(6.4, 4.2))

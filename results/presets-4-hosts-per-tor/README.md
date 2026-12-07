@@ -36,6 +36,11 @@ Labels on the points are real / theory. Made by
   crosses the busiest link, so it loses less than that link's load suggests.
   The stricter measure agrees better: every flow kept 95% delivery only at
   1/8-1/12 of full rate (RNG-11/12: 1/12 vs theory 11.0-11.25).
+- **AZ-11/12 are slightly inflated by the VM** (checked 2026-12-07): at the
+  test that set their result (4.3 and 5.3 Gbit/s in total) 4 of 864 and 13
+  of 1,056 iperf senders sent less than asked. Counting only what was sent:
+  AZ-11 2.31 -> 2.28, AZ-12 2.24 -> 2.13. Small; no conclusion changes.
+  Details in `../presets-2-hosts-per-tor/README.md`.
 - Failed iperf flows (RNG-07..12) happen almost only at the heaviest loads
   (1/4-1/5, 2-3x over capacity) and are ignored, as in the earlier runs.
 - RNG buffers are 50 packets (fixed in its builder); Clos runs used 1000.

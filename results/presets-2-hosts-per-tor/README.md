@@ -65,7 +65,8 @@ folder, but don't mix them in one chart without saying so.
 Rate search, worst of the same 3 matchings as theory: UDP iperf3, 16 streams
 per flow, 5 s, 95% delivery, per_switch_hash, buffer 1000 packets for fat
 tree/Azure (RNG builder: 50). Run 2026-12-07, one batch at a time with
-`--wait`. **All 45 runs completed and are valid**: no matching ever passed
+`--wait`. **All 45 runs completed and are valid** (AZ-13..15: upper bounds,
+see below): no matching ever passed
 at one rate and then failed at a lighter one.
 
 ![All three at 2 hosts per ToR](fig11-all-2hosts.png)
@@ -87,28 +88,40 @@ at one rate and then failed at a lighter one.
 | 180 | 360 | 7.53 (10.00) | 3.18 (3.00) | 1.43 (1.02) |
 | 216 | 432 | 7.27 (11.00) | 3.06 (3.00) | 1.46 (1.07) |
 | 264 | 528 | 8.23 (11.25) | 3.33 (3.00) | 1.46 (1.06) |
-| 360 | 720 | 10.68 (11.00) | 3.53 (3.00) | 1.60 (1.11) |
-| 432 | 864 | 10.87 (14.00) | 3.37 (3.00) | 1.95 (1.11) |
-| 480 | 960 | 11.29 (18.00) | 3.46 (3.00) | 2.12 (1.00) |
+| 360 | 720 | 10.68 (11.00) | 3.53 (3.00) | ≤ 1.60 (1.11) |
+| 432 | 864 | 10.87 (14.00) | 3.37 (3.00) | ≤ 1.95 (1.11) |
+| 480 | 960 | 11.29 (18.00) | 3.46 (3.00) | ≤ 2.12 (1.00) |
 
 ## What it shows
 
 - **Same ranking as 4 hosts per ToR, now up to 960 hosts:** Azure is best
-  (real 1.3-2.1), fat tree next (2.2-3.5), RNG worst (6.5-11.3). At the same
-  ToRs and hosts, RNG is about 2-3x worse than fat tree and 4-7x worse
-  than Azure.
+  (real 1.3-1.5; at most 1.6-2.1 at the three largest sizes), fat tree next
+  (2.2-3.5), RNG worst (6.5-11.3). At the same ToRs and hosts, RNG is
+  about 2-3x worse than fat tree and 4-7x worse than Azure.
 - **Fat tree: real matches theory** (0.93-1.18).
 - **RNG: real is at or below theory**, as at 4 hosts per ToR: close at small
   sizes (RNG-01/02: 1.13, 1.00; RNG-13: 0.97), 0.62-0.89 elsewhere. The
   stricter measure (every flow keeps 95%) passes at 1/8-1/20, nearer theory.
   RNG-15 (theory 18) measured 11.3.
-- **Azure: real is above theory, and the gap grows with size**: 0.98-1.06 up
-  to 36 ToRs, 1.2-1.4 up to 264, then 1.44, 1.75, 2.12 at 360/432/480 ToRs.
-  Not explained yet. Two possible reasons, neither measured: (1) theory is
-  ~1, so any unevenness of ECMP hashing with only 16 streams per flow shows
-  up directly; (2) at the passing rate Azure pushes the most total traffic
-  through the VM (AZ-15: ~3.9 Gbit/s vs fat tree ~2.4, RNG ~0.8), so the
-  emulator itself may lose a little. **Treat AZ-13..15 with care.**
+- **Azure: real is a bit above theory**, 0.98-1.06 up to 36 ToRs and
+  1.2-1.4 up to 264 ToRs. Likely reason: theory is ~1, so any unevenness of
+  ECMP hashing (16 streams per flow) shows up directly; fat tree shows a
+  little of the same. Not measured.
+- **AZ-13, AZ-14 and AZ-15 (360-480 ToRs, hollow points) hit the VM's
+  limit, not the network's.** At the test that set their result (4.8-7.2
+  Gbit/s in total), many iperf senders could not send what they were asked
+  (AZ-13: 246 of 720; AZ-14: 44 of 864; AZ-15: 21 of 960). Unsent traffic
+  counts as lost, so **1.60, 1.95 and 2.12 are upper bounds**. Counting
+  only what was actually sent gives 1.47, 1.63 and 1.65 (a bit optimistic:
+  less sent also means less load), so the true values lie in between. Up
+  to AZ-12 (5.3 Gbit/s) no sender fell short. So the "gap grows with size"
+  at the top is the VM, not Azure: network-only, Azure stays at 1.3-1.65.
+  Only Azure gets this high because it is tested at the highest rates; fat
+  tree and RNG are set at <= 3.8 Gbit/s (FAT-15: 1 short sender, no
+  effect). No conclusion changes (at 480 ToRs: Azure <= 2.12, fat tree
+  3.46, RNG 11.29). Not rerun; a clean value would need e.g.
+  `host_link_mbps: 5` (all Azure links scale with it, same theory, half the
+  traffic).
 - **Failed iperf flows** (flows that never started) only happen under heavy
   overload (RNG at 1/4-1/6; fat tree at 1/1.5-1/2), where those rates fail
   anyway, so they don't change any result. One exception: RNG-15 had 1 failed
