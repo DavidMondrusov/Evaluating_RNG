@@ -571,15 +571,22 @@ the Azure Clos with 96 ToRs from `static_results/topology-size-presets.json`,
 fails 5% and 10% of the switches of each with five failure seeds, and runs a
 load sweep with matching traffic with 12, 24, 48, 72 and 96 active ToRs. Each
 fabric is offered the traffic it can carry when nothing has failed: the full
-host rate divided by its oversubscription ratio from the even-split
-calculation in `results/presets-2-hosts-per-tor/theory/`. Run it and combine
-the seeds as above. `failure-seeds.csv` then has, for each fabric, failure
+host rate divided by 10 for the RNG, by 4 for the fat tree and by 2 for the
+Azure Clos. These are the smallest rate divisors at which every traffic
+matrix of the oversubscription rate search passed for these presets. Run it
+and combine the seeds as above. `failure-seeds.csv` then has, for each fabric, failure
 size and active fraction, the packet loss before the failure, after it, and
 the change.
 
 [extra_scripts/failure_presets_config.py](./extra_scripts/failure_presets_config.py)
-writes that config. To use other preset sizes, failure sizes, link failures,
-more seeds, another traffic pattern or the full host rate, run it with
+writes that config:
+
+```bash
+python3 extra_scripts/failure_presets_config.py --divisors RNG-07=10 FAT-07=4 AZ-07=2
+```
+
+To use other preset sizes, failure sizes, link failures, more seeds, another
+traffic pattern, other rate divisors or the full host rate, run it with
 different options:
 
 ```bash

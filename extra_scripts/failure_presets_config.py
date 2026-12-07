@@ -7,7 +7,8 @@ failure size and failure seed. Every run is a load sweep with a ``failure``
 block, so it measures packet loss at each active fraction before and after
 the failure (see "Failure modeling" in the README).
 
-    python3 extra_scripts/failure_presets_config.py
+    python3 extra_scripts/failure_presets_config.py \\
+        --divisors RNG-07=10 FAT-07=4 AZ-07=2
 
 writes ``experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
 the switches failed, five failure seeds, matching traffic. Run it and
@@ -17,11 +18,17 @@ combine the seeds with:
     sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
 
 Each fabric is offered the traffic it can carry when nothing has failed: every
-flow gets the full host rate divided by the fabric's oversubscription ratio
-from the even-split calculation in
+flow gets the full host rate divided by the preset's rate divisor. At the full
+host rate the RNG is overloaded several times over before any failure.
+
+``--divisors`` sets the rate divisor of a preset. 10, 4 and 2 are the smallest
+divisors at which every traffic matrix of the oversubscription rate search
+passed for the three presets with 96 ToRs. A preset that is not listed gets
+its oversubscription ratio from the even-split calculation in
 ``results/presets-2-hosts-per-tor/theory/topology-size-even-split.json``.
-At the full host rate the RNG is overloaded several times over before any
-failure. ``--full-rate`` offers the full host rate instead.
+That ratio can be too small: at it, the two Clos fabrics with 96 ToRs lose 8%
+of their traffic before any failure. Use the rate search to find a preset's
+divisor. ``--full-rate`` offers the full host rate instead.
 
 Other sizes and failures, for example a small trial:
 
@@ -100,6 +107,14 @@ def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
     return runs
 
 
+def _divisor(text):
+    """Parse one ``--divisors`` entry such as ``RNG-07=10``."""
+    name, separator, value = text.partition("=")
+    if not separator:
+        raise argparse.ArgumentTypeError(f"{text!r} is not written as ID=DIVISOR")
+    return name, float(value)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Write the config for the failure experiments on the size presets."
@@ -114,6 +129,10 @@ def main(argv=None):
                         help="number of failure seeds, counted from 1 (default: 5)")
     parser.add_argument("--traffic", default="Matching host pairs",
                         help="traffic pattern (default: Matching host pairs)")
+    parser.add_argument("--divisors", type=_divisor, nargs="+", default=[],
+                        metavar="ID=DIVISOR",
+                        help="rate divisor of a preset, for example RNG-07=10 "
+                        "(default: the preset's even-split oversubscription ratio)")
     parser.add_argument("--full-rate", action="store_true",
                         help="offer every flow the full host rate instead of "
                         "the rate the intact fabric can carry")
@@ -122,6 +141,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))["presets"]
+    divisors = dict(args.divisors)
+    unknown = sorted(set(divisors) - {preset["id"] for preset in presets})
+    if unknown:
+        parser.error(f"--divisors: no preset is named {', '.join(unknown)}")
+    if args.full_rate and divisors:
+        parser.error("--divisors cannot be used with --full-rate")
     ratios = None
     if not args.full_rate:
         even_split = json.loads(EVEN_SPLIT.read_text(encoding="utf-8"))["matchings"]
@@ -129,6 +154,7 @@ def main(argv=None):
             name: max(1.0, entry["ecmp_even_split_worst"])
             for name, entry in even_split.items()
         }
+        ratios.update(divisors)
     runs = build_runs(
         presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
         args.traffic,
