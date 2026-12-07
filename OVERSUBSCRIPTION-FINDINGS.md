@@ -370,8 +370,12 @@ What it shows:
   little below. Likely reason: ECMP hashes whole flows, so some collide on
   one link, while the calculation splits perfectly. Speculation; not measured.
 - **RNG points are not David's RNG presets.** They are the Figure 11 runs
-  (d=23, 1 host per ToR); the RNG presets have 4 hosts per ToR, so only
-  RNG-01..12 would fit the host limit below, and we did not run them.
+  (d=23, 1 host per ToR). The RNG presets (4 hosts per ToR, same ToRs and
+  hosts as Azure) were run later, RNG-01..12 (2026-12-06): real 6.0-8.6 vs
+  theory 6.0-11.25, so RNG stays about 3x worse than Azure at equal size.
+  Real/theory is 0.94-1.03 up to 36 ToRs and 0.65-0.82 above (below theory,
+  unlike the 1-host runs). Details and charts:
+  `results/presets-4-hosts-per-tor/`.
 - Failed flows appear only at overload (1/1.5-1/2 for Clos, 1/6-1/10 for RNG).
 
 **How big Mininet can go: about 1,000 hosts.** The limit is the number of

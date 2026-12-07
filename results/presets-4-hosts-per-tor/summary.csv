@@ -1,4 +1,16 @@
 preset,tors,hosts,hosts_per_tor,theory_even_split,real_mininet,real_over_theory,status,source
+RNG-01,12,48,4,6.0,6.2,1.03,valid (1 failed flow at 1/5),test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/01-rng-01-12tor-48hosts-psh-rate-search
+RNG-02,24,96,4,8.0,7.55,0.94,valid,test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/02-rng-02-24tor-96hosts-psh-rate-search
+RNG-03,36,144,4,8.0,7.91,0.99,valid,test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/03-rng-03-36tor-144hosts-psh-rate-search
+RNG-04,48,192,4,8.25,6.11,0.74,valid,test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/04-rng-04-48tor-192hosts-psh-rate-search
+RNG-05,60,240,4,7.25,5.97,0.82,valid,test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/05-rng-05-60tor-240hosts-psh-rate-search
+RNG-06,72,288,4,7.75,6.1,0.79,valid,test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/06-rng-06-72tor-288hosts-psh-rate-search
+RNG-07,96,384,4,8.5,6.98,0.82,valid (4 failed flows at 1/4),test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/07-rng-07-96tor-384hosts-psh-rate-search
+RNG-08,120,480,4,9.25,6.75,0.73,valid (6 failed flows at 1/4),test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/08-rng-08-120tor-480hosts-psh-rate-search
+RNG-09,144,576,4,10.75,6.94,0.65,valid (13 failed flows at 1/4),test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/09-rng-09-144tor-576hosts-psh-rate-search
+RNG-10,180,720,4,10.0,7.4,0.74,"valid (29 failed flows, only at overload 1/4-1/6)",test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/10-rng-10-180tor-720hosts-psh-rate-search
+RNG-11,216,864,4,11.0,8.0,0.73,"valid (92 failed flows, only at overload 1/4-1/5)",test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/11-rng-11-216tor-864hosts-psh-rate-search
+RNG-12,264,1056,4,11.25,8.63,0.77,"valid (121 failed flows, only at overload 1/4-1/6)",test-results/batch-20261206T213228249963Z-experiment-config.rng-presets-rate-search/12-rng-12-264tor-1056hosts-psh-rate-search
 FAT-01,12,48,4,2.0,2.37,1.19,valid,test-results/batch-20261204T202256117224Z-experiment-config.fattree-presets-rate-search/01-fat-01-12tor-r8-ecmp-rate-search
 FAT-02,24,96,4,3.0,3.17,1.06,valid,test-results/batch-20261204T202256117224Z-experiment-config.fattree-presets-rate-search/02-fat-02-24tor-r8-ecmp-rate-search
 FAT-03,36,216,6,3.0,3.24,1.08,valid,test-results/batch-20261204T202256117224Z-experiment-config.fattree-presets-rate-search/03-fat-03-36tor-r12-ecmp-rate-search

@@ -10,21 +10,54 @@ holds the newer 2-hosts-per-ToR presets; see `../presets-2-hosts-per-tor/`.)
 - **Theory** = even split, worst of 3 matchings
   (`theory/topology-size-even-split.json`).
 - **Real** = Mininet rate search, worst of the same 3 matchings
-  (UDP iperf3, 16 streams per flow, 5 s, 95% delivery, per_switch_hash ECMP).
+  (UDP iperf3, 16 streams per flow, 5 s, 95% delivery, per_switch_hash;
+  ECMP for Clos, Spraypoint with the preset's p and h for RNG).
   Lower is better; 1 = no oversubscription.
 
 ## Charts
 
+![All three at 4 hosts per ToR](fig11-all-4hosts.png)
+![RNG: theory vs real](fig11-rng.png)
 ![Fat tree: theory vs real](fig11-fattree.png)
 ![Azure: theory vs real](fig11-azure.png)
 
 Labels on the points are real / theory. Made by
 `extra_scripts/plot_topology_panels.py` (writes them here).
 
+## What it shows
+
+- **RNG is about 3x worse than Azure at the same size and same hosts**
+  (real 6-9 vs 2.2-2.9), and fat tree is close to Azure (2.4-3.5).
+- **Fat tree and Azure: real matches theory** (0.96-1.19).
+- **RNG: real is at or below theory.** Small sizes match (0.94-1.03 up to
+  36 ToRs); from 48 ToRs up real is 0.65-0.82 of theory. With 1 host per
+  ToR (Figure 11 runs) it was 0.84-1.09. Possible reason, not measured:
+  "real" uses the worst flow, and with 4 hosts per ToR each flow only partly
+  crosses the busiest link, so it loses less than that link's load suggests.
+  The stricter measure agrees better: every flow kept 95% delivery only at
+  1/8-1/12 of full rate (RNG-11/12: 1/12 vs theory 11.0-11.25).
+- Failed iperf flows (RNG-07..12) happen almost only at the heaviest loads
+  (1/4-1/5, 2-3x over capacity) and are ignored, as in the earlier runs.
+- RNG buffers are 50 packets (fixed in its builder); Clos runs used 1000.
+
+RNG run: `experiment-config.rng-presets-rate-search.json`.
+
 ## Mininet results
 
 | Preset | ToRs | Hosts | Hosts/ToR | Theory (even split) | Real (Mininet) | Real/Theory | Status |
 |---|---|---|---|---|---|---|---|
+| [RNG-01](mininet/RNG-01/) | 12 | 48 | 4 | 6.00 | 6.20 | 1.03 | valid (1 failed flow at 1/5) |
+| [RNG-02](mininet/RNG-02/) | 24 | 96 | 4 | 8.00 | 7.55 | 0.94 | valid |
+| [RNG-03](mininet/RNG-03/) | 36 | 144 | 4 | 8.00 | 7.91 | 0.99 | valid |
+| [RNG-04](mininet/RNG-04/) | 48 | 192 | 4 | 8.25 | 6.11 | 0.74 | valid |
+| [RNG-05](mininet/RNG-05/) | 60 | 240 | 4 | 7.25 | 5.97 | 0.82 | valid |
+| [RNG-06](mininet/RNG-06/) | 72 | 288 | 4 | 7.75 | 6.10 | 0.79 | valid |
+| [RNG-07](mininet/RNG-07/) | 96 | 384 | 4 | 8.50 | 6.98 | 0.82 | valid (4 failed flows at 1/4) |
+| [RNG-08](mininet/RNG-08/) | 120 | 480 | 4 | 9.25 | 6.75 | 0.73 | valid (6 failed flows at 1/4) |
+| [RNG-09](mininet/RNG-09/) | 144 | 576 | 4 | 10.75 | 6.94 | 0.65 | valid (13 failed flows at 1/4) |
+| [RNG-10](mininet/RNG-10/) | 180 | 720 | 4 | 10.00 | 7.40 | 0.74 | valid (29 failed flows, only at overload 1/4-1/6) |
+| [RNG-11](mininet/RNG-11/) | 216 | 864 | 4 | 11.00 | 8.00 | 0.73 | valid (92 failed flows, only at overload 1/4-1/5) |
+| [RNG-12](mininet/RNG-12/) | 264 | 1056 | 4 | 11.25 | 8.63 | 0.77 | valid (121 failed flows, only at overload 1/4-1/6) |
 | [FAT-01](mininet/FAT-01/) | 12 | 48 | 4 | 2.00 | 2.37 | 1.19 | valid |
 | [FAT-02](mininet/FAT-02/) | 24 | 96 | 4 | 3.00 | 3.17 | 1.06 | valid |
 | [FAT-03](mininet/FAT-03/) | 36 | 216 | 6 | 3.00 | 3.24 | 1.08 | valid |
@@ -52,9 +85,7 @@ Each `mininet/<preset>/` folder has `results.json`, `rate-search.csv`,
 
 ## Not here
 
-- **RNG-01..12 at 4 hosts per ToR**: theory only so far. Config ready:
-  `experiment-config.rng-presets-rate-search.json` (RNG-13+ is past the
-  ~1,000 host limit).
+- **RNG-13..20**: past the ~1,000 host limit at 4 hosts per ToR.
 - **AZ-13..15 (1,248+ hosts)**: ran but broken (past the ~1,000 host limit).
 - **FAT-08+**: not run (too many hosts).
 

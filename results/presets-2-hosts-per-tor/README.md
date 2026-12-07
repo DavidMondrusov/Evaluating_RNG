@@ -14,8 +14,17 @@ Largest: 480 ToRs / 960 hosts, just under the ~1,000 host limit.
   - `topology-size-even-split.json`: even-split theory, made with
     `extra_scripts/even_split_presets.py` (the same script reproduces the
     4-host theory file exactly).
-- `mininet/` (to do): one folder per preset once the Mininet rate search runs,
-  like `../presets-4-hosts-per-tor/mininet/`.
+- [`mininet/`](mininet/): one folder per preset (RNG-01..15, FAT-01..15,
+  AZ-01..15) with `rate-search.csv`, `results.json`, `status.log` and
+  `traffic-matrix.xml`. The full logs stay on the VM in `test-results/`:
+  `batch-20261207T001051328943Z-experiment-config.rng-2hosts-rate-search`,
+  `batch-20261207T034359434014Z-experiment-config.fattree-2hosts-rate-search`,
+  `batch-20261207T063050407304Z-experiment-config.azure-2hosts-rate-search`
+  (configs: `experiment-config.{rng,fattree,azure}-2hosts-rate-search.json`).
+- [`summary.csv`](summary.csv): one row per preset (theory, real,
+  real/theory, divisor where every flow passed per matching, validity).
+- Charts below. `summary.csv` and all charts are made by
+  `extra_scripts/report_presets_2hosts.py` from `mininet/` and `theory/`.
 
 ## Theory (even split, worst of 3 matchings)
 
@@ -51,7 +60,65 @@ the 4-hosts-per-ToR presets, where it exists.
 So 2-host and 4-host results are each a fair comparison *within* their
 folder, but don't mix them in one chart without saying so.
 
-## Mininet results
+## Mininet results (real traffic)
 
-Not run yet. Every preset fits the ~1,000 host limit (RNG-15/FAT-15/AZ-15 at
-960 hosts are borderline). Run with `--wait` so it never overlaps another run.
+Rate search, worst of the same 3 matchings as theory: UDP iperf3, 16 streams
+per flow, 5 s, 95% delivery, per_switch_hash, buffer 1000 packets for fat
+tree/Azure (RNG builder: 50). Run 2026-12-07, one batch at a time with
+`--wait`. **All 45 runs completed and are valid**: no matching ever passed
+at one rate and then failed at a lighter one.
+
+![All three at 2 hosts per ToR](fig11-all-2hosts.png)
+![RNG: theory vs real](fig11-rng.png)
+![Fat tree: theory vs real](fig11-fattree.png)
+![Azure: theory vs real](fig11-azure.png)
+
+| ToRs | Hosts | RNG real (theory) | Fat tree real (theory) | Azure real (theory) |
+|---|---|---|---|---|
+| 12 | 24 | 6.76 (6.00) | 2.18 (2.00) | 1.30 (1.33) |
+| 24 | 48 | 8.00 (8.00) | 2.80 (3.00) | 1.36 (1.33) |
+| 36 | 72 | 7.06 (8.00) | 3.06 (3.00) | 1.42 (1.33) |
+| 48 | 96 | 6.77 (8.25) | 3.16 (3.00) | 1.40 (1.17) |
+| 60 | 120 | 6.46 (7.25) | 3.10 (3.00) | 1.48 (1.20) |
+| 72 | 144 | 6.62 (7.75) | 3.29 (3.00) | 1.47 (1.22) |
+| 96 | 192 | 6.83 (8.50) | 3.14 (3.00) | 1.44 (1.08) |
+| 120 | 240 | 7.09 (9.25) | 3.13 (3.00) | 1.50 (1.13) |
+| 144 | 288 | 6.65 (10.75) | 3.22 (3.00) | 1.43 (1.11) |
+| 180 | 360 | 7.53 (10.00) | 3.18 (3.00) | 1.43 (1.02) |
+| 216 | 432 | 7.27 (11.00) | 3.06 (3.00) | 1.46 (1.07) |
+| 264 | 528 | 8.23 (11.25) | 3.33 (3.00) | 1.46 (1.06) |
+| 360 | 720 | 10.68 (11.00) | 3.53 (3.00) | 1.60 (1.11) |
+| 432 | 864 | 10.87 (14.00) | 3.37 (3.00) | 1.95 (1.11) |
+| 480 | 960 | 11.29 (18.00) | 3.46 (3.00) | 2.12 (1.00) |
+
+## What it shows
+
+- **Same ranking as 4 hosts per ToR, now up to 960 hosts:** Azure is best
+  (real 1.3-2.1), fat tree next (2.2-3.5), RNG worst (6.5-11.3). At the same
+  ToRs and hosts, RNG is about 2-3x worse than fat tree and 4-7x worse
+  than Azure.
+- **Fat tree: real matches theory** (0.93-1.18).
+- **RNG: real is at or below theory**, as at 4 hosts per ToR: close at small
+  sizes (RNG-01/02: 1.13, 1.00; RNG-13: 0.97), 0.62-0.89 elsewhere. The
+  stricter measure (every flow keeps 95%) passes at 1/8-1/20, nearer theory.
+  RNG-15 (theory 18) measured 11.3.
+- **Azure: real is above theory, and the gap grows with size**: 0.98-1.06 up
+  to 36 ToRs, 1.2-1.4 up to 264, then 1.44, 1.75, 2.12 at 360/432/480 ToRs.
+  Not explained yet. Two possible reasons, neither measured: (1) theory is
+  ~1, so any unevenness of ECMP hashing with only 16 streams per flow shows
+  up directly; (2) at the passing rate Azure pushes the most total traffic
+  through the VM (AZ-15: ~3.9 Gbit/s vs fat tree ~2.4, RNG ~0.8), so the
+  emulator itself may lose a little. **Treat AZ-13..15 with care.**
+- **Failed iperf flows** (flows that never started) only happen under heavy
+  overload (RNG at 1/4-1/6; fat tree at 1/1.5-1/2), where those rates fail
+  anyway, so they don't change any result. One exception: RNG-15 had 1 failed
+  flow at 1/10, in a matching that only passed at 1/16.
+
+## 2 vs 4 hosts per ToR (same ToR count)
+
+- **RNG:** similar (2 hosts 6.5-8.2 vs 4 hosts 6.0-8.6 up to 264 ToRs), as
+  expected since its theory is the same at 2 and 4.
+- **Azure:** about half (1.3-1.5 vs 2.2-2.9), as the theory predicts (half
+  the hosts on the same switches).
+- **Fat tree:** about the same (2.2-3.5 vs 2.4-3.5), but the 4-host presets
+  use radix/2 hosts per ToR, so this is not a like-for-like comparison.
