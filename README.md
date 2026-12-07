@@ -175,7 +175,9 @@ gets very little service. Both metrics are reported in the CSV and results.
 `matrix_repetitions` can be increased to report the mean, minimum, and maximum
 ratio across independent traffic matrices. The default is one repetition to
 keep Mininet runs practical; the paper used 100 matrices for its plotted
-statistics. Active fractions that round to the same number of leaves are
+statistics. `rate_divisor` offers every flow its full rate divided by that
+number; the default of 1 offers the full host-link rate, which overloads a
+fabric whose oversubscription ratio is above 1. Active fractions that round to the same number of leaves are
 measured only once, and the CSV reports the resulting actual fraction.
 Matching traffic requires an even number of leaves, so an odd active count is
 rounded down to the nearest even count.
@@ -508,9 +510,16 @@ so the packet loss in `rerouted` describes the rest of the network. Every
 other flow is the same as in `intact`, with the same rate, for every traffic
 pattern.
 
-A flow counts as failed when iperf3 reports no result for it. That can happen
-when link queues are saturated: iperf3 opens each UDP stream with one packet,
-and reports nothing for the flow if that packet or the reply to it is dropped.
+A flow counts as failed when iperf3 reports no result for it. It counts as
+sent at its offered rate and not delivered. There are two causes:
+
+* The failure cut the flow's source or destination off from the rest of the
+  network while its own switch still works. For example, a fat tree pod whose
+  aggregation switches all failed.
+* Link queues are saturated. iperf3 opens each UDP stream with one packet,
+  and reports nothing for the flow if that packet or the reply to it is
+  dropped. To avoid this, offer no more traffic than the intact fabric can
+  carry (`rate_divisor` of the load sweep).
 
 Restrictions:
 
@@ -552,21 +561,26 @@ It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
 that differ only in the failure seed, for one experiment, active fraction and
 measurement, and gives the seeds and the mean, lowest and highest packet
 loss, change in packet loss and share of failed flows across them. A
-measurement in which no flow is left is not counted. That happens in the Hub
-pattern when the failed switch is the hub.
+measurement in which no flow is left is not counted. That happens when every
+flow had an end on a failed switch: in the Hub pattern when the hub fails, or
+in a matching with two active ToRs when one of them fails.
 
 To compare the three fabrics at the same size, use
 `experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
-the Azure Clos with 96 ToRs and two hosts per ToR from
-`static_results/topology-size-presets.json`, fails 5% and 10% of the
-switches of each with five failure seeds, and runs a load sweep with matching
-traffic at active fractions 0.2 to 1.0. Run it and combine the seeds as
-above. `failure-seeds.csv` then has, for each fabric, failure size and active
-fraction, the packet loss before the failure, after it, and the change.
+the Azure Clos with 96 ToRs from `static_results/topology-size-presets.json`,
+fails 5% and 10% of the switches of each with five failure seeds, and runs a
+load sweep with matching traffic with 12, 24, 48, 72 and 96 active ToRs. Each
+fabric is offered the traffic it can carry when nothing has failed: the full
+host rate divided by its oversubscription ratio from the even-split
+calculation in `results/presets-2-hosts-per-tor/theory/`. Run it and combine
+the seeds as above. `failure-seeds.csv` then has, for each fabric, failure
+size and active fraction, the packet loss before the failure, after it, and
+the change.
 
 [extra_scripts/failure_presets_config.py](./extra_scripts/failure_presets_config.py)
 writes that config. To use other preset sizes, failure sizes, link failures,
-more seeds or another traffic pattern, run it with different options:
+more seeds, another traffic pattern or the full host rate, run it with
+different options:
 
 ```bash
 python3 extra_scripts/failure_presets_config.py --help

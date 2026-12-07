@@ -30,14 +30,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -74,14 +75,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -120,14 +122,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -166,14 +169,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -210,14 +214,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -256,14 +261,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -302,14 +308,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -346,14 +353,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -392,14 +400,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -438,14 +447,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -482,14 +492,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -528,14 +539,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -574,14 +586,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -618,14 +631,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -664,14 +678,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -710,14 +725,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -754,14 +770,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -800,14 +817,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -846,14 +864,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -890,14 +909,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -936,14 +956,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -982,14 +1003,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -1026,14 +1048,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -1072,14 +1095,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -1118,14 +1142,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -1162,14 +1187,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -1208,14 +1234,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
@@ -1254,14 +1281,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 8.5
         }
       ],
       "failure": {
@@ -1298,14 +1326,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0
         }
       ],
       "failure": {
@@ -1344,14 +1373,15 @@
           "name": "Load sweep",
           "duration_seconds": 5,
           "active_fractions": [
-            0.2,
-            0.4,
-            0.6,
-            0.8,
+            0.125,
+            0.25,
+            0.5,
+            0.75,
             1.0
           ],
           "matrix_repetitions": 1,
-          "streams_per_flow": 16
+          "streams_per_flow": 16,
+          "rate_divisor": 1.08
         }
       ],
       "failure": {
