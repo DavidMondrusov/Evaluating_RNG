@@ -38,7 +38,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -83,7 +83,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -130,7 +130,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -177,7 +177,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -222,7 +222,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -269,7 +269,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -316,7 +316,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -361,7 +361,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -408,7 +408,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -455,7 +455,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -500,7 +500,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -547,7 +547,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -594,7 +594,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -639,7 +639,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -686,7 +686,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -733,7 +733,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -778,7 +778,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -825,7 +825,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -872,7 +872,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -917,7 +917,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -964,7 +964,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -1011,7 +1011,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -1056,7 +1056,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -1103,7 +1103,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -1150,7 +1150,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -1195,7 +1195,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -1242,7 +1242,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
@@ -1289,7 +1289,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 8.5
+          "rate_divisor": 10.0
         }
       ],
       "failure": {
@@ -1334,7 +1334,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 3.0
+          "rate_divisor": 4.0
         }
       ],
       "failure": {
@@ -1381,7 +1381,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 1.08
+          "rate_divisor": 2.0
         }
       ],
       "failure": {
