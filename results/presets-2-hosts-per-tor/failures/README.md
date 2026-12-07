@@ -28,9 +28,24 @@ measurement and the columns of the CSV files.
 - `failure-seeds.csv`: mean, lowest and highest value over the five failure
   seeds, for each fabric, failure size, number of active ToRs and measurement
   (`intact` is before the failure, `rerouted` after it).
-- `runs/<run>/failure-summary.csv`: the values of each run.
-- The raw runs with the iperf3 logs are on the test VM only:
+- `runs/<run>/`: one folder per run, with
+  - `failure-summary.csv`: the values of that run,
+  - `results.json`: the full result. Its `failure` entry lists the failed
+    switches and links and the hosts on a failed switch,
+  - `intact/load-sweep.csv` and `rerouted/load-sweep.csv`: the load sweep's
+    own table before and after the failure,
+  - `status.log` and `traffic-matrix.xml`.
+- `failure-loss.png`: the chart below.
+- The iperf3 logs (`load-sweep.log.gz`) are on the test VM only, in
   `/home/rng/failure-aggregate-tests/code-4208fb2/test-results/batch-20261207T090456027562Z-experiment-config.failure-presets`.
+
+## Chart
+
+![Packet loss before and after a switch failure](failure-loss.png)
+
+Each thin line is one failure seed. The number in each panel is the mean
+packet loss after the failure with all 96 ToRs active. Made by
+`extra_scripts/plot_failure_loss.py` (writes it here).
 
 ## Packet loss before the failure
 
