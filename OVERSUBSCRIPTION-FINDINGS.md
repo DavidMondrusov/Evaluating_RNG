@@ -8,6 +8,11 @@ calculation both give a ratio about **3.2-4.9x worse** than the best-case LP (3.
 across every n, d, p and h we tried (Figure 11 below). The paper does not say this, and it never measures the ratio with real
 traffic.
 
+Compared with a fat tree, the answer depends on how the RNG is sized: the
+paper-style RNG is about 4x worse than the fat tree with plain ECMP, but an
+RNG built from exactly the fat tree's switches and cables matches it (2.7-3.3
+vs 2.8 in Mininet, small size).
+
 Lower ratio is better; 1 means every host can send at full rate at the same
 time. A ratio r means every host can send at least 1/r of its rate at once
 (paper §7.3, §9.1).
@@ -16,9 +21,9 @@ time. A ratio r means every host can send at least 1/r of its rate at once
 
 | Method | What it assumes | Where |
 |---|---|---|
-| Model 7.3 | best case: each flow fills its short paths perfectly (paper §7.3) | `experiments/oversubscription_model.py` |
-| Max-concurrent-flow LP | best case: an LP picks the ideal amount of traffic per Spraypoint path (paper §9.1) | `experiments/max_concurrent_flow.py` |
-| Real traffic (rate search) | what Mininet switches actually do: Spraypoint + ECMP (equal split) | `experiments/rate_search.py` |
+| Model 7.3 | best case: each flow fills its short paths perfectly (paper §7.3) | `experiments/oversub_tests/oversubscription_model.py` |
+| Max-concurrent-flow LP | best case: an LP picks the ideal amount of traffic per Spraypoint path (paper §9.1) | `experiments/oversub_tests/max_concurrent_flow.py` |
+| Real traffic (rate search) | what Mininet switches actually do: Spraypoint + ECMP (equal split) | `experiments/oversub_tests/rate_search.py` |
 
 The model and the LP are the paper's methods; the code is ours. Check: at the
 paper's default fabric (n=1000, d=64, p=4, h=2) our model gives 3.27 and the
@@ -135,7 +140,10 @@ n=500, d=23, p=4, h=2 (all in the model's regime). Mininet = rate search,
 worst of 3 matchings, 5 s tests, failed flows ignored, with the per-switch
 ECMP hash fix (`"per_switch_hash": true`, section 7 item 6). The values
 measured before the fix (5-20% higher) are in
-`docs/fig11-oversubscription-before.png`.
+`docs/fig11-oversubscription-before.png`. n=600 and n=650 were rerun on
+2026-12-05 after the start-gate fix (section 7 item 7): their first runs
+launched clients late, so flows did not fully overlap and the ratio came out
+too low (13.3 and 12.6). Reruns: `test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small/`.
 
 ![Figure 11, our version](docs/fig11-oversubscription.png)
 
@@ -144,11 +152,11 @@ measured before the fix (5-20% higher) are in
 | n (d=23) | 250 | 3.14 | 3.21 | 10.0 | 10.9 |
 | | 400 | 3.31 | 3.40 | 13.0 | 11.4 |
 | | 500 | 3.41 | 3.52 | 13.25 | 11.9 |
-| | 600 | 3.49 | 3.60 | 16.0 | 13.3 |
-| | 650 | 3.53 | 3.64 | 15.75 | 12.6 |
+| | 600 | 3.49 | 3.60 | 16.0 | 13.4 |
+| | 650 | 3.53 | 3.64 | 15.75 | 15.8 |
 | d (n=500) | 30 | 3.29 | 3.37 | 11.25 | 11.2 |
 | | 40 | 3.19 | 3.23 | 11.25 | 13.2 |
-| | 50 | 3.11 | (running) | 12.0 | 13.7 |
+| | 50 | 3.11 | 3.14 | 12.0 | 13.7 |
 | p (n=500) | 1 | 4.16 | 4.00 | 21.5 | 17.3 |
 | | 8 | 3.31 | 3.40 | 13.75 | 12.1 |
 | | 23 | 2.93 | 3.30 | 19.5 | 16.1 |
@@ -160,7 +168,7 @@ What it shows:
 
 - **The gap holds everywhere:** Mininet is 3.2x (h=1) to 4.9x (p=23) above
   the LP, the true best case for the same paths (3.4x to 5.5x above the model).
-- **The LP confirms the model** within about 4% at 10 of 12 points (n=500: LP
+- **The LP confirms the model** within about 4% at 11 of 13 points (n=500: LP
   3.52 worst of 3 matchings, all three 3.51-3.52, vs model 3.41). Two points
   differ more, both where the model is optimistic: p=23 (LP 3.30 vs 2.93,
   +12%) and h=1 (4.31 vs 3.97, +9%). The model's trends (better with more p,
@@ -173,10 +181,9 @@ What it shows:
 - **p goes the other way.** The model improves with more pointing (larger p);
   with even splitting p=23 is as bad as p=1. The best p for plain ECMP is
   4-8. With h the shape matches the model (flat after h=3), only higher.
-- **Failed flows** (iperf control timeouts, heavy load only, 0 from 1/16 on):
-  up to 7 of 500 at n=500, up to 32 of 650 at n=650. Counting failed flows
-  as lost traffic, n=600 and n=650 would be 17.6 and 18.4 instead of 13.3 and
-  12.6, so the plotted values are the favourable ones.
+- **Failed flows** (iperf control timeouts, heavy load only): up to 7 of 500
+  at n=500, 0 from 1/16 on. In the n=600 and n=650 reruns at most 4 per test,
+  only at 1/6-1/10 (overload); every matrix passes at 1/20 or 1/24.
 
 Plot: `~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py docs/fig11-oversubscription.png`
 (matplotlib is in its own venv, not the Mininet one).
@@ -233,6 +240,42 @@ The fat tree reaches its best case with plain ECMP; RNG stays 3.4x above
 its LP and about 4x above the fat tree. Config:
 `experiment-config.per-switch-hash.json`.
 
+**Same equipment as the fat tree (Mininet).** The comparison above is not
+matched: the fat tree has 88 switches, the RNG 500. So we also built RNGs
+from exactly the fat tree's equipment: 88 switches with 16 ports each, all
+links 10 Mbps, every switch a ToR (hosts + fabric links = 16). Same rate
+search, matching traffic, per-switch hash on. Fat tree row from the run
+above.
+
+| Topology (88 switches, 16 ports) | Hosts | LP (any path) | Even split (calc) | Mininet, plain ECMP | Matchings |
+|---|---|---|---|---|---|
+| Fat tree, radix 16, 48 ToRs | 384 | 2.5-3.0 | 3.0 | **2.8** | 2.80 / 2.55 / 2.51 |
+| RNG + Spraypoint, 4 hosts + 12 fabric links per switch | 352 | 2.8 | 3.0 | **2.7** | 2.70 / 2.55 / 2.46 |
+| RNG + Spraypoint, 5 hosts + 11 fabric links per switch | 440 | 2.9 | 4.6 | **3.3** | 3.26 / 3.18 / 3.21 |
+
+(RNG Mininet values: failed flows ignored, at most 3 of 352 and 27 of 440 at
+the fastest rates; the runner's own estimate is 2.67 and 3.36.)
+
+What it shows:
+
+- **With the same switches and cables, RNG matches the fat tree even with
+  plain ECMP:** 2.7 vs 2.8 with slightly fewer hosts, or 3.3 with 15% more
+  hosts. Total traffic carried at once (hosts / ratio) is about the same in
+  all three: 130-137 host rates.
+- **The 4x gap above comes from how the RNG is sized**, not from RNG
+  itself. In the paper-style RNG (one host per switch, fabric links of 10/d
+  Mbps so the ToR is 1:1) Spraypoint's first spray step already fills every
+  fabric link, so any uneven split overloads it. In the same-equipment RNG
+  each switch has 2-3x more fabric capacity than its hosts use, so the even
+  split has room.
+- Model 7.3 is out of its regime here (d/n above 0.1, d below its degree
+  bound), so we use the LP as the best case; the regime flag is in
+  results.json.
+- Small size only (Mininet limit). At this size Mininet is at or below the
+  even-split calculation.
+
+Config: `experiment-config.rng-equal-equipment.json`.
+
 **Other traffic patterns: our Figure 13 (calculation).** The paper's
 Figure 13 (section 9.3) compares RNG and the fat tree on clique, hub and
 matching traffic at active fraction f, with the LP (best split), and finds
@@ -274,6 +317,88 @@ What it shows:
 
 Scripts: `extra_scripts/even_split_patterns.py` (results in
 `~/rng-oversubscription/fig13-*-960.json`), plot `extra_scripts/plot_fig13.py`.
+
+**Figure 11 across topologies: even split vs real traffic (Mininet,
+2026-12-04/05).** Does the even-split calculation predict real traffic on
+every topology, not only RNG? Theory = even split, worst of 3 matchings,
+each topology with its own routing (fat tree and Azure: ECMP shortest path,
+from David's 4-hosts-per-ToR size presets, now in
+`results/presets-4-hosts-per-tor/theory/topology-size-even-split.json`;
+RNG: Spraypoint p=4 h=2). Real = rate search as above (16 streams per flow,
+5 s, 95% delivery, per-switch hash, worst of 3 matchings, failed flows
+ignored). Note "theory" here is the even split, **not** the paper's best
+case: the 3-5x gap to the LP above still holds; this checks that the even
+split explains real traffic.
+
+![Figure 11 across topologies](docs/fig11-topologies.png)
+![Figure 11 per topology](docs/fig11-per-topology.png)
+
+| Preset | ToRs | Hosts | Even split | Mininet | Mininet / even split |
+|---|---|---|---|---|---|
+| FAT-01 | 12 | 48 | 2.00 | 2.37 | 1.19 |
+| FAT-02 | 24 | 96 | 3.00 | 3.17 | 1.06 |
+| FAT-03 | 36 | 216 | 3.00 | 3.24 | 1.08 |
+| FAT-04 | 48 | 192 | 3.00 | 3.46 | 1.15 |
+| FAT-05 | 60 | 600 | 3.00 | 3.27 | 1.09 |
+| FAT-06 | 72 | 864 | 2.67 | 2.84 | 1.06 |
+| FAT-07 | 96 | 768 | 3.00 | 3.09 | 1.03 |
+| AZ-01 | 12 | 48 | 2.67 | 2.55 | 0.96 |
+| AZ-02 | 24 | 96 | 2.67 | 2.91 | 1.09 |
+| AZ-03 | 36 | 144 | 2.67 | 2.67 | 1.00 |
+| AZ-04 | 48 | 192 | 2.33 | 2.27 | 0.97 |
+| AZ-05 | 60 | 240 | 2.40 | 2.67 | 1.11 |
+| AZ-06 | 72 | 288 | 2.44 | 2.56 | 1.05 |
+| AZ-07 | 96 | 384 | 2.17 | 2.31 | 1.07 |
+| AZ-08 | 120 | 480 | 2.27 | 2.40 | 1.06 |
+| AZ-09 | 144 | 576 | 2.22 | 2.58 | 1.16 |
+| AZ-10 | 180 | 720 | 2.04 | 2.33 | 1.14 |
+| AZ-11 | 216 | 864 | 2.15 | 2.46 | 1.15 |
+| AZ-12 | 264 | 1056 | 2.12 | 2.24 | 1.06 |
+| RNG n=250 | 250 | 250 | 10.00 | 10.89 | 1.09 |
+| RNG n=400 | 400 | 400 | 13.00 | 11.42 | 0.88 |
+| RNG n=500 | 500 | 500 | 13.25 | 11.89 | 0.90 |
+| RNG n=600 | 600 | 600 | 16.00 | 13.42 | 0.84 |
+| RNG n=650 | 650 | 650 | 15.75 | 15.82 | 1.00 |
+
+What it shows:
+
+- **The even split predicts real traffic on all three topologies, within
+  about ±15%** (fat tree 1.03-1.19, Azure 0.96-1.16, RNG 0.84-1.09).
+- **RNG is about 5x worse than both Clos topologies** at every size we ran
+  (11-16 vs 2.2-3.5), and grows with size; fat tree and Azure stay flat.
+- **Fat tree and Azure are mostly a little above theory**, RNG mostly a
+  little below. Likely reason: ECMP hashes whole flows, so some collide on
+  one link, while the calculation splits perfectly. Speculation; not measured.
+- **RNG points are not David's RNG presets.** They are the Figure 11 runs
+  (d=23, 1 host per ToR); the RNG presets have 4 hosts per ToR, so only
+  RNG-01..12 would fit the host limit below, and we did not run them.
+- Failed flows appear only at overload (1/1.5-1/2 for Clos, 1/6-1/10 for RNG).
+
+**How big Mininet can go: about 1,000 hosts.** The limit is the number of
+hosts (each runs an iperf3 sender and receiver, 16 streams each), not ToRs or
+links: RNG d=50 at n=500 (~12,500 fabric links) runs fine, while Azure breaks
+at 312 ToRs because it has 1,248 hosts. On our 32-core VM:
+
+| Hosts | Run | Result |
+|---|---|---|
+| 1,056 | AZ-12 (264 ToRs) | valid, largest valid run |
+| 1,248 | AZ-13 (312 ToRs) | broken: passes 1/3.5, then fails lighter 1/5 and 1/6 (69%) |
+| 1,440 | AZ-14 (360 ToRs) | suspicious: 1.35x theory, others 0.96-1.16x |
+| 1,536 | AZ-15 (384 ToRs) | broken: 1/4 worse than 1/3.5 |
+
+A valid run never gets worse when the load gets lighter; when it does, the
+host CPU, not the network, is the bottleneck. FAT-09 (1,728 hosts) was not
+rerun. In ToRs: RNG (1 host/ToR) about 1,000 (estimate: tested to 650),
+Azure (4/ToR) about 260, fat tree (radix/2 per ToR) depends on the radix.
+
+Data: fat tree `test-results/batch-20261204T202256117224Z-experiment-config.fattree-presets-rate-search/`,
+Azure `test-results/batch-20261204T205606379489Z-experiment-config.azure-presets-rate-search/`,
+AZ-09..11 `test-results/batch-20261205T000249596686Z-experiment-config.limit-test-rate-search/`
+(its AZ-12+ and FAT-06/07/09 runs started late, section 7 item 7, not used),
+AZ-12..15, FAT-06, FAT-07 `test-results/batch-20261205T045232250598Z-experiment-config.limit-test-gate-rerun/`
+(AZ-15 stopped halfway when the disk filled), FAT-05 and RNG n=600/650
+`test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small/`.
+Plots: `extra_scripts/plot_topology_sizes.py`, `extra_scripts/plot_topology_panels.py`.
 
 ## 3. Why even splitting is so much worse
 
@@ -343,11 +468,25 @@ it."*
 
 ## 6. Limits
 
-- Mininet runs cover n=210 to n=650 (machine limit). The n=1000 numbers are
+- **Traffic is the paper's kind, with two differences.** The paper uses
+  random matchings because the worst-case traffic is a matching (§7.3,
+  §9.1, Appendix G, citing Namyar et al. [37]). Two differences from the paper:
+  - *Fewer matchings.* The paper keeps the worst of 100. We use 3 in
+    Mininet and 1-3 in the LP, for time, so our worst case could be
+    slightly optimistic. The paper notes the spread is narrow, and ours is
+    too (n=500 p4h2: 10.0-11.9 in Mininet, LP 3.51-3.52).
+  - *Pairs instead of a one-way matching.* The paper's matching is
+    unidirectional: each ToR sends to one ToR and receives from a possibly
+    different one (A->B, B->C, C->A). We use pairs (A<->B), the runner's
+    "Matching host pairs" and the LP's `traffic: pairs`. Each ToR still sends
+    and receives once at full rate, so the load is the same kind. The LP
+    also supports the paper's version (`traffic: permutation`).
+- Mininet runs cover n=210 to n=650 for RNG and up to 1,056 hosts overall
+  (machine limit: about 1,000 hosts, section 2). The n=1000 numbers are
   calculations, not runs. The LP was solved only at n=210 and n=250 (n=500
   needs over 15 min per matching).
-  Update: the overnight LP covers 12 of the 13 Figure 11 points (1 matching
-  each, 3 at the default point); d=50 was still unsolved after 14 h (d=40 took 9 h).
+  Update: the overnight LP covers all 13 Figure 11 points (1 matching
+  each, 3 at the default point); d=50 took 25 h (d=40 took 9 h).
 - Real traffic is open-loop UDP (iperf3) at fixed rates. We did not test an
   adaptive sender.
 - Link speeds are scaled down about 10,000x but Mininet keeps its default
@@ -414,8 +553,17 @@ it."*
    because OpenFlow 1.3/1.4 accept the setting but silently drop it. The
    Spraypoint library is unchanged; its own OpenFlow 1.3 loader (`ovs.py`,
    not used by the runner) would still be polarized.
+7. **Clients started late on big runs.** Each iperf client was given a
+   start time of now + 1 s + 10 ms per flow. Launching ~600+ clients with 16
+   streams each took longer than that on our 32-core VM, so late clients
+   started 1.5-3.3 s after the rest and the 5 s flows did not fully overlap.
+   This made the ratio look better than it is (n=650: 12.6 late, 15.8 fixed).
+   Fix (`experiments/iperf.py`, `StartGate`): every client and ping first
+   waits on a FIFO, and the runner opens it once all of them have been
+   launched, so they all start together. Affected and rerun: n=600, n=650
+   and the fat-tree preset FAT-05; smaller runs were on time.
 
-The final runs had 0 failed flows.
+The final runs had 0 failed flows below overload.
 
 ## 8. Reproduce
 
@@ -431,6 +579,14 @@ sudo /home/rng/mininet-env/bin/python run_experiment.py \
 # Same graph, paper's parameters p=4 h=2 and p=4 h=3 (needs root, ~20 min)
 sudo /home/rng/mininet-env/bin/python run_experiment.py \
   --config experiment-config.rng-rate-search-params.json
+
+# Figure 11 across topologies: fat tree and Azure presets (needs root)
+sudo /home/rng/mininet-env/bin/python run_experiment.py \
+  --config experiment-config.fattree-presets-rate-search.json
+sudo /home/rng/mininet-env/bin/python run_experiment.py \
+  --config experiment-config.azure-presets-rate-search.json
+~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_topology_sizes.py
+~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_topology_panels.py
 
 # Recompute a rate search from its log (no root)
 python3 extra_scripts/reanalyze_rate_search.py test-results/<batch>/<run>/
@@ -457,4 +613,13 @@ Results used here:
 - Figure 11 (before the fix) d panel: `test-results/batch-20261130T020315630016Z-experiment-config.fig11-d/`
 - Fat tree before the fix (polarized): `test-results/batch-20261130T180013021383Z-experiment-config.fattree-rate-search/`
 - Fat tree and RNG n=500 with per-switch hash: `test-results/batch-20261130T200059443040Z-experiment-config.per-switch-hash/`
+- Figure 11 across topologies and the host limit (section 2): fat tree `test-results/batch-20261204T202256117224Z-experiment-config.fattree-presets-rate-search/`, Azure `test-results/batch-20261204T205606379489Z-experiment-config.azure-presets-rate-search/`, limit test `test-results/batch-20261205T000249596686Z-experiment-config.limit-test-rate-search/` and its rerun with the start gate `test-results/batch-20261205T045232250598Z-experiment-config.limit-test-gate-rerun/`, late-start reruns (RNG n=600/650, FAT-05) `test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small/`
+
+Three folders listed above were deleted on 2026-12-05 when the disk filled
+(`...011559...duration-5min`, `...180013...fattree-rate-search`,
+`...203551...fig11-per-switch-hash`). Their values are kept in this document
+and in `extra_scripts/plot_fig11.py`; the configs are still in the repo.
+Logs are now gzipped at the end of each run (`rate-search.log.gz`, about 10x
+smaller); `reanalyze_rate_search.py` reads both forms.
+- RNG with the fat tree's equipment (88 switches): `test-results/batch-20261201T021643404347Z-experiment-config.rng-equal-equipment/`
 - Figure 11, all 13 points with per-switch hash (the plotted values): `test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash/`

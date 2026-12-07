@@ -26,7 +26,7 @@ from pathlib import Path
 
 from traffic import _support
 
-from . import iperf, load_sweep
+from .. import iperf, load_sweep
 
 DEFAULT_PARAMETERS = {
     "duration_seconds": 5,
@@ -309,6 +309,7 @@ def run(
                     + ("PASS" if row["passed"] else "fail")
                 )
 
+    log_path = iperf.compress_log(log_path)
     result = summarize(rows, divisors)
     return {
         "rate_divisors": divisors,

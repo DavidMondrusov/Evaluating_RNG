@@ -25,8 +25,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from experiments import max_concurrent_flow as mcf  # noqa: E402
-from experiments import oversubscription_model as model  # noqa: E402
+from experiments.oversub_tests import max_concurrent_flow as mcf  # noqa: E402
+from experiments.oversub_tests import oversubscription_model as model  # noqa: E402
 from topologies import rng  # noqa: E402
 
 

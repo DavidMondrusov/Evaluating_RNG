@@ -1,0 +1,1265 @@
+{
+  "metric": "maximum link utilization under equal-split routing over three matching seeds; each topology uses its own routing (RNG: Spraypoint, Clos fat-tree and Azure Clos: ECMP shortest path)",
+  "matchings": {
+    "RNG-01": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 12,
+        "d": 3,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 6.666666666666667,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        5.999999999999999,
+        4.999999999999999,
+        4.999999999999999
+      ],
+      "ecmp_even_split_worst": 5.999999999999999,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1
+        }
+      }
+    },
+    "RNG-02": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 24,
+        "d": 4,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 5.0,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        7.0,
+        8.0,
+        6.0
+      ],
+      "ecmp_even_split_worst": 8.0,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1
+        }
+      }
+    },
+    "RNG-03": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 36,
+        "d": 6,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 3.3333333333333335,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        6.999999999999998,
+        8.0,
+        7.499999999999998
+      ],
+      "ecmp_even_split_worst": 8.0,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-04": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 48,
+        "d": 8,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 2.5,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        7.75,
+        8.25,
+        6.25
+      ],
+      "ecmp_even_split_worst": 8.25,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-05": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 60,
+        "d": 10,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 2.0,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        7.25,
+        6.75,
+        7.0
+      ],
+      "ecmp_even_split_worst": 7.25,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-06": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 72,
+        "d": 12,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 1.6666666666666667,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        7.499999999999998,
+        7.75,
+        7.749999999999998
+      ],
+      "ecmp_even_split_worst": 7.75,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-07": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 96,
+        "d": 14,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 1.4285714285714286,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        7.4999999999999964,
+        8.5,
+        7.499999999999999
+      ],
+      "ecmp_even_split_worst": 8.5,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-08": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 120,
+        "d": 16,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 1.25,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        8.5,
+        9.25,
+        7.25
+      ],
+      "ecmp_even_split_worst": 9.25,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-09": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 144,
+        "d": 20,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 1.0,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        8.5,
+        9.249999999999998,
+        10.75
+      ],
+      "ecmp_even_split_worst": 10.75,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-10": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 180,
+        "d": 21,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 0.9523809523809523,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        8.500000000000002,
+        9.999999999999998,
+        9.25
+      ],
+      "ecmp_even_split_worst": 9.999999999999998,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-11": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 216,
+        "d": 21,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 0.9523809523809523,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        8.5,
+        10.999999999999998,
+        8.75
+      ],
+      "ecmp_even_split_worst": 10.999999999999998,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-12": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 264,
+        "d": 22,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 0.9090909090909091,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        9.5,
+        10.500000000000002,
+        11.250000000000002
+      ],
+      "ecmp_even_split_worst": 11.250000000000002,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-13": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 360,
+        "d": 22,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 0.9090909090909091,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        10.250000000000002,
+        11.000000000000002,
+        10.0
+      ],
+      "ecmp_even_split_worst": 11.000000000000002,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-14": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 432,
+        "d": 23,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 0.8695652173913043,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        11.499999999999998,
+        13.999999999999996,
+        11.499999999999998
+      ],
+      "ecmp_even_split_worst": 13.999999999999996,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "RNG-15": {
+      "topology": "RNG random graph",
+      "parameters": {
+        "n": 480,
+        "d": 23,
+        "hosts_per_switch": 2,
+        "host_link_mbps": 10,
+        "fabric_link_mbps": 0.8695652173913043,
+        "seed": 1
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        13.249999999999998,
+        18.0,
+        12.5
+      ],
+      "ecmp_even_split_worst": 18.0,
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2
+        }
+      }
+    },
+    "FAT-01": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 12,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        2.0,
+        2.0
+      ],
+      "ecmp_even_split_worst": 2.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-02": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 24,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        2.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-03": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 36,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-04": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 48,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-05": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 60,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-06": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 72,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-07": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 96,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-08": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 120,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-09": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 144,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-10": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 180,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-11": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 216,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-12": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 264,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-13": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 360,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-14": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 432,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "FAT-15": {
+      "topology": "Clos fat-tree",
+      "parameters": {
+        "tors": 480,
+        "hosts_per_tor": 2,
+        "tors_per_pod": 6,
+        "aggregation_radix": 128,
+        "spine_radix": 256,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ecmp_even_split_worst": 3.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-01": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 2,
+        "tors_per_pod": 3,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 3,
+        "inter_podset_links": 2,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.3333333333333333,
+        1.3333333333333333
+      ],
+      "ecmp_even_split_worst": 1.3333333333333333,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-02": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 3,
+        "tors_per_pod": 4,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 4,
+        "inter_podset_links": 3,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.333333333333333
+      ],
+      "ecmp_even_split_worst": 1.333333333333333,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-03": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 3,
+        "tors_per_pod": 6,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 6,
+        "inter_podset_links": 3,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.333333333333333,
+        1.333333333333333
+      ],
+      "ecmp_even_split_worst": 1.333333333333333,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-04": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 4,
+        "tors_per_pod": 6,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 6,
+        "inter_podset_links": 4,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.1666666666666667
+      ],
+      "ecmp_even_split_worst": 1.1666666666666667,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-05": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 5,
+        "tors_per_pod": 6,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 6,
+        "inter_podset_links": 5,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.1999999999999997
+      ],
+      "ecmp_even_split_worst": 1.1999999999999997,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-06": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 6,
+        "tors_per_pod": 6,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 6,
+        "inter_podset_links": 6,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0000000000000002,
+        1.111111111111111,
+        1.2222222222222219
+      ],
+      "ecmp_even_split_worst": 1.2222222222222219,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-07": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 6,
+        "tors_per_pod": 8,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 8,
+        "inter_podset_links": 6,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.0833333333333333
+      ],
+      "ecmp_even_split_worst": 1.0833333333333333,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-08": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 6,
+        "tors_per_pod": 10,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 10,
+        "inter_podset_links": 6,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0666666666666669,
+        1.1333333333333335
+      ],
+      "ecmp_even_split_worst": 1.1333333333333335,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-09": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 8,
+        "tors_per_pod": 9,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 9,
+        "inter_podset_links": 8,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0000000000000002,
+        1.1111111111111118,
+        1.0000000000000002
+      ],
+      "ecmp_even_split_worst": 1.1111111111111118,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-10": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 9,
+        "tors_per_pod": 10,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 10,
+        "inter_podset_links": 9,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.0222222222222217
+      ],
+      "ecmp_even_split_worst": 1.0222222222222217,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-11": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 9,
+        "tors_per_pod": 12,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 12,
+        "inter_podset_links": 9,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.074074074074074
+      ],
+      "ecmp_even_split_worst": 1.074074074074074,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-12": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 11,
+        "tors_per_pod": 12,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 12,
+        "inter_podset_links": 11,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0000000000000004,
+        1.0,
+        1.0606060606060612
+      ],
+      "ecmp_even_split_worst": 1.0606060606060612,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-13": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 12,
+        "tors_per_pod": 15,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 15,
+        "inter_podset_links": 12,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0666666666666644,
+        1.0,
+        1.1111111111111087
+      ],
+      "ecmp_even_split_worst": 1.1111111111111087,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-14": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 12,
+        "tors_per_pod": 18,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 18,
+        "inter_podset_links": 12,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.1111111111111138,
+        1.0000000000000002,
+        1.0000000000000016
+      ],
+      "ecmp_even_split_worst": 1.1111111111111138,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    },
+    "AZ-15": {
+      "topology": "Azure Clos",
+      "parameters": {
+        "podsets": 2,
+        "pods_per_podset": 15,
+        "tors_per_pod": 16,
+        "servers_per_tor": 2,
+        "tier1_per_pod": 2,
+        "spines_per_podset": 16,
+        "inter_podset_links": 15,
+        "host_link_mbps": 10
+      },
+      "traffic": "uniform random ToR pair matching",
+      "matching_seeds": [
+        1,
+        2,
+        3
+      ],
+      "ecmp_even_split": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ecmp_even_split_worst": 1.0,
+      "routing": {
+        "name": "ECMP shortest path"
+      }
+    }
+  }
+}

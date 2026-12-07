@@ -1,0 +1,41 @@
+<traffic-matrix type="single">
+  <time seq="0">
+    <property name="volume_unit" type="string">Mbps</property>
+    <origin id="tor5" id.type="string">
+      <destination id="tor9" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor9" id.type="string">
+      <destination id="tor5" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor1" id.type="string">
+      <destination id="tor6" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor6" id.type="string">
+      <destination id="tor1" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor3" id.type="string">
+      <destination id="tor4" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor4" id.type="string">
+      <destination id="tor3" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor12" id.type="string">
+      <destination id="tor8" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor8" id.type="string">
+      <destination id="tor12" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor2" id.type="string">
+      <destination id="tor10" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor10" id.type="string">
+      <destination id="tor2" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor7" id.type="string">
+      <destination id="tor11" id.type="string">1.0</destination>
+    </origin>
+    <origin id="tor11" id.type="string">
+      <destination id="tor7" id.type="string">1.0</destination>
+    </origin>
+  </time>
+</traffic-matrix>
