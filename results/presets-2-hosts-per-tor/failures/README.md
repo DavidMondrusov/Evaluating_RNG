@@ -75,6 +75,37 @@ points: mean over the five failure seeds (lowest to highest).
 | FAT-07 | +0.00 (-0.00 to +0.00) | +0.14 (-0.00 to +0.67) | +3.54 (-0.00 to +17.69) | +5.36 (+0.03 to +23.52) | +9.52 (-0.05 to +31.18) |
 | AZ-07 | +0.00 (-0.00 to +0.00) | -0.00 (-0.00 to +0.00) | +0.00 (-0.01 to +0.02) | -0.01 (-0.03 to +0.02) | +1.55 (+0.01 to +3.30) |
 
+## Traffic not delivered, with the flows of failed ToRs counted
+
+The packet loss above covers only the flows that are still measured after
+the failure. Here the flows from or to a host on a failed ToR count as
+traffic that did not arrive. The values are in percent of the traffic sent
+before the failure, with all 96 ToRs active: mean over the five failure
+seeds (lowest to highest).
+
+| Fabric | Switches failed | Not delivered | Flows of failed ToRs | Not delivered by the fabric |
+|---|---|---|---|---|
+| RNG-07 | 5% | 10.11 (8.45 to 10.63) | 10.00 (8.33 to 10.42) | 0.11 (0.03 to 0.21) |
+| FAT-07 | 5% | 21.64 (14.54 to 44.22) | 10.42 (6.25 to 14.58) | 11.22 (-0.04 to 37.97) |
+| AZ-07 | 5% | 10.42 (6.80 to 13.11) | 9.58 (4.17 to 12.50) | 0.83 (-0.02 to 2.63) |
+| RNG-07 | 10% | 20.57 (19.04 to 20.99) | 20.42 (18.75 to 20.83) | 0.16 (0.09 to 0.29) |
+| FAT-07 | 10% | 28.96 (21.00 to 44.23) | 21.25 (18.75 to 25.00) | 7.71 (-0.06 to 25.48) |
+| AZ-07 | 10% | 22.49 (19.22 to 25.94) | 21.25 (16.67 to 25.00) | 1.24 (-0.02 to 2.75) |
+
+- The three values are the columns `undelivered_percent`,
+  `lost_host_flow_percent` and `undelivered_in_fabric_percent` of
+  `failure-seeds.csv`, which has them for every number of active ToRs. The
+  third is the first minus the second.
+- Each failed ToR removes four of the 192 flows: its two hosts each send one
+  flow and receive one. Five failed ToRs of 96 therefore remove about 10% of
+  the flows.
+- The three fabrics lose a similar share of flows this way, because a
+  similar number of their ToRs failed: 5 or 10 in the RNG, 3 to 7 or 9 to 12
+  in the fat tree and the Azure Clos.
+- The last column is lower than the packet loss after the failure, because
+  it is in percent of the traffic sent before the failure. For
+  `08-fat-07-96tor-switch-5pct-seed2` it is 37.97% against 39.58%.
+
 ## Each run with all 96 ToRs active
 
 Every RNG switch is a ToR. In the fat tree and the Azure Clos a failed
