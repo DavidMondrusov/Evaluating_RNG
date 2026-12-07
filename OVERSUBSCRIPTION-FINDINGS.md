@@ -145,7 +145,7 @@ measured before the fix (5-20% higher) are in
 launched clients late, so flows did not fully overlap and the ratio came out
 too low (13.3 and 12.6). Reruns: `test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small/`.
 
-![Figure 11, our version](docs/fig11-oversubscription.png)
+![Figure 11, our version](docs/rng-oversubscription/fig11-rng-oversubscription.png)
 
 | Panel | Value | Model 7.3 | LP | Even split (calc) | Mininet |
 |---|---|---|---|---|---|
@@ -185,8 +185,9 @@ What it shows:
   at n=500, 0 from 1/16 on. In the n=600 and n=650 reruns at most 4 per test,
   only at 1/6-1/10 (overload); every matrix passes at 1/20 or 1/24.
 
-Plot: `~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py docs/fig11-oversubscription.png`
+Plot: `~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py docs/rng-oversubscription/fig11-rng-oversubscription.png`
 (matplotlib is in its own venv, not the Mininet one).
+Without our even-split line (paper model, LP and Mininet only): add `--no-even-split`, written to `docs/rng-oversubscription/fig11-rng-oversubscription-no-even-split.png`.
 
 **Comparison with Clos topologies (calculation).** Same even-split
 calculation, same random ToR matchings, but each topology with its own
