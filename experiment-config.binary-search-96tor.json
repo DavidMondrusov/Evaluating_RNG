@@ -1,0 +1,553 @@
+{
+  "runs": [
+    {
+      "name": "rng-07-graph1-matching",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph2-matching",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 2
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph3-matching",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 3
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "fat-07-matching",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-07-matching",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph1-hub",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph2-hub",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 2
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph3-hub",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 3
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "fat-07-hub",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-07-hub",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph1-clique",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 0.25,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph2-clique",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 2
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 0.25,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-graph3-clique",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 3
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 0.25,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "fat-07-clique",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 0.25,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "az-07-clique",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription binary search",
+          "duration_seconds": 5,
+          "active_fraction": 0.25,
+          "matrix_repetitions": 1,
+          "delivery_threshold": 0.95,
+          "tolerance": 0.05,
+          "streams_per_flow": 16
+        }
+      ]
+    }
+  ]
+}
