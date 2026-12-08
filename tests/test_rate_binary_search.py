@@ -228,8 +228,12 @@ class RunnerConfigTests(unittest.TestCase):
             Path(__file__).resolve().parent.parent
             / "experiment-config.binary-search-baseline.json"
         )
-        self.assertEqual(len(runs), 15)
-        self.assertEqual(len({run["name"] for run in runs}), 15)
+        self.assertEqual(len(runs), 16)
+        self.assertEqual(len({run["name"] for run in runs}), 16)
+        # Every run has the same queue length, except the last one, which
+        # repeats the first with the RNG builder's default.
+        queues = [run["topology"]["parameters"]["buffer_packets"] for run in runs]
+        self.assertEqual(queues, [1000] * 15 + [50])
         for run in runs:
             experiment = run["experiments"][0]
             self.assertEqual(experiment["name"], "Oversubscription binary search")
