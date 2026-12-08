@@ -33,10 +33,15 @@ its rate at the same time.
 - `runs/<run>/rate-binary-search.csv`: every measurement of the search, in
   the order it was made.
 - `runs/<run>/status.log` and `traffic-matrix.xml`.
+- `passing-divisors.png`: the chart below.
 - The iperf3 logs (`rate-binary-search.log.gz`) are on the test VM only, in
   `/home/rng/rate-binary-search-tests/code-7bd325a/test-results/batch-20261208T020429626636Z-experiment-config.binary-search-baseline`.
 
 ## Passing divisors
+
+![Passing rate divisors](passing-divisors.png)
+
+Made by `extra_scripts/plot_binary_search.py` (writes it here).
 
 The limit of each fabric lies between the largest failing divisor (in
 brackets) and the passing divisor.

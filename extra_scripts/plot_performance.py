@@ -1,14 +1,17 @@
 """Charts of the performance test: one panel per traffic pattern and fabric.
 
 Reads ``runs/<run>/results.json`` of every run in a performance results
-folder and writes two charts into that folder:
+folder and writes three charts into that folder:
 
 - ``performance-ratio.png``: the measured oversubscription ratio of the worst
   pair of ToRs against the share of active ToRs,
-- ``performance-loss.png``: the packet loss over all traffic.
+- ``performance-loss.png``: the packet loss over all traffic,
+- ``performance-levels.png``: both values with all ToRs active against the
+  load level, one line per fabric.
 
-Each line is one load level: the rate a fabric is offered, as a multiple of
-the rate of its passing divisor. The first load sweep of a run is level 1.
+A load level is the rate a fabric is offered, as a multiple of the rate of
+its passing divisor. The first load sweep of a run is level 1. In the first
+two charts each line is one load level.
 
     ~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_performance.py
 
@@ -33,6 +36,11 @@ TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 # One hue from light to dark: a higher load level is darker.
 SHADES = ["#a9cdf5", "#5fa3ea", "#1f6fd0", "#0d3f80"]
 FABRICS = {"rng": "RNG", "fat": "Fat tree", "az": "Azure Clos"}
+FABRIC_COLORS = {
+    "rng": ("RNG", "#257de0"),
+    "fat": ("Fat tree", "#f47230"),
+    "az": ("Azure Clos", "#00b894"),
+}
 PATTERNS = {"matching": "Matching", "hub": "Hub", "clique": "Clique"}
 RUN_NAME = re.compile(r"\d+-(rng|fat|az)-\d+-(matching|hub|clique)")
 CHARTS = (
@@ -61,6 +69,64 @@ def read_runs(folder):
     return runs
 
 
+def plot_levels(runs, out):
+    """Compare the fabrics at each load level, with all ToRs active."""
+    fig, axes = plt.subplots(
+        len(CHARTS), len(PATTERNS), figsize=(12, 7.5), sharex=True,
+        sharey="row", squeeze=False,
+    )
+    handles = {}
+    for row, (_, key, label) in enumerate(CHARTS):
+        for col, (pattern, pattern_title) in enumerate(PATTERNS.items()):
+            ax = axes[row][col]
+            if key == "oversubscription_ratio":
+                (line,) = ax.plot(
+                    [1, 3], [1, 3], color=MUTED, lw=1, ls="--", zorder=1
+                )
+                handles["The level that was set"] = line
+            tors = None
+            for fabric, (name, color) in FABRIC_COLORS.items():
+                points = []
+                for level, tors, measurements in runs.get((pattern, fabric), []):
+                    full = [m for m in measurements if m["active_fraction"] == 1]
+                    if full and full[0][key] is not None:
+                        points.append((level, full[0][key]))
+                if points:
+                    (line,) = ax.plot(
+                        *zip(*points), color=color, lw=2, marker="o", ms=7,
+                        mec="white", mew=1.5,
+                    )
+                    handles[name] = line
+            if row == 0:
+                ax.set_title(f"{pattern_title} ({tors} ToRs)", fontsize=10)
+            ax.set_xticks([1, 1.5, 2, 3])
+            ax.set_xticklabels(["1", "1.5", "2", "3"])
+            ax.set_xlim(0.85, 3.15)
+            ax.grid(axis="y", color=GRID, lw=0.8)
+            ax.set_axisbelow(True)
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+        axes[row][0].set_ylabel(label, fontsize=9)
+    for ax in axes[-1]:
+        ax.set_xlabel("Load level")
+    order = [name for name, _ in FABRIC_COLORS.values()] + ["The level that was set"]
+    fig.legend(
+        [handles[name] for name in order if name in handles],
+        [name for name in order if name in handles],
+        loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.935),
+    )
+    fig.suptitle(
+        "The three fabrics at the same load level, all ToRs active "
+        "(lower is better)\nLoad level: the offered rate as a multiple of "
+        "the fabric's passing rate",
+        y=0.995, fontsize=11,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    fig.savefig(out, dpi=160, facecolor="white")
+    plt.close(fig)
+    print(f"wrote {out}")
+
+
 def main():
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_FOLDER
     runs = read_runs(folder)
@@ -68,6 +134,7 @@ def main():
         "font.size": 10, "axes.edgecolor": MUTED, "axes.labelcolor": TEXT,
         "xtick.color": MUTED, "ytick.color": MUTED, "text.color": TEXT,
     })
+    plot_levels(runs, folder / "performance-levels.png")
     for file_name, key, label in CHARTS:
         fig, axes = plt.subplots(
             len(PATTERNS), len(FABRICS), figsize=(12, 9.5), sharex=True,

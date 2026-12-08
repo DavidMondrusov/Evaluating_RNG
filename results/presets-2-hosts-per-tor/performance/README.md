@@ -42,12 +42,20 @@ Rate divisors of the load sweeps, by level:
 - `runs/<run>/experiment-<n>/load-sweep.csv`: the table of the n-th load
   sweep of the run.
 - `runs/<run>/status.log` and `traffic-matrix.xml`.
-- `performance-ratio.png` and `performance-loss.png`: the charts below, made
-  by `extra_scripts/plot_performance.py`.
+- `performance-levels.png`, `performance-ratio.png` and
+  `performance-loss.png`: the charts below, made by
+  `extra_scripts/plot_performance.py`.
 - The iperf3 logs (`load-sweep.log.gz`) are on the test VM only, in
   `/home/rng/performance-tests/code-1ab2609/test-results/batch-20261208T041031888223Z-experiment-config.performance-presets`.
 
 ## Charts
+
+The three fabrics side by side, with all ToRs active:
+
+![The fabrics at the same load level](performance-levels.png)
+
+Each fabric and pattern over the share of active ToRs, one line per load
+level:
 
 ![Measured oversubscription ratio](performance-ratio.png)
 

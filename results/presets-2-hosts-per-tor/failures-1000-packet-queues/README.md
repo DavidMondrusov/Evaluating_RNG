@@ -41,7 +41,7 @@ measurement and the columns of the CSV files.
 - `runs/<run>/`: one folder per run, with `failure-summary.csv`,
   `results.json`, `intact/load-sweep.csv`, `rerouted/load-sweep.csv`,
   `status.log` and `traffic-matrix.xml`.
-- `failure-loss.png`: the chart below.
+- `failure-loss.png` and `failure-comparison.png`: the charts below.
 - The iperf3 logs (`load-sweep.log.gz`) are on the test VM only, in
   `/home/rng/failure-aggregate-tests/code-afb27b5/test-results/batch-20261208T025119017983Z-experiment-config.failure-presets`.
 
@@ -82,6 +82,10 @@ points: mean over the five failure seeds (lowest to highest).
 | AZ-07 | +1.61 (+0.02 to +2.56) | +1.80 (+0.00 to +3.93) | +1.79 (+0.74 to +3.83) | +2.11 (+0.80 to +4.75) | +3.87 (+0.66 to +8.04) |
 
 ## Comparison with the first experiment
+
+![The two failure experiments](failure-comparison.png)
+
+Made by `extra_scripts/plot_failure_comparison.py` (writes it here).
 
 Change in packet loss with all 96 ToRs active, mean over the five seeds
 (lowest to highest):
