@@ -104,6 +104,34 @@ Change in packet loss with all 96 ToRs active, mean over the five seeds
 - The Azure Clos now loses traffic after a failure at every number of
   active ToRs. In the first experiment it lost none below 72.
 
+## Why the Azure Clos loses traffic with few active ToRs
+
+Every ToR of AZ-07 has two uplinks of 10 Mbps, one to each of the two
+tier-1 (aggregation) switches of its pod. A pod has 8 ToRs. At divisor 1.54
+the two hosts of a ToR send 13 Mbps together, which is 65% of the two
+uplinks. When one of a pod's tier-1 switches fails, each of its ToRs has
+one uplink of 10 Mbps left for 13 Mbps, however few other ToRs are active.
+
+The runs show this. The middle columns give the number of ToR uplinks that
+carry more than their capacity after the failure, if traffic splits evenly
+over the remaining paths, and the measured change in packet loss:
+
+| Run | Failed tier-1, spine | 12 active ToRs | 24 active ToRs |
+|---|---|---|---|
+| `03-az-07-96tor-switch-5pct-seed1` | 1, 0 | 0 uplinks, -0.0 | 6 uplinks, +2.1 |
+| `24-az-07-96tor-switch-10pct-seed4` | 1, 1 | 2 uplinks, +2.0 | 0 uplinks, +0.0 |
+| `09-az-07-96tor-switch-5pct-seed2` | 3, 1 | 2 uplinks, +2.0 | 10 uplinks, +3.9 |
+| `27-az-07-96tor-switch-5pct-seed5` | 0, 3 | 0 uplinks, +0.0 | 0 uplinks, +0.0 |
+
+- Loss with few active ToRs appears only where an active ToR has lost one
+  of its two tier-1 switches. With three spine switches failed and no
+  tier-1 switch (seed 5, 5%), the Azure Clos lost nothing up to 72 active
+  ToRs.
+- In the first experiment each ToR sent 10 Mbps (divisor 2), which one
+  uplink still carries. That is why it showed no loss below 72 active ToRs.
+- A fat tree ToR sends 5.4 Mbps at its divisor and an RNG ToR 2.3 Mbps, so
+  neither is at the limit of a single uplink.
+
 ## Traffic not delivered, with the flows of failed ToRs counted
 
 The packet loss above covers only the flows that are still measured after
