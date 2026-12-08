@@ -1,0 +1,31 @@
+[    0.0s] run az-02-clique source=/home/rng/rate-binary-search-tests/code-7bd325a/experiment-config.binary-search-baseline.json
+[    0.0s] start topology build (name=Azure Clos podsets=2 pods_per_podset=3 tors_per_pod=4 servers_per_tor=2 tier1_per_pod=2 spines_per_podset=4 inter_podset_links=3 host_link_mbps=10 delay_ms=0.05 buffer_packets=1000 host_mode=stub)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start traffic plan (model=Clique scope=tor)
+[    0.0s] done  traffic plan in 0.0s
+[    0.0s] traffic plan: 552 host flows from 276 matrix flows
+[    0.0s] start mininet convert
+[    0.0s] done  mininet convert in 0.0s
+[    0.0s] start mininet cleanup
+[    1.1s] done  mininet cleanup in 1.1s
+[    1.1s] start mininet build (nodes=68 links=132)
+[    3.1s] done  mininet build in 2.0s
+[    3.1s] start mininet start
+[    3.9s] done  mininet start in 0.8s
+[    3.9s] start routing configure (name=ECMP shortest path)
+[    4.7s] done  routing configure in 0.7s
+[    4.7s] start experiment (name=Oversubscription binary search)
+[    4.7s] start binary search (repetition=1 divisor=1.43)
+[    6.9s] servers started (552)
+[   10.2s] clients started (552)
+[   19.2s] flows collected (552)
+[   19.9s] done  binary search in 15.2s
+[   19.9s] start binary search (repetition=1 divisor=1.43)
+[   22.1s] servers started (552)
+[   25.4s] clients started (552)
+[   34.1s] flows collected (552)
+[   34.8s] done  binary search in 15.0s
+[   40.4s] done  experiment in 35.7s
+[   40.4s] start mininet stop
+[   42.6s] done  mininet stop in 2.2s
+[   42.6s] run completed

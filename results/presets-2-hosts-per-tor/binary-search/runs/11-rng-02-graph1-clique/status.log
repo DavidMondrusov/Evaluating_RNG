@@ -1,0 +1,66 @@
+[    0.0s] run rng-02-graph1-clique source=/home/rng/rate-binary-search-tests/code-7bd325a/experiment-config.binary-search-baseline.json
+[    0.0s] start topology build (name=RNG random graph n=24 d=4 hosts_per_switch=2 host_link_mbps=10 fabric_link_mbps=5.0 seed=1 buffer_packets=1000)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start traffic plan (model=Clique scope=tor)
+[    0.0s] done  traffic plan in 0.0s
+[    0.0s] traffic plan: 552 host flows from 276 matrix flows
+[    0.0s] start mininet convert
+[    0.0s] done  mininet convert in 0.0s
+[    0.0s] start mininet cleanup
+[    1.2s] done  mininet cleanup in 1.2s
+[    1.2s] start mininet build (nodes=72 links=96)
+[    3.0s] done  mininet build in 1.8s
+[    3.0s] start mininet start
+[    3.7s] done  mininet start in 0.7s
+[    3.7s] start routing configure (name=Spraypoint)
+[    4.2s] done  routing configure in 0.5s
+[    4.2s] start experiment (name=Oversubscription binary search)
+[    4.2s] start binary search (repetition=1 divisor=1.43)
+[    6.4s] servers started (552)
+[    9.5s] clients started (552)
+[   48.8s] flows collected (552)
+[   49.5s] done  binary search in 45.3s
+[   49.5s] start binary search (repetition=1 divisor=2.86)
+[   51.8s] servers started (552)
+[   55.0s] clients started (552)
+[   90.0s] flows collected (552)
+[   90.7s] done  binary search in 41.1s
+[   90.7s] start binary search (repetition=1 divisor=5.72)
+[   93.0s] servers started (552)
+[   96.2s] clients started (552)
+[  106.3s] flows collected (552)
+[  107.0s] done  binary search in 16.3s
+[  107.0s] start binary search (repetition=1 divisor=11.44)
+[  109.3s] servers started (552)
+[  112.5s] clients started (552)
+[  122.1s] flows collected (552)
+[  122.8s] done  binary search in 15.9s
+[  122.9s] start binary search (repetition=1 divisor=8.09)
+[  125.1s] servers started (552)
+[  128.4s] clients started (552)
+[  138.3s] flows collected (552)
+[  139.0s] done  binary search in 16.1s
+[  139.0s] start binary search (repetition=1 divisor=6.8)
+[  141.2s] servers started (552)
+[  144.4s] clients started (552)
+[  154.4s] flows collected (552)
+[  155.1s] done  binary search in 16.1s
+[  155.1s] start binary search (repetition=1 divisor=6.24)
+[  157.4s] servers started (552)
+[  160.6s] clients started (552)
+[  170.8s] flows collected (552)
+[  171.5s] done  binary search in 16.4s
+[  171.5s] start binary search (repetition=1 divisor=6.51)
+[  173.8s] servers started (552)
+[  177.1s] clients started (552)
+[  186.8s] flows collected (552)
+[  187.6s] done  binary search in 16.0s
+[  187.6s] start binary search (repetition=1 divisor=6.8)
+[  189.8s] servers started (552)
+[  193.1s] clients started (552)
+[  203.2s] flows collected (552)
+[  203.9s] done  binary search in 16.3s
+[  230.0s] done  experiment in 225.8s
+[  230.0s] start mininet stop
+[  231.5s] done  mininet stop in 1.5s
+[  231.5s] run completed

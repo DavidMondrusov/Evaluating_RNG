@@ -10,7 +10,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -38,7 +39,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -57,7 +58,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -83,7 +85,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -104,7 +106,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -130,7 +133,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -149,7 +152,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -177,7 +181,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -196,7 +200,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -222,7 +227,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -243,7 +248,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -269,7 +275,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -288,7 +294,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -316,7 +323,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -335,7 +342,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -361,7 +369,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -382,7 +390,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -408,7 +417,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -427,7 +436,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -455,7 +465,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -474,7 +484,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -500,7 +511,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -521,7 +532,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -547,7 +559,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -566,7 +578,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -594,7 +607,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -613,7 +626,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -639,7 +653,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -660,7 +674,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -686,7 +701,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -705,7 +720,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -733,7 +749,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -752,7 +768,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -778,7 +795,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -799,7 +816,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -825,7 +843,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -844,7 +862,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -872,7 +891,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -891,7 +910,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -917,7 +937,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -938,7 +958,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -964,7 +985,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -983,7 +1004,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1011,7 +1033,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -1030,7 +1052,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1056,7 +1079,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -1077,7 +1100,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1103,7 +1127,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -1122,7 +1146,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1150,7 +1175,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -1169,7 +1194,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1195,7 +1221,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -1216,7 +1242,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1242,7 +1269,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {
@@ -1261,7 +1288,8 @@
           "hosts_per_switch": 2,
           "host_link_mbps": 10,
           "fabric_link_mbps": 1.4285714285714286,
-          "seed": 1
+          "seed": 1,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1289,7 +1317,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 10.0
+          "rate_divisor": 8.79
         }
       ],
       "failure": {
@@ -1308,7 +1336,8 @@
           "tors_per_pod": 6,
           "aggregation_radix": 128,
           "spine_radix": 256,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1334,7 +1363,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 4.0
+          "rate_divisor": 3.67
         }
       ],
       "failure": {
@@ -1355,7 +1384,8 @@
           "tier1_per_pod": 2,
           "spines_per_podset": 8,
           "inter_podset_links": 6,
-          "host_link_mbps": 10
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
         }
       },
       "routing": {
@@ -1381,7 +1411,7 @@
           ],
           "matrix_repetitions": 1,
           "streams_per_flow": 16,
-          "rate_divisor": 2.0
+          "rate_divisor": 1.54
         }
       ],
       "failure": {

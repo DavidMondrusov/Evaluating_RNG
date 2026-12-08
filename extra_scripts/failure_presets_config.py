@@ -8,11 +8,11 @@ block, so it measures packet loss at each active fraction before and after
 the failure (see "Failure modeling" in the README).
 
     python3 extra_scripts/failure_presets_config.py \\
-        --divisors RNG-07=10 FAT-07=4 AZ-07=2
+        --divisors RNG-07=8.79 FAT-07=3.67 AZ-07=1.54 --buffer-packets 1000
 
 writes ``experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
-the switches failed, five failure seeds, matching traffic. Run it and
-combine the seeds with:
+the switches failed, five failure seeds, matching traffic, queues of 1,000
+packets on every link. Run it and combine the seeds with:
 
     sudo ~/mininet-env/bin/python run_experiment.py --config experiment-config.failure-presets.json
     sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
@@ -21,14 +21,21 @@ Each fabric is offered the traffic it can carry when nothing has failed: every
 flow gets the full host rate divided by the preset's rate divisor. At the full
 host rate the RNG is overloaded several times over before any failure.
 
-``--divisors`` sets the rate divisor of a preset. 10, 4 and 2 are the smallest
-divisors at which every traffic matrix of the oversubscription rate search
-passed for the three presets with 96 ToRs. A preset that is not listed gets
-its oversubscription ratio from the even-split calculation in
+``--divisors`` sets the rate divisor of a preset. 8.79, 3.67 and 1.54 are
+the passing divisors that the oversubscription binary search found for the
+three presets with 96 ToRs, with matching traffic and queues of 1,000
+packets (``results/presets-2-hosts-per-tor/binary-search``). The RNG's is
+the mean of three random graphs. A preset that is not listed gets its
+oversubscription ratio from the even-split calculation in
 ``results/presets-2-hosts-per-tor/theory/topology-size-even-split.json``.
 That ratio can be too small: at it, the two Clos fabrics with 96 ToRs lose 8%
-of their traffic before any failure. Use the rate search to find a preset's
-divisor. ``--full-rate`` offers the full host rate instead.
+of their traffic before any failure. Use the binary search to find a
+preset's divisor. ``--full-rate`` offers the full host rate instead.
+
+``--buffer-packets`` sets the queue length of every link. Without it each
+topology keeps its own default: 50 packets for the RNG and the fat tree,
+1,000 for the Azure Clos. A divisor holds for the queue length it was found
+with.
 
 Other sizes and failures, for example a small trial:
 
@@ -61,11 +68,14 @@ LOAD_SWEEP = {
 MODE_NAMES = {"node": "switch", "link": "link"}
 
 
-def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
+def build_runs(
+    presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None
+):
     """Return the runs, ordered so that each failure seed is complete in turn.
 
     `ratios` maps a preset id to the divisor of its flows' rate, or is None to
-    offer the full host rate.
+    offer the full host rate. `buffer_packets` is the queue length of every
+    link, or None to keep each topology's own default.
     """
     chosen = [
         preset
@@ -84,6 +94,15 @@ def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
                 sweep = dict(LOAD_SWEEP)
                 if ratios is not None:
                     sweep["rate_divisor"] = round(ratios[preset["id"]], 2)
+                topology = preset["topology"]
+                if buffer_packets is not None:
+                    topology = {
+                        **topology,
+                        "parameters": {
+                            **topology["parameters"],
+                            "buffer_packets": buffer_packets,
+                        },
+                    }
                 runs.append(
                     {
                         "name": (
@@ -91,7 +110,7 @@ def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
                             f"{preset['derived']['tor_count']}tor-"
                             f"{MODE_NAMES[mode]}-{fraction * 100:g}pct-seed{seed}"
                         ),
-                        "topology": preset["topology"],
+                        "topology": topology,
                         "routing": {
                             "name": routing["name"],
                             "parameters": {
@@ -133,6 +152,9 @@ def main(argv=None):
                         metavar="ID=DIVISOR",
                         help="rate divisor of a preset, for example RNG-07=10 "
                         "(default: the preset's even-split oversubscription ratio)")
+    parser.add_argument("--buffer-packets", type=int,
+                        help="queue length of every link, in packets "
+                        "(default: each topology's own default)")
     parser.add_argument("--full-rate", action="store_true",
                         help="offer every flow the full host rate instead of "
                         "the rate the intact fabric can carry")
@@ -157,7 +179,7 @@ def main(argv=None):
         ratios.update(divisors)
     runs = build_runs(
         presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
-        args.traffic,
+        args.traffic, args.buffer_packets,
     )
     args.output.write_text(json.dumps({"runs": runs}, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(runs)} runs to {args.output}")

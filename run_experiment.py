@@ -30,6 +30,7 @@ from experiments import (
 from experiments.oversub_tests import (
     max_concurrent_flow,
     oversubscription_model,
+    rate_binary_search,
     rate_search,
 )
 
@@ -215,10 +216,18 @@ EXPERIMENTS = {
         "needs_topology": True,
         "needs_traffic_model": True,
     },
+    "Oversubscription binary search": {
+        "runner": rate_binary_search.run,
+        "parameters": dict(rate_binary_search.DEFAULT_PARAMETERS),
+        "requires_network": True,
+        "needs_topology": True,
+        "needs_traffic_model": True,
+    },
 }
 EXPERIMENT_LABELS = {
     "Load sweep": "sweep",
     "Oversubscription rate search": "rate",
+    "Oversubscription binary search": "bsearch",
     "Static topology analysis": "static",
     "Static failure test": "fail",
     "Failure sweep": "fsweep",
@@ -581,6 +590,10 @@ def normalize_run_config(config, location):
                 )
         if experiment_name == "Oversubscription rate search":
             rate_search.validate_parameters(parameters, experiment_location)
+        if experiment_name == "Oversubscription binary search":
+            rate_binary_search.validate_parameters(
+                parameters, experiment_location
+            )
         if "streams_per_flow" in parameters:
             streams = parameters["streams_per_flow"]
             # iperf3 accepts at most 128 parallel streams (-P).

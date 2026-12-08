@@ -52,6 +52,17 @@ class RngTopologyTests(unittest.TestCase):
         self.assertEqual(capacities, {"fabric": 40, "host_link": 10})
         self.assertEqual(topology.number_of_edges(), 6 * 3 // 2 + 6 * 2)
 
+    def test_queue_length_is_50_packets_unless_set(self):
+        for parameters, expected in (({}, 50), ({"buffer_packets": 1000}, 1000)):
+            topology = rng.build_topology(n=6, d=3, **parameters)
+            self.assertEqual(
+                {
+                    attributes["buffer"]
+                    for _, _, attributes in topology.edges(data=True)
+                },
+                {expected},
+            )
+
     def test_wiring_is_reproducible_per_seed(self):
         def fabric_edges(seed):
             return sorted(switch_subgraph(
@@ -71,6 +82,7 @@ class RngTopologyTests(unittest.TestCase):
             {"fabric_link_mbps": 0},
             {"host_link_mbps": float("inf")},
             {"seed": True},
+            {"buffer_packets": 0},
         ):
             with self.subTest(parameters=parameters):
                 with self.assertRaises(ValueError):
