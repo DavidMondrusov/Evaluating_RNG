@@ -144,6 +144,10 @@ measured before the fix (5-20% higher) are in
 2026-12-05 after the start-gate fix (section 7 item 7): their first runs
 launched clients late, so flows did not fully overlap and the ratio came out
 too low (13.3 and 12.6). Reruns: `test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small/`.
+n=800 and n=1000 were added on 2026-12-07 (same settings, rates 1/12-1/48,
+`experiment-config.fig11-n-large.json`, run in
+`test-results/batch-20261207T150708573068Z-experiment-config.fig11-n-large/`;
+47 and 77 min). No LP there (too slow at that size).
 
 ![Figure 11, our version](docs/rng-oversubscription/fig11-rng-oversubscription.png)
 
@@ -154,6 +158,8 @@ too low (13.3 and 12.6). Reruns: `test-results/batch-20261205T184831964808Z-expe
 | | 500 | 3.41 | 3.52 | 13.25 | 11.9 |
 | | 600 | 3.49 | 3.60 | 16.0 | 13.4 |
 | | 650 | 3.53 | 3.64 | 15.75 | 15.8 |
+| | 800 | 3.66 | - | 17.75 | 18.5 |
+| | 1000 | 3.83 | - | 27.9 | 22.4 |
 | d (n=500) | 30 | 3.29 | 3.37 | 11.25 | 11.2 |
 | | 40 | 3.19 | 3.23 | 11.25 | 13.2 |
 | | 50 | 3.11 | 3.14 | 12.0 | 13.7 |
@@ -184,6 +190,16 @@ What it shows:
 - **Failed flows** (iperf control timeouts, heavy load only): up to 7 of 500
   at n=500, 0 from 1/16 on. In the n=600 and n=650 reruns at most 4 per test,
   only at 1/6-1/10 (overload); every matrix passes at 1/20 or 1/24.
+- **Bigger n keeps getting worse, the model does not.** From n=250 to
+  n=1000 Mininet doubles (10.9 to 22.4) while the model barely moves (3.14 to
+  3.83): 5.1x the model at n=800 and 5.8x at n=1000. The senders sent all
+  they were asked (about 2% more), so the losses are in the network, not the
+  VM. n=800 passes at 1/20-1/24 and n=1000 at 1/24-1/32. One n=1000
+  matching passed at 1/24 and then lost 12% on one pair at 1/28 (real network
+  loss; hashing differs run to run); it does not change the result, which
+  comes from 1/16. At n=1000 Mininet is 20% below the even-split value
+  (22.4 vs 27.9): a few unlucky ToR pairs set the calculation, and real
+  hashing does not hit them as hard.
 
 Plot: `~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py docs/rng-oversubscription/fig11-rng-oversubscription.png`
 (matplotlib is in its own venv, not the Mininet one).
