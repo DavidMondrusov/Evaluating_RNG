@@ -1,0 +1,56 @@
+[    0.0s] run rng-07-graph2-hub source=/home/rng/rate-binary-search-tests/code-7bd325a/experiment-config.binary-search-baseline.json
+[    0.0s] start topology build (name=RNG random graph n=96 d=14 hosts_per_switch=2 host_link_mbps=10 fabric_link_mbps=1.4285714285714286 seed=2 buffer_packets=1000)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start traffic plan (model=Hub scope=tor)
+[    0.0s] done  traffic plan in 0.0s
+[    0.0s] traffic plan: 190 host flows from 95 matrix flows
+[    0.0s] start mininet convert
+[    0.0s] done  mininet convert in 0.0s
+[    0.0s] start mininet cleanup
+[    1.2s] done  mininet cleanup in 1.2s
+[    1.2s] start mininet build (nodes=288 links=864)
+[   12.9s] done  mininet build in 11.7s
+[   12.9s] start mininet start
+[   18.0s] done  mininet start in 5.1s
+[   18.0s] start routing configure (name=Spraypoint)
+[   23.3s] done  routing configure in 5.3s
+[   23.3s] start experiment (name=Oversubscription binary search)
+[   23.3s] start binary search (repetition=1 divisor=95.0)
+[   24.9s] servers started (190)
+[   25.9s] clients started (190)
+[   36.7s] flows collected (190)
+[   37.0s] done  binary search in 13.7s
+[   37.0s] start binary search (repetition=1 divisor=190.0)
+[   38.6s] servers started (190)
+[   39.7s] clients started (190)
+[   49.9s] flows collected (190)
+[   50.2s] done  binary search in 13.2s
+[   50.2s] start binary search (repetition=1 divisor=134.35)
+[   51.8s] servers started (190)
+[   52.8s] clients started (190)
+[   63.4s] flows collected (190)
+[   63.8s] done  binary search in 13.6s
+[   63.8s] start binary search (repetition=1 divisor=159.77)
+[   65.4s] servers started (190)
+[   66.5s] clients started (190)
+[   76.9s] flows collected (190)
+[   77.3s] done  binary search in 13.5s
+[   77.3s] start binary search (repetition=1 divisor=146.51)
+[   78.9s] servers started (190)
+[   79.9s] clients started (190)
+[   90.3s] flows collected (190)
+[   90.6s] done  binary search in 13.4s
+[   90.6s] start binary search (repetition=1 divisor=140.3)
+[   92.2s] servers started (190)
+[   93.3s] clients started (190)
+[  103.3s] flows collected (190)
+[  103.6s] done  binary search in 13.0s
+[  103.6s] start binary search (repetition=1 divisor=146.51)
+[  105.2s] servers started (190)
+[  106.3s] clients started (190)
+[  116.8s] flows collected (190)
+[  117.1s] done  binary search in 13.5s
+[  123.8s] done  experiment in 100.6s
+[  123.8s] start mininet stop
+[  134.6s] done  mininet stop in 10.7s
+[  134.6s] run completed
