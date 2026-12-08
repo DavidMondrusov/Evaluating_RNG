@@ -153,6 +153,7 @@ EXPERIMENTS = {
             "matrix_repetitions": 1,
             "streams_per_flow": 1,
             "rate_divisor": 1,
+            "wait_for_empty_queues": False,
         },
         "requires_network": True,
         "needs_topology": True,
@@ -558,6 +559,12 @@ def normalize_run_config(config, location):
         ):
             raise ValueError(
                 f"{experiment_location}.concurrent must be a boolean"
+            )
+        if "wait_for_empty_queues" in parameters and not isinstance(
+            parameters["wait_for_empty_queues"], bool
+        ):
+            raise ValueError(
+                f"{experiment_location}.wait_for_empty_queues must be a boolean"
             )
         if "active_fractions" in parameters:
             fractions = parameters["active_fractions"]
