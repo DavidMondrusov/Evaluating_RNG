@@ -41,7 +41,13 @@ def _user():
 def _open(path):
     path = Path(path)
     try:
-        fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
+        # Open an existing file without O_CREAT: in a sticky shared folder
+        # like /run/lock, Linux (fs.protected_regular) refuses O_CREAT on a
+        # file owned by another user, even for root.
+        try:
+            fd = os.open(path, os.O_RDWR)
+        except FileNotFoundError:
+            fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o666)
     except PermissionError:
         # Someone else (root) created it without write access for us; a
         # read-only descriptor can still take the lock.

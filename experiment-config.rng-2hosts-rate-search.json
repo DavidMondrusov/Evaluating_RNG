@@ -1,0 +1,724 @@
+{
+  "runs": [
+    {
+      "name": "rng-01-12tor-24hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 12,
+          "d": 3,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 6.666666666666667,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 2,
+          "h": 1,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-02-24tor-48hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 24,
+          "d": 4,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 5.0,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-03-36tor-72hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 36,
+          "d": 6,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 3.3333333333333335,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-04-48tor-96hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 48,
+          "d": 8,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.5,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-05-60tor-120hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 60,
+          "d": 10,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 2.0,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-06-72tor-144hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 72,
+          "d": 12,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.6666666666666667,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-07-96tor-192hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-08-120tor-240hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 120,
+          "d": 16,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.25,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-09-144tor-288hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 144,
+          "d": 20,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.0,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-10-180tor-360hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 180,
+          "d": 21,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9523809523809523,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-11-216tor-432hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 216,
+          "d": 21,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9523809523809523,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-12-264tor-528hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 264,
+          "d": 22,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9090909090909091,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-13-360tor-720hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 360,
+          "d": 22,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.9090909090909091,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-14-432tor-864hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 432,
+          "d": 23,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.8695652173913043,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    },
+    {
+      "name": "rng-15-480tor-960hosts-2h-rate-search",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 480,
+          "d": 23,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 0.8695652173913043,
+          "seed": 1
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Oversubscription rate search",
+          "duration_seconds": 5,
+          "active_fraction": 1.0,
+          "matrix_repetitions": 3,
+          "rate_divisors": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            20,
+            24
+          ],
+          "delivery_threshold": 0.95,
+          "streams_per_flow": 16
+        }
+      ]
+    }
+  ]
+}

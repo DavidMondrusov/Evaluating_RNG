@@ -19,6 +19,9 @@ Pre-fix values (hash polarization, ~5-15% higher): docs/fig11-oversubscription-b
 
 Needs matplotlib (not in the Mininet env):
     ~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py out.png
+Add --no-even-split to leave out our even-split line (paper model, LP and
+Mininet only):
+    ... plot_fig11.py out.png --no-even-split
 """
 
 import sys
@@ -70,7 +73,9 @@ TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else "fig11-oversubscription.png"
+    args = [a for a in sys.argv[1:] if a != "--no-even-split"]
+    even_split = "--no-even-split" not in sys.argv[1:]
+    out = args[0] if args else "fig11-oversubscription.png"
     plt.rcParams.update({
         "font.size": 10, "axes.edgecolor": MUTED, "axes.labelcolor": TEXT,
         "xtick.color": MUTED, "ytick.color": MUTED, "text.color": TEXT,
@@ -80,8 +85,9 @@ def main():
         x = panel["values"]
         ax.plot(x, panel["mininet"], color=AQUA, lw=2, marker="o", ms=7,
                 mec="white", mew=1.5, label="Mininet, plain ECMP (measured)")
-        ax.plot(x, panel["calc"], color=ORANGE, lw=2, ls="--", marker="s",
-                ms=6, mec="white", mew=1.5, label="Even-split calculation")
+        if even_split:
+            ax.plot(x, panel["calc"], color=ORANGE, lw=2, ls="--", marker="s",
+                    ms=6, mec="white", mew=1.5, label="Even-split calculation")
         ax.plot(x, panel["model"], color=BLUE, lw=2, marker="^", ms=7,
                 mec="white", mew=1.5, label="Model 7.3 (paper)")
         if panel["lp"]:
