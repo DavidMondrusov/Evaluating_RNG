@@ -37,6 +37,7 @@ DEFAULT_PARAMETERS = {
     "host_link_mbps": 10,
     "fabric_link_mbps": 10,
     "seed": 1,
+    "buffer_packets": 50,
 }
 
 MAX_ATTEMPTS = 100
@@ -53,6 +54,7 @@ def validate_parameters(
     host_link_mbps,
     fabric_link_mbps,
     seed,
+    buffer_packets=DEFAULT_PARAMETERS["buffer_packets"],
 ):
     """Raise ValueError naming the first invalid parameter."""
     if not _is_int(n) or n < 2:
@@ -76,6 +78,8 @@ def validate_parameters(
             raise ValueError(f"{name} must be a positive finite number")
     if not _is_int(seed):
         raise ValueError("seed must be an integer")
+    if not _is_int(buffer_packets) or buffer_packets < 1:
+        raise ValueError("buffer_packets must be a positive integer")
 
 
 def random_switch_graph(n, d, seed):
@@ -104,10 +108,15 @@ def build_topology(
     host_link_mbps=DEFAULT_PARAMETERS["host_link_mbps"],
     fabric_link_mbps=DEFAULT_PARAMETERS["fabric_link_mbps"],
     seed=DEFAULT_PARAMETERS["seed"],
+    buffer_packets=DEFAULT_PARAMETERS["buffer_packets"],
 ):
-    """Build a configured FNSS topology of an RNG fabric with its hosts."""
+    """Build a configured FNSS topology of an RNG fabric with its hosts.
+
+    `buffer_packets` is the queue length of every link, in packets.
+    """
     validate_parameters(
-        n, d, hosts_per_switch, host_link_mbps, fabric_link_mbps, seed
+        n, d, hosts_per_switch, host_link_mbps, fabric_link_mbps, seed,
+        buffer_packets,
     )
     switch_graph = random_switch_graph(n, d, seed)
 
@@ -127,5 +136,5 @@ def build_topology(
 
     topology.graph["capacity_unit"] = "Mbps"
     fnss.set_delays_constant(topology, 1, "ms")
-    fnss.set_buffer_sizes_constant(topology, 50, "packets")
+    fnss.set_buffer_sizes_constant(topology, buffer_packets, "packets")
     return topology
