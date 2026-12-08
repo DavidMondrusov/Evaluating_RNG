@@ -61,11 +61,14 @@ LOAD_SWEEP = {
 MODE_NAMES = {"node": "switch", "link": "link"}
 
 
-def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
+def build_runs(
+    presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None
+):
     """Return the runs, ordered so that each failure seed is complete in turn.
 
     `ratios` maps a preset id to the divisor of its flows' rate, or is None to
-    offer the full host rate.
+    offer the full host rate. `buffer_packets` is the queue length of every
+    link, or None to keep each topology's own default.
     """
     chosen = [
         preset
@@ -84,6 +87,15 @@ def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
                 sweep = dict(LOAD_SWEEP)
                 if ratios is not None:
                     sweep["rate_divisor"] = round(ratios[preset["id"]], 2)
+                topology = preset["topology"]
+                if buffer_packets is not None:
+                    topology = {
+                        **topology,
+                        "parameters": {
+                            **topology["parameters"],
+                            "buffer_packets": buffer_packets,
+                        },
+                    }
                 runs.append(
                     {
                         "name": (
@@ -91,7 +103,7 @@ def build_runs(presets, ratios, tors, mode, fractions, seeds, traffic):
                             f"{preset['derived']['tor_count']}tor-"
                             f"{MODE_NAMES[mode]}-{fraction * 100:g}pct-seed{seed}"
                         ),
-                        "topology": preset["topology"],
+                        "topology": topology,
                         "routing": {
                             "name": routing["name"],
                             "parameters": {
@@ -133,6 +145,9 @@ def main(argv=None):
                         metavar="ID=DIVISOR",
                         help="rate divisor of a preset, for example RNG-07=10 "
                         "(default: the preset's even-split oversubscription ratio)")
+    parser.add_argument("--buffer-packets", type=int,
+                        help="queue length of every link, in packets "
+                        "(default: each topology's own default)")
     parser.add_argument("--full-rate", action="store_true",
                         help="offer every flow the full host rate instead of "
                         "the rate the intact fabric can carry")
@@ -157,7 +172,7 @@ def main(argv=None):
         ratios.update(divisors)
     runs = build_runs(
         presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
-        args.traffic,
+        args.traffic, args.buffer_packets,
     )
     args.output.write_text(json.dumps({"runs": runs}, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(runs)} runs to {args.output}")
