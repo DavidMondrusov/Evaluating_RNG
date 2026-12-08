@@ -4,10 +4,16 @@ Packet loss before and after a switch failure in RNG-07, FAT-07 and AZ-07
 (96 ToRs and 192 hosts each), measured in Mininet on the test VM on
 7 December 2026.
 
+The experiment was repeated with the same queue length in all three fabrics
+and with rate divisors from the binary search:
+[`../failures-1000-packet-queues/`](../failures-1000-packet-queues/README.md).
+
 ## Experiment
 
-- Config: [`experiment-config.failure-presets.json`](../../../experiment-config.failure-presets.json),
-  30 runs, code at commit `4208fb2`.
+- Config: `experiment-config.failure-presets.json` as it was at commit
+  `4208fb2`, 30 runs. The file has changed since.
+- Queues: each builder's default, which is 50 packets per link in the RNG
+  and the fat tree and 1,000 in the Azure Clos.
 - Failure: 5% or 10% of all switches of a fabric, chosen at random with
   failure seeds 1 to 5. That is 5 or 10 switches in the RNG, 7 or 13 in the
   fat tree and 7 or 14 in the Azure Clos.

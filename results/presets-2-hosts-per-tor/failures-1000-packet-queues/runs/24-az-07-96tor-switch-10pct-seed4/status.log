@@ -1,0 +1,137 @@
+[    0.0s] run az-07-96tor-switch-10pct-seed4 source=/home/rng/failure-aggregate-tests/code-afb27b5/experiment-config.failure-presets.json
+[    0.0s] start topology build (name=Azure Clos podsets=2 pods_per_podset=6 tors_per_pod=8 servers_per_tor=2 tier1_per_pod=2 spines_per_podset=8 inter_podset_links=6 host_link_mbps=10 delay_ms=0.05 buffer_packets=1000 host_mode=stub)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start traffic plan (model=Matching host pairs scope=tor)
+[    0.0s] done  traffic plan in 0.0s
+[    0.0s] traffic plan: 192 host flows from 96 matrix flows
+[    0.0s] start mininet convert
+[    0.0s] done  mininet convert in 0.0s
+[    0.0s] start mininet cleanup
+[    1.2s] done  mininet cleanup in 1.2s
+[    1.2s] start mininet build (nodes=232 links=528)
+[    8.2s] done  mininet build in 7.0s
+[    8.2s] start mininet start
+[   11.3s] done  mininet start in 3.0s
+[   11.3s] start routing configure (name=ECMP shortest path)
+[   15.3s] done  routing configure in 4.1s
+[   15.3s] start experiment (name=Load sweep)
+[   15.3s] start sweep matrix (active=12 repetition=1)
+[   15.3s] done  sweep matrix in 0.0s
+[   15.3s] start idle ping (flows=24)
+[   16.3s] done  idle ping in 1.0s
+[   16.3s] start iperf (flows=24 duration=5)
+[   16.4s] servers started (24)
+[   16.6s] clients started (24)
+[   21.9s] flows collected (24)
+[   21.9s] done  iperf in 5.6s
+[   21.9s] start summary
+[   21.9s] done  summary in 0.0s
+[   21.9s] start sweep matrix (active=24 repetition=1)
+[   21.9s] done  sweep matrix in 0.0s
+[   21.9s] start idle ping (flows=48)
+[   23.0s] done  idle ping in 1.0s
+[   23.0s] start iperf (flows=48 duration=5)
+[   23.0s] servers started (48)
+[   23.4s] clients started (48)
+[   28.7s] flows collected (48)
+[   28.8s] done  iperf in 5.8s
+[   28.8s] start summary
+[   28.8s] done  summary in 0.0s
+[   28.8s] start sweep matrix (active=48 repetition=1)
+[   28.8s] done  sweep matrix in 0.0s
+[   28.8s] start idle ping (flows=96)
+[   29.9s] done  idle ping in 1.1s
+[   29.9s] start iperf (flows=96 duration=5)
+[   30.0s] servers started (96)
+[   30.6s] clients started (96)
+[   36.1s] flows collected (96)
+[   36.2s] done  iperf in 6.4s
+[   36.2s] start summary
+[   36.2s] done  summary in 0.0s
+[   36.2s] start sweep matrix (active=72 repetition=1)
+[   36.2s] done  sweep matrix in 0.0s
+[   36.2s] start idle ping (flows=144)
+[   37.4s] done  idle ping in 1.2s
+[   37.4s] start iperf (flows=144 duration=5)
+[   37.6s] servers started (144)
+[   38.4s] clients started (144)
+[   44.2s] flows collected (144)
+[   44.4s] done  iperf in 7.0s
+[   44.4s] start summary
+[   44.4s] done  summary in 0.0s
+[   44.4s] start sweep matrix (active=96 repetition=1)
+[   44.4s] done  sweep matrix in 0.0s
+[   44.4s] start idle ping (flows=192)
+[   45.6s] done  idle ping in 1.2s
+[   45.6s] start iperf (flows=192 duration=5)
+[   46.0s] servers started (192)
+[   46.9s] clients started (192)
+[   53.5s] flows collected (192)
+[   53.9s] done  iperf in 8.2s
+[   53.9s] start summary
+[   53.9s] done  summary in 0.0s
+[   56.5s] done  experiment in 41.1s
+[   56.5s] start failure apply (links=70)
+[   56.9s] done  failure apply in 0.4s
+[   56.9s] start routing reconfigure (name=ECMP shortest path)
+[   61.2s] done  routing reconfigure in 4.4s
+[   61.2s] start experiment (name=Load sweep)
+[   61.2s] start sweep matrix (active=12 repetition=1)
+[   61.2s] done  sweep matrix in 0.0s
+[   61.2s] start idle ping (flows=16)
+[   62.2s] done  idle ping in 1.0s
+[   62.2s] start iperf (flows=16 duration=5)
+[   62.2s] servers started (16)
+[   62.5s] clients started (16)
+[   68.8s] flows collected (16)
+[   68.9s] done  iperf in 6.7s
+[   68.9s] start summary
+[   68.9s] done  summary in 0.0s
+[   68.9s] start sweep matrix (active=24 repetition=1)
+[   68.9s] done  sweep matrix in 0.0s
+[   68.9s] start idle ping (flows=40)
+[   69.9s] done  idle ping in 1.0s
+[   69.9s] start iperf (flows=40 duration=5)
+[   69.9s] servers started (40)
+[   70.3s] clients started (40)
+[   75.6s] flows collected (40)
+[   75.6s] done  iperf in 5.8s
+[   75.6s] start summary
+[   75.6s] done  summary in 0.0s
+[   75.6s] start sweep matrix (active=48 repetition=1)
+[   75.6s] done  sweep matrix in 0.0s
+[   75.6s] start idle ping (flows=76)
+[   76.7s] done  idle ping in 1.0s
+[   76.7s] start iperf (flows=76 duration=5)
+[   76.8s] servers started (76)
+[   77.3s] clients started (76)
+[   84.0s] flows collected (76)
+[   84.1s] done  iperf in 7.5s
+[   84.1s] start summary
+[   84.1s] done  summary in 0.0s
+[   84.1s] start sweep matrix (active=72 repetition=1)
+[   84.1s] done  sweep matrix in 0.0s
+[   84.1s] start idle ping (flows=116)
+[   85.3s] done  idle ping in 1.1s
+[   85.3s] start iperf (flows=116 duration=5)
+[   85.4s] servers started (116)
+[   86.1s] clients started (116)
+[   92.9s] flows collected (116)
+[   93.0s] done  iperf in 7.8s
+[   93.0s] start summary
+[   93.0s] done  summary in 0.0s
+[   93.0s] start sweep matrix (active=96 repetition=1)
+[   93.1s] done  sweep matrix in 0.0s
+[   93.1s] start idle ping (flows=144)
+[   94.2s] done  idle ping in 1.2s
+[   94.2s] start iperf (flows=144 duration=5)
+[   94.5s] servers started (144)
+[   95.2s] clients started (144)
+[  103.1s] flows collected (144)
+[  103.3s] done  iperf in 9.1s
+[  103.3s] start summary
+[  103.3s] done  summary in 0.0s
+[  105.5s] done  experiment in 44.2s
+[  105.5s] start mininet stop
+[  112.7s] done  mininet stop in 7.2s
+[  112.7s] run completed
