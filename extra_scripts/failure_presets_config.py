@@ -46,6 +46,14 @@ the run's name. The RNG on two more random graphs:
         --presets RNG-07 --graph-seeds 2 3 \\
         --output experiment-config.failure-presets-rng-graphs.json
 
+``--first-seed`` sets the first failure seed. Five more failure seeds for the
+three fabrics, with the RNG on three random graphs:
+
+    python3 extra_scripts/failure_presets_config.py \\
+        --divisors RNG-07=8.79 FAT-07=3.67 AZ-07=1.54 --buffer-packets 1000 \\
+        --first-seed 6 --graph-seeds 1 2 3 \\
+        --output experiment-config.failure-presets-sets-6-to-10.json
+
 Other sizes and failures, for example a small trial:
 
     python3 extra_scripts/failure_presets_config.py --tors 12 --seeds 1 \\
@@ -80,7 +88,7 @@ RNG = "RNG random graph"
 
 def build_runs(
     presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None,
-    only=None, graph_seeds=None,
+    only=None, graph_seeds=None, first_seed=1,
 ):
     """Return the runs, ordered so that each failure seed is complete in turn.
 
@@ -89,7 +97,8 @@ def build_runs(
     link, or None to keep each topology's own default. `only` lists the preset
     ids to use, or is None for every preset with one of the ToR counts.
     `graph_seeds` lists the random graphs to build each RNG preset on, or is
-    None for the preset's own graph.
+    None for the preset's own graph. The failure seeds are `first_seed` and
+    the `seeds - 1` numbers after it.
     """
     chosen = [
         preset
@@ -102,7 +111,7 @@ def build_runs(
     if missing:
         raise ValueError(f"No preset has {sorted(missing)} ToRs")
     runs = []
-    for seed in range(1, seeds + 1):
+    for seed in range(first_seed, first_seed + seeds):
         for fraction in fractions:
             for preset, graph_seed in (
                 (preset, graph_seed)
@@ -171,7 +180,10 @@ def main(argv=None):
     parser.add_argument("--fractions", type=float, nargs="+", default=[0.05, 0.1],
                         help="share of the switches or links that fails (default: 0.05 0.1)")
     parser.add_argument("--seeds", type=int, default=5,
-                        help="number of failure seeds, counted from 1 (default: 5)")
+                        help="number of failure seeds, counted from --first-seed "
+                        "(default: 5)")
+    parser.add_argument("--first-seed", type=int, default=1,
+                        help="first failure seed (default: 1)")
     parser.add_argument("--traffic", default="Matching host pairs",
                         help="traffic pattern (default: Matching host pairs)")
     parser.add_argument("--divisors", type=_divisor, nargs="+", default=[],
@@ -216,6 +228,7 @@ def main(argv=None):
     runs = build_runs(
         presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
         args.traffic, args.buffer_packets, args.presets, args.graph_seeds,
+        args.first_seed,
     )
     args.output.write_text(json.dumps({"runs": runs}, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(runs)} runs to {args.output}")
