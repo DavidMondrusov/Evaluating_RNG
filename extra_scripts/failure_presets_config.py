@@ -37,6 +37,15 @@ topology keeps its own default: 50 packets for the RNG and the fat tree,
 1,000 for the Azure Clos. A divisor holds for the queue length it was found
 with.
 
+``--presets`` keeps only the named presets. ``--graph-seeds`` builds each RNG
+preset on the given random graphs, one run per graph, and adds the graph to
+the run's name. The RNG on two more random graphs:
+
+    python3 extra_scripts/failure_presets_config.py \\
+        --divisors RNG-07=8.79 --buffer-packets 1000 \\
+        --presets RNG-07 --graph-seeds 2 3 \\
+        --output experiment-config.failure-presets-rng-graphs.json
+
 Other sizes and failures, for example a small trial:
 
     python3 extra_scripts/failure_presets_config.py --tors 12 --seeds 1 \\
@@ -66,22 +75,28 @@ LOAD_SWEEP = {
     "streams_per_flow": 16,
 }
 MODE_NAMES = {"node": "switch", "link": "link"}
+RNG = "RNG random graph"
 
 
 def build_runs(
-    presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None
+    presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None,
+    only=None, graph_seeds=None,
 ):
     """Return the runs, ordered so that each failure seed is complete in turn.
 
     `ratios` maps a preset id to the divisor of its flows' rate, or is None to
     offer the full host rate. `buffer_packets` is the queue length of every
-    link, or None to keep each topology's own default.
+    link, or None to keep each topology's own default. `only` lists the preset
+    ids to use, or is None for every preset with one of the ToR counts.
+    `graph_seeds` lists the random graphs to build each RNG preset on, or is
+    None for the preset's own graph.
     """
     chosen = [
         preset
         for count in tors
         for preset in presets
         if preset["derived"]["tor_count"] == count
+        and (only is None or preset["id"] in only)
     ]
     missing = set(tors) - {preset["derived"]["tor_count"] for preset in chosen}
     if missing:
@@ -89,24 +104,35 @@ def build_runs(
     runs = []
     for seed in range(1, seeds + 1):
         for fraction in fractions:
-            for preset in chosen:
+            for preset, graph_seed in (
+                (preset, graph_seed)
+                for preset in chosen
+                for graph_seed in (
+                    graph_seeds
+                    if graph_seeds and preset["topology"]["name"] == RNG
+                    else [None]
+                )
+            ):
                 routing = preset["recommended_routing"]
                 sweep = dict(LOAD_SWEEP)
                 if ratios is not None:
                     sweep["rate_divisor"] = round(ratios[preset["id"]], 2)
                 topology = preset["topology"]
+                extra = {}
+                if graph_seed is not None:
+                    extra["seed"] = graph_seed
                 if buffer_packets is not None:
+                    extra["buffer_packets"] = buffer_packets
+                if extra:
                     topology = {
                         **topology,
-                        "parameters": {
-                            **topology["parameters"],
-                            "buffer_packets": buffer_packets,
-                        },
+                        "parameters": {**topology["parameters"], **extra},
                     }
+                graph = "" if graph_seed is None else f"graph{graph_seed}-"
                 runs.append(
                     {
                         "name": (
-                            f"{preset['id'].lower()}-"
+                            f"{preset['id'].lower()}-{graph}"
                             f"{preset['derived']['tor_count']}tor-"
                             f"{MODE_NAMES[mode]}-{fraction * 100:g}pct-seed{seed}"
                         ),
@@ -155,6 +181,12 @@ def main(argv=None):
     parser.add_argument("--buffer-packets", type=int,
                         help="queue length of every link, in packets "
                         "(default: each topology's own default)")
+    parser.add_argument("--presets", nargs="+", metavar="ID",
+                        help="use only these presets, for example RNG-07 "
+                        "(default: every preset with one of the ToR counts)")
+    parser.add_argument("--graph-seeds", type=int, nargs="+", metavar="SEED",
+                        help="random graphs to build each RNG preset on "
+                        "(default: the preset's own graph)")
     parser.add_argument("--full-rate", action="store_true",
                         help="offer every flow the full host rate instead of "
                         "the rate the intact fabric can carry")
@@ -177,9 +209,13 @@ def main(argv=None):
             for name, entry in even_split.items()
         }
         ratios.update(divisors)
+    if args.presets:
+        unknown = sorted(set(args.presets) - {preset["id"] for preset in presets})
+        if unknown:
+            parser.error(f"--presets: no preset is named {', '.join(unknown)}")
     runs = build_runs(
         presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
-        args.traffic, args.buffer_packets,
+        args.traffic, args.buffer_packets, args.presets, args.graph_seeds,
     )
     args.output.write_text(json.dumps({"runs": runs}, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(runs)} runs to {args.output}")
