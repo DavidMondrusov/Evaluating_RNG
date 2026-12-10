@@ -1,0 +1,4573 @@
+{
+  "completed_at": "2026-12-08T19:33:18.746443+00:00",
+  "config_source": "/home/rng/Evaluating_RNG/dynamic_results/experiment-config.24tor-clique-1p3to1.json",
+  "experiments": [
+    {
+      "active_fractions": [
+        0.125,
+        0.20833333333333334,
+        0.3333333333333333,
+        0.4166666666666667,
+        0.5,
+        0.625,
+        0.7083333333333334,
+        0.8333333333333334,
+        0.9166666666666666,
+        1.0
+      ],
+      "csv_file": "load-sweep.csv",
+      "leaf_count": 24,
+      "log_file": "load-sweep.log.gz",
+      "matrix_repetitions": 5,
+      "measurements": [
+        {
+          "active_fraction": 0.125,
+          "active_leaf_count": 3,
+          "aggregate_offered_to_delivered_ratio": 1.0250444582895044,
+          "delivered_mbps": 8.243093759999999,
+          "failed_flow_count": 0,
+          "flow_count": 6,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.1291780471892414,
+          "max_oversubscription_ratio": 1.1808893528253614,
+          "mean_idle_rtt_ms": 11.2491,
+          "mean_loaded_rtt_ms": 11.209766666666667,
+          "measured_flow_count": 6,
+          "measured_offered_mbps": 8.411393614987574,
+          "min_aggregate_offered_to_delivered_ratio": 0.9989433921609915,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.96936387776,
+          "offered_mbps": 8.411393614987574,
+          "oversubscription_ratio": 1.0361778705650724,
+          "packet_loss_percent": 2.305239752971775,
+          "sent_mbps": 8.41954287728816,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.20833333333333334,
+          "active_leaf_count": 5,
+          "aggregate_offered_to_delivered_ratio": 1.009579004980321,
+          "delivered_mbps": 18.17319104,
+          "failed_flow_count": 0,
+          "flow_count": 20,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0316278575055613,
+          "max_oversubscription_ratio": 1.1141678985813144,
+          "mean_idle_rtt_ms": 24.991690000000002,
+          "mean_loaded_rtt_ms": 85.91587999999999,
+          "measured_flow_count": 20,
+          "measured_offered_mbps": 18.35213152360926,
+          "min_aggregate_offered_to_delivered_ratio": 0.998672863152794,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.9631830571519998,
+          "offered_mbps": 18.35213152360926,
+          "oversubscription_ratio": 1.0406072922035532,
+          "packet_loss_percent": 1.0479462366175274,
+          "sent_mbps": 18.37377709376492,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.3333333333333333,
+          "active_leaf_count": 8,
+          "aggregate_offered_to_delivered_ratio": 1.0063336990927667,
+          "delivered_mbps": 29.63098207999999,
+          "failed_flow_count": 0,
+          "flow_count": 56,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0176515229011112,
+          "max_oversubscription_ratio": 1.1955438576811217,
+          "mean_idle_rtt_ms": 10.79653214285714,
+          "mean_loaded_rtt_ms": 35.43890357142857,
+          "measured_flow_count": 56,
+          "measured_offered_mbps": 29.822213725865048,
+          "min_aggregate_offered_to_delivered_ratio": 0.9990314530497972,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.949032033856,
+          "offered_mbps": 29.822213725865048,
+          "oversubscription_ratio": 1.0585729410177271,
+          "packet_loss_percent": 0.7341039770659363,
+          "sent_mbps": 29.85579461864959,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.4166666666666667,
+          "active_leaf_count": 10,
+          "aggregate_offered_to_delivered_ratio": 1.0000112266722119,
+          "delivered_mbps": 36.702531519999994,
+          "failed_flow_count": 0,
+          "flow_count": 90,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0039167950774512,
+          "max_oversubscription_ratio": 1.041280134109364,
+          "mean_idle_rtt_ms": 10.803159999999998,
+          "mean_loaded_rtt_ms": 12.625762222222221,
+          "measured_flow_count": 90,
+          "measured_offered_mbps": 36.704263047218504,
+          "min_aggregate_offered_to_delivered_ratio": 0.9989066450534934,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.991816173616,
+          "offered_mbps": 36.704263047218504,
+          "oversubscription_ratio": 1.0085113216860542,
+          "packet_loss_percent": 0.10286704681154557,
+          "sent_mbps": 36.74170731364386,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.5,
+          "active_leaf_count": 12,
+          "aggregate_offered_to_delivered_ratio": 1.0072524810309802,
+          "delivered_mbps": 45.55955167999996,
+          "failed_flow_count": 0,
+          "flow_count": 132,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0366791446501922,
+          "max_oversubscription_ratio": 1.5564428349994321,
+          "mean_idle_rtt_ms": 10.805613636363635,
+          "mean_loaded_rtt_ms": 35.6591090909091,
+          "measured_flow_count": 132,
+          "measured_offered_mbps": 45.88032880902311,
+          "min_aggregate_offered_to_delivered_ratio": 0.9989668476942843,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.9232023218079999,
+          "offered_mbps": 45.88032880902311,
+          "oversubscription_ratio": 1.1166846007082472,
+          "packet_loss_percent": 0.7896820072016486,
+          "sent_mbps": 45.92211252907041,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.625,
+          "active_leaf_count": 15,
+          "aggregate_offered_to_delivered_ratio": 1.0135911060280671,
+          "delivered_mbps": 56.59508639999999,
+          "failed_flow_count": 0,
+          "flow_count": 210,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0416648384464935,
+          "max_oversubscription_ratio": 1.5425106711193646,
+          "mean_idle_rtt_ms": 10.776460952380955,
+          "mean_loaded_rtt_ms": 66.48336285714286,
+          "measured_flow_count": 210,
+          "measured_offered_mbps": 57.35041101127878,
+          "min_aggregate_offered_to_delivered_ratio": 0.9994018446173337,
+          "min_oversubscription_ratio": 1.002675559999097,
+          "minimum_flow_rate_fraction": 0.8667240552159999,
+          "offered_mbps": 57.35041101127878,
+          "oversubscription_ratio": 1.1802126723451776,
+          "packet_loss_percent": 1.3966245139524802,
+          "sent_mbps": 57.396694053428675,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.7083333333333334,
+          "active_leaf_count": 17,
+          "aggregate_offered_to_delivered_ratio": 1.0312397891578786,
+          "delivered_mbps": 63.04965951999999,
+          "failed_flow_count": 0,
+          "flow_count": 272,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0623903904636949,
+          "max_oversubscription_ratio": 1.553835728073135,
+          "mean_idle_rtt_ms": 10.757761029411762,
+          "mean_loaded_rtt_ms": 125.29058235294113,
+          "measured_flow_count": 272,
+          "measured_offered_mbps": 64.99713247944933,
+          "min_aggregate_offered_to_delivered_ratio": 1.0030204976967976,
+          "min_oversubscription_ratio": 1.0573303647042556,
+          "minimum_flow_rate_fraction": 0.783218547312,
+          "offered_mbps": 64.99713247944933,
+          "oversubscription_ratio": 1.2976775698356042,
+          "packet_loss_percent": 3.0512009589798006,
+          "sent_mbps": 65.03381694787493,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.8333333333333334,
+          "active_leaf_count": 20,
+          "aggregate_offered_to_delivered_ratio": 1.0279369768681437,
+          "delivered_mbps": 74.31459616000004,
+          "failed_flow_count": 2,
+          "flow_count": 380,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0415941778353173,
+          "max_oversubscription_ratio": 1.5642022274319802,
+          "mean_idle_rtt_ms": 10.755573684210528,
+          "mean_loaded_rtt_ms": 136.96729736842104,
+          "measured_flow_count": 380,
+          "measured_offered_mbps": 76.38118906518835,
+          "min_aggregate_offered_to_delivered_ratio": 1.0146016066687606,
+          "min_oversubscription_ratio": 1.1745942714470758,
+          "minimum_flow_rate_fraction": 0.7482584770240001,
+          "offered_mbps": 76.46721468170526,
+          "oversubscription_ratio": 1.3496181523777857,
+          "packet_loss_percent": 2.767267697218252,
+          "sent_mbps": 76.42848744005441,
+          "valid": false
+        },
+        {
+          "active_fraction": 0.9166666666666666,
+          "active_leaf_count": 22,
+          "aggregate_offered_to_delivered_ratio": 1.0336681617420516,
+          "delivered_mbps": 81.10652864000008,
+          "failed_flow_count": 6,
+          "flow_count": 462,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.048186319622566,
+          "max_oversubscription_ratio": 1.9784375999139676,
+          "mean_idle_rtt_ms": 10.782893506493505,
+          "mean_loaded_rtt_ms": 145.14526796536796,
+          "measured_flow_count": 460,
+          "measured_offered_mbps": 83.82419636481991,
+          "min_aggregate_offered_to_delivered_ratio": 1.0184378552303381,
+          "min_oversubscription_ratio": 1.2806553650763637,
+          "minimum_flow_rate_fraction": 0.676645082672,
+          "offered_mbps": 84.11393614987608,
+          "oversubscription_ratio": 1.5211829797421512,
+          "packet_loss_percent": 3.3048020900640713,
+          "sent_mbps": 83.87622153058251,
+          "valid": false
+        },
+        {
+          "active_fraction": 1.0,
+          "active_leaf_count": 24,
+          "aggregate_offered_to_delivered_ratio": 1.0287508554615488,
+          "delivered_mbps": 88.68323712,
+          "failed_flow_count": 4,
+          "flow_count": 552,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.035277947169248,
+          "max_oversubscription_ratio": 1.4845927303698363,
+          "mean_idle_rtt_ms": 10.75197536231884,
+          "mean_loaded_rtt_ms": 150.53221231884058,
+          "measured_flow_count": 550,
+          "measured_offered_mbps": 91.23210950777418,
+          "min_aggregate_offered_to_delivered_ratio": 1.0235476840892466,
+          "min_oversubscription_ratio": 1.2825249349523875,
+          "minimum_flow_rate_fraction": 0.7311118448959999,
+          "offered_mbps": 91.76065761804664,
+          "oversubscription_ratio": 1.3716311308819857,
+          "packet_loss_percent": 2.871655109678199,
+          "sent_mbps": 91.30561241720015,
+          "valid": false
+        }
+      ],
+      "name": "Load sweep",
+      "parameters": {
+        "active_fractions": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "duration_seconds": 5,
+        "matrix_repetitions": 5,
+        "rate_divisor": 5.231,
+        "streams_per_flow": 1
+      },
+      "rate_divisor": 5.231,
+      "streams_per_flow": 1,
+      "traffic_scope": "tor"
+    }
+  ],
+  "machine": "rng",
+  "routing": {
+    "name": "Spraypoint",
+    "parameters": {
+      "h": 1,
+      "hash_key": "spraypoint",
+      "l": null,
+      "p": 4,
+      "per_switch_hash": true
+    }
+  },
+  "routing_setup": {
+    "deployed": true,
+    "deployment_mode": "full_mesh",
+    "flow_count": 4488,
+    "group_count": 24,
+    "per_switch_hash": true,
+    "switch_count": 24
+  },
+  "run_id": "20261208T192233896191Z",
+  "run_name": "rng-02-24tor-clique-1p3to1",
+  "software": {
+    "fnss": "0.9.1",
+    "mininet_module_path": "/home/rng/mininet-env/lib/python3.10/site-packages/mininet/__init__.py",
+    "networkx": "3.4.2",
+    "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+  },
+  "started_at": "2026-12-08T19:22:33.899584+00:00",
+  "status": "completed",
+  "teardown": {
+    "del_dp_s": 0.64,
+    "delete_bridges_s": 0.01,
+    "delete_links_s": 0.57,
+    "link_errors": "",
+    "net_stop_rest_s": 0.03,
+    "offline": true,
+    "start_vswitchd_s": 0.05,
+    "stop_vswitchd_s": 0.19
+  },
+  "topology": {
+    "edge_count": 96,
+    "edges": [
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "11"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "0",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "24"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "0",
+        "target": "25"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "5"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "7"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "9"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "1",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "26"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "1",
+        "target": "27"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "6"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "2",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "28"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "2",
+        "target": "29"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "8"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "3",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "30"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "3",
+        "target": "31"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "6"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "8"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "11"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "4",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "32"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "4",
+        "target": "33"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "5",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "34"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "5",
+        "target": "35"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "6",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "36"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "6",
+        "target": "37"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "10"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "7",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "38"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "7",
+        "target": "39"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "9"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "8",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "40"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "8",
+        "target": "41"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "14"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "9",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "42"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "9",
+        "target": "43"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "10",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "44"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "10",
+        "target": "45"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "12"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "11",
+        "target": "13"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "46"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "11",
+        "target": "47"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "15"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "12",
+        "target": "17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "48"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "12",
+        "target": "49"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "13",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "50"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "13",
+        "target": "51"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "20"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "14",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "52"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "14",
+        "target": "53"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "15",
+        "target": "16"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "54"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "15",
+        "target": "55"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "18"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "16",
+        "target": "19"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "56"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "16",
+        "target": "57"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "58"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "17",
+        "target": "59"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "18",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "60"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "18",
+        "target": "61"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "19",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "62"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "19",
+        "target": "63"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "21"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "20",
+        "target": "22"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "64"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "20",
+        "target": "65"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "21",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "66"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "21",
+        "target": "67"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 5.0,
+          "delay": 1,
+          "type": "fabric"
+        },
+        "source": "22",
+        "target": "23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "68"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "22",
+        "target": "69"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "70"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10,
+          "delay": 1,
+          "type": "host_link"
+        },
+        "source": "23",
+        "target": "71"
+      }
+    ],
+    "name": "RNG random graph",
+    "node_count": 72,
+    "nodes": [
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "0"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "1"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "2"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "3"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "4"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "5"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "6"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "7"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "8"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "9"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "10"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "11"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "12"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "13"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "14"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "15"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "16"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "17"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "18"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "19"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "20"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "21"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "22"
+      },
+      {
+        "attributes": {
+          "layer": "rng",
+          "type": "switch"
+        },
+        "id": "23"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "24"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "25"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "26"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "27"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "28"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "29"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "30"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "31"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "32"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "33"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "34"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "35"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "36"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "37"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "38"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "39"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "40"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "41"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "42"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "43"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "44"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "45"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "46"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "47"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "48"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "49"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "50"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "51"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "52"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "53"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "54"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "55"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "56"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "57"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "58"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "59"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "60"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "61"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "62"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "63"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "64"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "65"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "66"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "67"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "68"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "69"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "70"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "71"
+      }
+    ],
+    "parameters": {
+      "buffer_packets": 1000,
+      "d": 4,
+      "fabric_link_mbps": 5.0,
+      "host_link_mbps": 10,
+      "hosts_per_switch": 2,
+      "n": 24,
+      "seed": 1
+    }
+  },
+  "traffic": {
+    "demand_mbps": 1.0,
+    "file": "traffic-matrix.xml",
+    "flow_count": 552,
+    "flows": [
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "25",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "24",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "55",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "54",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "57",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "56",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "59",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "58",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "63",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "62",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "65",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "64",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "71",
+        "source_node": "26"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "70",
+        "source_node": "27"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "28",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "29",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "30",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "31",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "38",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "39",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "40",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "41",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "46",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "47",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "50",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "51",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "56",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "57",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "60",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "61",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "62",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "63",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "68",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "69",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "70",
+        "source_node": "24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "71",
+        "source_node": "25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "24",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "25",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "26",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "27",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "34",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "35",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "40",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "41",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "42",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "43",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "46",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "47",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "48",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "49",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "50",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "51",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "52",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "53",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "54",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "55",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "56",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "57",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "58",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "59",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "64",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "65",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "66",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "67",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "70",
+        "source_node": "32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "71",
+        "source_node": "33"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "25",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "24",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "27",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "26",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "29",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "28",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "43",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "42",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "45",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "44",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "47",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "46",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "57",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "56",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "59",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "58",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "61",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "60",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "63",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "62",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "65",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "64",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "69",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "68",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "71",
+        "source_node": "34"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "70",
+        "source_node": "35"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "24",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "25",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "26",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "27",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "32",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "33",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "34",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "35",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "44",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "45",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "50",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "51",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "58",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "59",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "64",
+        "source_node": "36"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "65",
+        "source_node": "37"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "25",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "24",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "27",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "26",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "31",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "30",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "37",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "36",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "39",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "38",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "45",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "44",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "49",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "48",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "53",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "52",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "55",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "54",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "63",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "62",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "67",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "66",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "69",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "68",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "71",
+        "source_node": "42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "70",
+        "source_node": "43"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "24",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "25",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "26",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "27",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "30",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "31",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "32",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "33",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "38",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "39",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "48",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "49",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "50",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "51",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "52",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "53",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "54",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "55",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "62",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "63",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "70",
+        "source_node": "44"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "71",
+        "source_node": "45"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "24",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "25",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "26",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "27",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "34",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "35",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "36",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "37",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "38",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "39",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "46",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "47",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "50",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "51",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "52",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "53",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "54",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "55",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "58",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "59",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "60",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "61",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "64",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "65",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "68",
+        "source_node": "48"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "69",
+        "source_node": "49"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "24",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "25",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "26",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "27",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "28",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "29",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "30",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "31",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "34",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "35",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "36",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "37",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "46",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "47",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "50",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "51",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "54",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "55",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "56",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "57",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "58",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "59",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "62",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "63",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "70",
+        "source_node": "52"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "71",
+        "source_node": "53"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "25",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "24",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "29",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "28",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "31",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "30",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "35",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "34",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "37",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "36",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "39",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "38",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "41",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "40",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "57",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "56",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "59",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "58",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "63",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "62",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "65",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "64",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "69",
+        "source_node": "54"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "68",
+        "source_node": "55"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "25",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "24",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "29",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "28",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "41",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "40",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "43",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "42",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "45",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "44",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "47",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "46",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "57",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "56",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "61",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "60",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "63",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "62",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "67",
+        "source_node": "58"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "66",
+        "source_node": "59"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "24",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "25",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "38",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "39",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "42",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "43",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "44",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "45",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "50",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "51",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "52",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "53",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "58",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "59",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "60",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "61",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "62",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "63",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "68",
+        "source_node": "64"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "69",
+        "source_node": "65"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "25",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "24",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "27",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "26",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "31",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "30",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "35",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "34",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "37",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "36",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "41",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "40",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "45",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "44",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "49",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "48",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "51",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "50",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "53",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "52",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "55",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "54",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "61",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "60",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "63",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "62",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "65",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "64",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "69",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "68",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "71",
+        "source_node": "66"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "70",
+        "source_node": "67"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "26",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "27",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "30",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "31",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "32",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "33",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "36",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "37",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "38",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "39",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "42",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "43",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "44",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "45",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "46",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "47",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "48",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "49",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "50",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "51",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "56",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "57",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "62",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "63",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "64",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "65",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "66",
+        "source_node": "28"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "67",
+        "source_node": "29"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "27",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "26",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "33",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "32",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "35",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "34",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "37",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "36",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "47",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "46",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "49",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "48",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "51",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "50",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "57",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "56",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "59",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "58",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "61",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "60",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "63",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "62",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "65",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "64",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "69",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "68",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "71",
+        "source_node": "30"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "70",
+        "source_node": "31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "27",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "26",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "31",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "30",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "33",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "32",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "35",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "34",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "37",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "36",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "51",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "50",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "53",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "52",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "57",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "56",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "59",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "58",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "67",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "66",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "71",
+        "source_node": "38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "70",
+        "source_node": "39"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "26",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "27",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "28",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "29",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "30",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "31",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "34",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "35",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "36",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "37",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "38",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "39",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "42",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "43",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "44",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "45",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "48",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "49",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "50",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "51",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "52",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "53",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "56",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "57",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "60",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "61",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "64",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "65",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "70",
+        "source_node": "40"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "71",
+        "source_node": "41"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "27",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "26",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "37",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "36",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "39",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "38",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "41",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "40",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "43",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "42",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "45",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "44",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "55",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "54",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "57",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "56",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "65",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "64",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "67",
+        "source_node": "46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "66",
+        "source_node": "47"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "27",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "26",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "35",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "34",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "43",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "42",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "47",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "46",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "55",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "54",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "59",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "58",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "61",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "60",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "63",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "62",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "71",
+        "source_node": "50"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "70",
+        "source_node": "51"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "26",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "27",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "28",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "29",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "32",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "33",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "36",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "37",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "38",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "39",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "42",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "43",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "44",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "45",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "46",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "47",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "52",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "53",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "54",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "55",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "56",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "57",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "62",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "63",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "68",
+        "source_node": "60"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "69",
+        "source_node": "61"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "26",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "27",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "28",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "29",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "32",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "33",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "36",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "37",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "38",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "39",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "40",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "41",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "44",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "45",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "46",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "47",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "50",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "51",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "52",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "53",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "56",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "57",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "58",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "59",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "62",
+        "source_node": "68"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "63",
+        "source_node": "69"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "29",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "28",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "37",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "36",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "47",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "46",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "49",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "48",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "55",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "54",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "57",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "56",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "59",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "58",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "61",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "60",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "65",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "64",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "69",
+        "source_node": "70"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "68",
+        "source_node": "71"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "33",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "32",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "37",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "36",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "39",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "38",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "41",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "40",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "47",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "46",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "49",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "48",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "71",
+        "source_node": "62"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "70",
+        "source_node": "63"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "36",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "37",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "42",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "43",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "44",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "45",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "48",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "49",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "50",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "51",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "62",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "63",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "64",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "65",
+        "source_node": "57"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "66",
+        "source_node": "56"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "67",
+        "source_node": "57"
+      }
+    ],
+    "matrix_flow_count": 276,
+    "name": "Clique",
+    "scope": "tor",
+    "seed": 1,
+    "volume_unit": "Mbps"
+  },
+  "working_directory": "/home/rng/Evaluating_RNG"
+}

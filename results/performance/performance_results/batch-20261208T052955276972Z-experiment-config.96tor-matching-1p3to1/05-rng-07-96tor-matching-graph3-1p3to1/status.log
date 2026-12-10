@@ -1,0 +1,571 @@
+[    0.0s] run rng-07-96tor-matching-graph3-1p3to1 source=/home/rng/Evaluating_RNG/dynamic_results/experiment-config.96tor-matching-1p3to1.json
+[    0.0s] start topology build (name=RNG random graph n=96 d=14 hosts_per_switch=2 host_link_mbps=10 fabric_link_mbps=1.4285714285714286 seed=3 buffer_packets=1000)
+[    0.0s] done  topology build in 0.0s
+[    0.0s] start traffic plan (model=Matching host pairs scope=tor)
+[    0.0s] done  traffic plan in 0.0s
+[    0.0s] traffic plan: 192 host flows from 96 matrix flows
+[    0.0s] start mininet convert
+[    0.0s] done  mininet convert in 0.0s
+[    0.0s] start mininet cleanup
+[    1.2s] done  mininet cleanup in 1.1s
+[    1.2s] start mininet build (nodes=288 links=864)
+[   12.8s] done  mininet build in 11.6s
+[   12.8s] start mininet start
+[   17.8s] done  mininet start in 5.0s
+[   17.8s] start routing configure (name=Spraypoint)
+[   23.2s] done  routing configure in 5.4s
+[   23.2s] start experiment (name=Load sweep)
+[   23.2s] start sweep matrix (active=10 repetition=1)
+[   23.2s] done  sweep matrix in 0.0s
+[   23.2s] start idle ping (flows=20)
+[   24.2s] done  idle ping in 1.0s
+[   24.2s] start iperf (flows=20 duration=5)
+[   24.2s] servers started (20)
+[   24.5s] clients started (20)
+[   35.0s] flows collected (20)
+[   35.0s] done  iperf in 10.8s
+[   35.0s] start summary
+[   35.0s] done  summary in 0.0s
+[   35.0s] start sweep matrix (active=10 repetition=2)
+[   35.0s] done  sweep matrix in 0.0s
+[   35.0s] start idle ping (flows=20)
+[   35.9s] done  idle ping in 1.0s
+[   35.9s] start iperf (flows=20 duration=5)
+[   36.0s] servers started (20)
+[   36.3s] clients started (20)
+[   41.7s] flows collected (20)
+[   41.7s] done  iperf in 5.7s
+[   41.7s] start summary
+[   41.7s] done  summary in 0.0s
+[   41.7s] start sweep matrix (active=10 repetition=3)
+[   41.7s] done  sweep matrix in 0.0s
+[   41.7s] start idle ping (flows=20)
+[   42.7s] done  idle ping in 1.0s
+[   42.7s] start iperf (flows=20 duration=5)
+[   42.7s] servers started (20)
+[   43.0s] clients started (20)
+[   48.4s] flows collected (20)
+[   48.4s] done  iperf in 5.7s
+[   48.4s] start summary
+[   48.4s] done  summary in 0.0s
+[   48.4s] start sweep matrix (active=10 repetition=4)
+[   48.4s] done  sweep matrix in 0.0s
+[   48.4s] start idle ping (flows=20)
+[   49.3s] done  idle ping in 1.0s
+[   49.3s] start iperf (flows=20 duration=5)
+[   49.4s] servers started (20)
+[   49.6s] clients started (20)
+[   55.0s] flows collected (20)
+[   55.0s] done  iperf in 5.7s
+[   55.0s] start summary
+[   55.0s] done  summary in 0.0s
+[   55.0s] start sweep matrix (active=10 repetition=5)
+[   55.0s] done  sweep matrix in 0.0s
+[   55.0s] start idle ping (flows=20)
+[   56.0s] done  idle ping in 1.0s
+[   56.0s] start iperf (flows=20 duration=5)
+[   56.0s] servers started (20)
+[   56.3s] clients started (20)
+[   66.7s] flows collected (20)
+[   66.7s] done  iperf in 10.7s
+[   66.7s] start summary
+[   66.7s] done  summary in 0.0s
+[   66.7s] start sweep matrix (active=20 repetition=1)
+[   66.7s] done  sweep matrix in 0.0s
+[   66.7s] start idle ping (flows=40)
+[   67.7s] done  idle ping in 1.0s
+[   67.7s] start iperf (flows=40 duration=5)
+[   67.8s] servers started (40)
+[   68.1s] clients started (40)
+[   78.5s] flows collected (40)
+[   78.5s] done  iperf in 10.8s
+[   78.5s] start summary
+[   78.5s] done  summary in 0.0s
+[   78.5s] start sweep matrix (active=20 repetition=2)
+[   78.5s] done  sweep matrix in 0.0s
+[   78.5s] start idle ping (flows=40)
+[   79.5s] done  idle ping in 1.0s
+[   79.5s] start iperf (flows=40 duration=5)
+[   79.6s] servers started (40)
+[   79.9s] clients started (40)
+[   90.3s] flows collected (40)
+[   90.3s] done  iperf in 10.8s
+[   90.3s] start summary
+[   90.3s] done  summary in 0.0s
+[   90.3s] start sweep matrix (active=20 repetition=3)
+[   90.3s] done  sweep matrix in 0.0s
+[   90.3s] start idle ping (flows=40)
+[   91.3s] done  idle ping in 1.0s
+[   91.3s] start iperf (flows=40 duration=5)
+[   91.4s] servers started (40)
+[   91.8s] clients started (40)
+[  102.1s] flows collected (40)
+[  102.2s] done  iperf in 10.8s
+[  102.2s] start summary
+[  102.2s] done  summary in 0.0s
+[  102.2s] start sweep matrix (active=20 repetition=4)
+[  102.2s] done  sweep matrix in 0.0s
+[  102.2s] start idle ping (flows=40)
+[  103.2s] done  idle ping in 1.0s
+[  103.2s] start iperf (flows=40 duration=5)
+[  103.2s] servers started (40)
+[  103.6s] clients started (40)
+[  114.1s] flows collected (40)
+[  114.2s] done  iperf in 11.0s
+[  114.2s] start summary
+[  114.2s] done  summary in 0.0s
+[  114.2s] start sweep matrix (active=20 repetition=5)
+[  114.2s] done  sweep matrix in 0.0s
+[  114.2s] start idle ping (flows=40)
+[  115.2s] done  idle ping in 1.0s
+[  115.2s] start iperf (flows=40 duration=5)
+[  115.2s] servers started (40)
+[  115.6s] clients started (40)
+[  121.0s] flows collected (40)
+[  121.0s] done  iperf in 5.9s
+[  121.0s] start summary
+[  121.0s] done  summary in 0.0s
+[  121.0s] start sweep matrix (active=28 repetition=1)
+[  121.0s] done  sweep matrix in 0.0s
+[  121.0s] start idle ping (flows=56)
+[  122.1s] done  idle ping in 1.0s
+[  122.1s] start iperf (flows=56 duration=5)
+[  122.2s] servers started (56)
+[  122.6s] clients started (56)
+[  136.0s] flows collected (56)
+[  136.0s] done  iperf in 14.0s
+[  136.0s] start summary
+[  136.0s] done  summary in 0.0s
+[  136.0s] start sweep matrix (active=28 repetition=2)
+[  136.0s] done  sweep matrix in 0.0s
+[  136.0s] start idle ping (flows=56)
+[  137.1s] done  idle ping in 1.0s
+[  137.1s] start iperf (flows=56 duration=5)
+[  137.2s] servers started (56)
+[  137.6s] clients started (56)
+[  147.9s] flows collected (56)
+[  148.0s] done  iperf in 10.9s
+[  148.0s] start summary
+[  148.0s] done  summary in 0.0s
+[  148.0s] start sweep matrix (active=28 repetition=3)
+[  148.0s] done  sweep matrix in 0.0s
+[  148.0s] start idle ping (flows=56)
+[  149.0s] done  idle ping in 1.0s
+[  149.0s] start iperf (flows=56 duration=5)
+[  149.1s] servers started (56)
+[  149.5s] clients started (56)
+[  157.3s] flows collected (56)
+[  157.4s] done  iperf in 8.4s
+[  157.4s] start summary
+[  157.4s] done  summary in 0.0s
+[  157.4s] start sweep matrix (active=28 repetition=4)
+[  157.4s] done  sweep matrix in 0.0s
+[  157.4s] start idle ping (flows=56)
+[  159.7s] done  idle ping in 2.3s
+[  159.7s] start iperf (flows=56 duration=5)
+[  159.8s] servers started (56)
+[  160.2s] clients started (56)
+[  170.7s] flows collected (56)
+[  170.7s] done  iperf in 11.0s
+[  170.7s] start summary
+[  170.7s] done  summary in 0.0s
+[  170.7s] start sweep matrix (active=28 repetition=5)
+[  170.7s] done  sweep matrix in 0.0s
+[  170.7s] start idle ping (flows=56)
+[  171.8s] done  idle ping in 1.0s
+[  171.8s] start iperf (flows=56 duration=5)
+[  171.9s] servers started (56)
+[  172.3s] clients started (56)
+[  187.7s] flows collected (56)
+[  187.8s] done  iperf in 16.0s
+[  187.8s] start summary
+[  187.8s] done  summary in 0.0s
+[  187.8s] start sweep matrix (active=38 repetition=1)
+[  187.8s] done  sweep matrix in 0.0s
+[  187.8s] start idle ping (flows=76)
+[  188.8s] done  idle ping in 1.1s
+[  188.8s] start iperf (flows=76 duration=5)
+[  188.9s] servers started (76)
+[  189.4s] clients started (76)
+[  203.3s] flows collected (76)
+[  203.4s] done  iperf in 14.6s
+[  203.4s] start summary
+[  203.4s] done  summary in 0.0s
+[  203.4s] start sweep matrix (active=38 repetition=2)
+[  203.4s] done  sweep matrix in 0.0s
+[  203.4s] start idle ping (flows=76)
+[  204.5s] done  idle ping in 1.1s
+[  204.5s] start iperf (flows=76 duration=5)
+[  204.6s] servers started (76)
+[  205.1s] clients started (76)
+[  215.6s] flows collected (76)
+[  215.7s] done  iperf in 11.2s
+[  215.7s] start summary
+[  215.7s] done  summary in 0.0s
+[  215.7s] start sweep matrix (active=38 repetition=3)
+[  215.7s] done  sweep matrix in 0.0s
+[  215.7s] start idle ping (flows=76)
+[  216.7s] done  idle ping in 1.0s
+[  216.7s] start iperf (flows=76 duration=5)
+[  216.8s] servers started (76)
+[  217.3s] clients started (76)
+[  242.5s] flows collected (76)
+[  242.6s] done  iperf in 25.9s
+[  242.6s] start summary
+[  242.6s] done  summary in 0.0s
+[  242.6s] start sweep matrix (active=38 repetition=4)
+[  242.6s] done  sweep matrix in 0.0s
+[  242.6s] start idle ping (flows=76)
+[  243.7s] done  idle ping in 1.1s
+[  243.7s] start iperf (flows=76 duration=5)
+[  243.8s] servers started (76)
+[  244.3s] clients started (76)
+[  259.7s] flows collected (76)
+[  259.8s] done  iperf in 16.1s
+[  259.8s] start summary
+[  259.8s] done  summary in 0.0s
+[  259.8s] start sweep matrix (active=38 repetition=5)
+[  259.8s] done  sweep matrix in 0.0s
+[  259.8s] start idle ping (flows=76)
+[  260.8s] done  idle ping in 1.1s
+[  260.8s] start iperf (flows=76 duration=5)
+[  261.0s] servers started (76)
+[  261.5s] clients started (76)
+[  277.0s] flows collected (76)
+[  277.1s] done  iperf in 16.2s
+[  277.1s] start summary
+[  277.1s] done  summary in 0.0s
+[  277.1s] start sweep matrix (active=48 repetition=1)
+[  277.1s] done  sweep matrix in 0.0s
+[  277.1s] start idle ping (flows=96)
+[  278.2s] done  idle ping in 1.1s
+[  278.2s] start iperf (flows=96 duration=5)
+[  278.3s] servers started (96)
+[  278.9s] clients started (96)
+[  297.3s] flows collected (96)
+[  297.4s] done  iperf in 19.2s
+[  297.4s] start summary
+[  297.4s] done  summary in 0.0s
+[  297.4s] start sweep matrix (active=48 repetition=2)
+[  297.4s] done  sweep matrix in 0.0s
+[  297.4s] start idle ping (flows=96)
+[  298.5s] done  idle ping in 1.1s
+[  298.5s] start iperf (flows=96 duration=5)
+[  298.7s] servers started (96)
+[  299.2s] clients started (96)
+[  324.5s] flows collected (96)
+[  324.6s] done  iperf in 26.1s
+[  324.6s] start summary
+[  324.6s] done  summary in 0.0s
+[  324.6s] start sweep matrix (active=48 repetition=3)
+[  324.6s] done  sweep matrix in 0.0s
+[  324.6s] start idle ping (flows=96)
+[  325.7s] done  idle ping in 1.1s
+[  325.7s] start iperf (flows=96 duration=5)
+[  325.9s] servers started (96)
+[  326.4s] clients started (96)
+[  346.6s] flows collected (96)
+[  346.7s] done  iperf in 21.0s
+[  346.7s] start summary
+[  346.7s] done  summary in 0.0s
+[  346.7s] start sweep matrix (active=48 repetition=4)
+[  346.7s] done  sweep matrix in 0.0s
+[  346.7s] start idle ping (flows=96)
+[  347.8s] done  idle ping in 1.1s
+[  347.8s] start iperf (flows=96 duration=5)
+[  348.0s] servers started (96)
+[  348.5s] clients started (96)
+[  362.0s] flows collected (96)
+[  362.2s] done  iperf in 14.3s
+[  362.2s] start summary
+[  362.2s] done  summary in 0.0s
+[  362.2s] start sweep matrix (active=48 repetition=5)
+[  362.2s] done  sweep matrix in 0.0s
+[  362.2s] start idle ping (flows=96)
+[  363.3s] done  idle ping in 1.1s
+[  363.3s] start iperf (flows=96 duration=5)
+[  363.4s] servers started (96)
+[  364.0s] clients started (96)
+[  379.5s] flows collected (96)
+[  379.6s] done  iperf in 16.4s
+[  379.6s] start summary
+[  379.6s] done  summary in 0.0s
+[  379.6s] start sweep matrix (active=58 repetition=1)
+[  379.6s] done  sweep matrix in 0.0s
+[  379.6s] start idle ping (flows=116)
+[  380.7s] done  idle ping in 1.1s
+[  380.7s] start iperf (flows=116 duration=5)
+[  381.0s] servers started (116)
+[  381.6s] clients started (116)
+[  392.3s] flows collected (116)
+[  392.5s] done  iperf in 11.7s
+[  392.5s] start summary
+[  392.5s] done  summary in 0.0s
+[  392.5s] start sweep matrix (active=58 repetition=2)
+[  392.5s] done  sweep matrix in 0.0s
+[  392.5s] start idle ping (flows=116)
+[  395.6s] done  idle ping in 3.1s
+[  395.6s] start iperf (flows=116 duration=5)
+[  395.8s] servers started (116)
+[  396.5s] clients started (116)
+[  407.0s] flows collected (116)
+[  407.2s] done  iperf in 11.6s
+[  407.2s] start summary
+[  407.2s] done  summary in 0.0s
+[  407.2s] start sweep matrix (active=58 repetition=3)
+[  407.2s] done  sweep matrix in 0.0s
+[  407.2s] start idle ping (flows=116)
+[  410.3s] done  idle ping in 3.2s
+[  410.3s] start iperf (flows=116 duration=5)
+[  410.5s] servers started (116)
+[  411.2s] clients started (116)
+[  426.5s] flows collected (116)
+[  426.6s] done  iperf in 16.3s
+[  426.6s] start summary
+[  426.6s] done  summary in 0.0s
+[  426.6s] start sweep matrix (active=58 repetition=4)
+[  426.6s] done  sweep matrix in 0.0s
+[  426.6s] start idle ping (flows=116)
+[  427.7s] done  idle ping in 1.1s
+[  427.7s] start iperf (flows=116 duration=5)
+[  428.0s] servers started (116)
+[  428.6s] clients started (116)
+[  442.3s] flows collected (116)
+[  442.5s] done  iperf in 14.7s
+[  442.5s] start summary
+[  442.5s] done  summary in 0.0s
+[  442.5s] start sweep matrix (active=58 repetition=5)
+[  442.5s] done  sweep matrix in 0.0s
+[  442.5s] start idle ping (flows=116)
+[  443.6s] done  idle ping in 1.1s
+[  443.6s] start iperf (flows=116 duration=5)
+[  443.8s] servers started (116)
+[  444.5s] clients started (116)
+[  459.7s] flows collected (116)
+[  459.8s] done  iperf in 16.2s
+[  459.8s] start summary
+[  459.8s] done  summary in 0.0s
+[  459.8s] start sweep matrix (active=68 repetition=1)
+[  459.8s] done  sweep matrix in 0.0s
+[  459.8s] start idle ping (flows=136)
+[  461.0s] done  idle ping in 1.2s
+[  461.0s] start iperf (flows=136 duration=5)
+[  461.2s] servers started (136)
+[  462.0s] clients started (136)
+[  477.6s] flows collected (136)
+[  477.7s] done  iperf in 16.7s
+[  477.7s] start summary
+[  477.7s] done  summary in 0.0s
+[  477.7s] start sweep matrix (active=68 repetition=2)
+[  477.7s] done  sweep matrix in 0.0s
+[  477.7s] start idle ping (flows=136)
+[  478.9s] done  idle ping in 1.2s
+[  478.9s] start iperf (flows=136 duration=5)
+[  479.1s] servers started (136)
+[  479.9s] clients started (136)
+[  495.7s] flows collected (136)
+[  495.9s] done  iperf in 17.0s
+[  495.9s] start summary
+[  495.9s] done  summary in 0.0s
+[  495.9s] start sweep matrix (active=68 repetition=3)
+[  495.9s] done  sweep matrix in 0.0s
+[  495.9s] start idle ping (flows=136)
+[  497.1s] done  idle ping in 1.2s
+[  497.1s] start iperf (flows=136 duration=5)
+[  497.3s] servers started (136)
+[  498.1s] clients started (136)
+[  513.5s] flows collected (136)
+[  513.7s] done  iperf in 16.7s
+[  513.7s] start summary
+[  513.7s] done  summary in 0.0s
+[  513.7s] start sweep matrix (active=68 repetition=4)
+[  513.8s] done  sweep matrix in 0.0s
+[  513.8s] start idle ping (flows=136)
+[  514.9s] done  idle ping in 1.2s
+[  514.9s] start iperf (flows=136 duration=5)
+[  515.2s] servers started (136)
+[  515.9s] clients started (136)
+[  526.4s] flows collected (136)
+[  526.6s] done  iperf in 11.7s
+[  526.6s] start summary
+[  526.6s] done  summary in 0.0s
+[  526.6s] start sweep matrix (active=68 repetition=5)
+[  526.6s] done  sweep matrix in 0.0s
+[  526.6s] start idle ping (flows=136)
+[  529.8s] done  idle ping in 3.2s
+[  529.8s] start iperf (flows=136 duration=5)
+[  530.0s] servers started (136)
+[  530.8s] clients started (136)
+[  546.1s] flows collected (136)
+[  546.3s] done  iperf in 16.6s
+[  546.3s] start summary
+[  546.3s] done  summary in 0.0s
+[  546.3s] start sweep matrix (active=76 repetition=1)
+[  546.3s] done  sweep matrix in 0.0s
+[  546.3s] start idle ping (flows=152)
+[  547.5s] done  idle ping in 1.2s
+[  547.5s] start iperf (flows=152 duration=5)
+[  547.8s] servers started (152)
+[  548.6s] clients started (152)
+[  573.6s] flows collected (152)
+[  573.8s] done  iperf in 26.2s
+[  573.8s] start summary
+[  573.8s] done  summary in 0.0s
+[  573.8s] start sweep matrix (active=76 repetition=2)
+[  573.8s] done  sweep matrix in 0.0s
+[  573.8s] start idle ping (flows=152)
+[  574.9s] done  idle ping in 1.2s
+[  574.9s] start iperf (flows=152 duration=5)
+[  575.2s] servers started (152)
+[  576.0s] clients started (152)
+[  591.4s] flows collected (152)
+[  591.6s] done  iperf in 16.7s
+[  591.6s] start summary
+[  591.6s] done  summary in 0.0s
+[  591.6s] start sweep matrix (active=76 repetition=3)
+[  591.6s] done  sweep matrix in 0.0s
+[  591.6s] start idle ping (flows=152)
+[  594.5s] done  idle ping in 2.9s
+[  594.5s] start iperf (flows=152 duration=5)
+[  594.8s] servers started (152)
+[  595.6s] clients started (152)
+[  614.3s] flows collected (152)
+[  614.5s] done  iperf in 20.1s
+[  614.5s] start summary
+[  614.5s] done  summary in 0.0s
+[  614.5s] start sweep matrix (active=76 repetition=4)
+[  614.5s] done  sweep matrix in 0.0s
+[  614.5s] start idle ping (flows=152)
+[  615.7s] done  idle ping in 1.2s
+[  615.7s] start iperf (flows=152 duration=5)
+[  616.0s] servers started (152)
+[  616.8s] clients started (152)
+[  632.0s] flows collected (152)
+[  632.2s] done  iperf in 16.5s
+[  632.2s] start summary
+[  632.2s] done  summary in 0.0s
+[  632.2s] start sweep matrix (active=76 repetition=5)
+[  632.2s] done  sweep matrix in 0.0s
+[  632.2s] start idle ping (flows=152)
+[  633.4s] done  idle ping in 1.2s
+[  633.4s] start iperf (flows=152 duration=5)
+[  633.7s] servers started (152)
+[  634.6s] clients started (152)
+[  654.0s] flows collected (152)
+[  654.1s] done  iperf in 20.7s
+[  654.1s] start summary
+[  654.1s] done  summary in 0.0s
+[  654.1s] start sweep matrix (active=86 repetition=1)
+[  654.1s] done  sweep matrix in 0.0s
+[  654.1s] start idle ping (flows=172)
+[  655.4s] done  idle ping in 1.2s
+[  655.4s] start iperf (flows=172 duration=5)
+[  655.7s] servers started (172)
+[  656.6s] clients started (172)
+[  670.8s] flows collected (172)
+[  671.0s] done  iperf in 15.6s
+[  671.0s] start summary
+[  671.0s] done  summary in 0.0s
+[  671.0s] start sweep matrix (active=86 repetition=2)
+[  671.0s] done  sweep matrix in 0.0s
+[  671.0s] start idle ping (flows=172)
+[  672.2s] done  idle ping in 1.2s
+[  672.2s] start iperf (flows=172 duration=5)
+[  672.6s] servers started (172)
+[  673.5s] clients started (172)
+[  688.9s] flows collected (172)
+[  689.2s] done  iperf in 16.9s
+[  689.2s] start summary
+[  689.2s] done  summary in 0.0s
+[  689.2s] start sweep matrix (active=86 repetition=3)
+[  689.2s] done  sweep matrix in 0.0s
+[  689.2s] start idle ping (flows=172)
+[  690.4s] done  idle ping in 1.2s
+[  690.4s] start iperf (flows=172 duration=5)
+[  690.7s] servers started (172)
+[  691.6s] clients started (172)
+[  716.7s] flows collected (172)
+[  717.0s] done  iperf in 26.5s
+[  717.0s] start summary
+[  717.0s] done  summary in 0.0s
+[  717.0s] start sweep matrix (active=86 repetition=4)
+[  717.0s] done  sweep matrix in 0.0s
+[  717.0s] start idle ping (flows=172)
+[  718.2s] done  idle ping in 1.2s
+[  718.2s] start iperf (flows=172 duration=5)
+[  718.5s] servers started (172)
+[  719.4s] clients started (172)
+[  734.8s] flows collected (172)
+[  735.0s] done  iperf in 16.9s
+[  735.0s] start summary
+[  735.0s] done  summary in 0.0s
+[  735.0s] start sweep matrix (active=86 repetition=5)
+[  735.0s] done  sweep matrix in 0.0s
+[  735.0s] start idle ping (flows=172)
+[  736.3s] done  idle ping in 1.2s
+[  736.3s] start iperf (flows=172 duration=5)
+[  736.6s] servers started (172)
+[  737.5s] clients started (172)
+[  752.9s] flows collected (172)
+[  753.1s] done  iperf in 16.8s
+[  753.1s] start summary
+[  753.1s] done  summary in 0.0s
+[  753.1s] start sweep matrix (active=96 repetition=1)
+[  753.1s] done  sweep matrix in 0.0s
+[  753.1s] start idle ping (flows=192)
+[  754.4s] done  idle ping in 1.3s
+[  754.4s] start iperf (flows=192 duration=5)
+[  754.7s] servers started (192)
+[  755.7s] clients started (192)
+[  771.1s] flows collected (192)
+[  771.3s] done  iperf in 16.9s
+[  771.3s] start summary
+[  771.3s] done  summary in 0.0s
+[  771.3s] start sweep matrix (active=96 repetition=2)
+[  771.3s] done  sweep matrix in 0.0s
+[  771.3s] start idle ping (flows=192)
+[  772.6s] done  idle ping in 1.3s
+[  772.6s] start iperf (flows=192 duration=5)
+[  772.9s] servers started (192)
+[  774.0s] clients started (192)
+[  797.1s] flows collected (192)
+[  797.4s] done  iperf in 24.8s
+[  797.4s] start summary
+[  797.4s] done  summary in 0.0s
+[  797.4s] start sweep matrix (active=96 repetition=3)
+[  797.4s] done  sweep matrix in 0.0s
+[  797.4s] start idle ping (flows=192)
+[  798.7s] done  idle ping in 1.3s
+[  798.7s] start iperf (flows=192 duration=5)
+[  799.0s] servers started (192)
+[  800.0s] clients started (192)
+[  818.0s] flows collected (192)
+[  818.3s] done  iperf in 19.6s
+[  818.3s] start summary
+[  818.3s] done  summary in 0.0s
+[  818.3s] start sweep matrix (active=96 repetition=4)
+[  818.3s] done  sweep matrix in 0.0s
+[  818.3s] start idle ping (flows=192)
+[  819.5s] done  idle ping in 1.3s
+[  819.5s] start iperf (flows=192 duration=5)
+[  819.9s] servers started (192)
+[  821.0s] clients started (192)
+[  838.9s] flows collected (192)
+[  839.2s] done  iperf in 19.6s
+[  839.2s] start summary
+[  839.2s] done  summary in 0.0s
+[  839.2s] start sweep matrix (active=96 repetition=5)
+[  839.2s] done  sweep matrix in 0.0s
+[  839.2s] start idle ping (flows=192)
+[  840.4s] done  idle ping in 1.3s
+[  840.4s] start iperf (flows=192 duration=5)
+[  840.8s] servers started (192)
+[  841.8s] clients started (192)
+[  861.5s] flows collected (192)
+[  861.7s] done  iperf in 21.3s
+[  861.7s] start summary
+[  861.7s] done  summary in 0.0s
+[  864.8s] done  experiment in 841.6s
+[  864.8s] start mininet stop
+[  875.3s] done  mininet stop in 10.5s
+[  875.3s] run completed

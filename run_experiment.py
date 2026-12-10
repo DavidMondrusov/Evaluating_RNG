@@ -18,9 +18,7 @@ from mininet.net import Mininet
 
 import failures
 from experiments import (
-    failure_static,
     failure_sweep,
-    iperf,
     load_sweep,
     path_length,
     shortest_path_length,
@@ -48,12 +46,9 @@ from tc_batch import BatchedTCIntf, batched_tc, flush_tc
 from topologies import (
     azure_clos,
     generalized_fat_tree,
-    jupiter,
-    leaf_spine,
-    rail_optimized,
     rng,
 )
-from traffic import _support, clique, hub, matching, uniform_random
+from traffic import _support, clique, hub, matching
 
 
 ROOT = Path(__file__).resolve().parent
@@ -84,43 +79,6 @@ TOPOLOGIES = {
             "spines_per_podset",
         ),
     },
-    "Leaf-spine Clos": {
-        "builder": leaf_spine.build_topology,
-        "parameters": dict(leaf_spine.DEFAULT_PARAMETERS),
-        "validator": leaf_spine.validate_parameters,
-        "prompts": (
-            "leaves",
-            "spines",
-            "hosts_per_leaf",
-            "leaf_oversubscription",
-        ),
-    },
-    "Jupiter direct-connect": {
-        "builder": jupiter.build_topology,
-        "parameters": dict(jupiter.DEFAULT_PARAMETERS),
-        "validator": lambda parameters: jupiter.validate_parameters(
-            **parameters
-        ),
-        "prompts": (
-            "blocks",
-            "middle_blocks",
-            "tors_per_block",
-            "hosts_per_tor",
-        ),
-    },
-    "Rail-optimized": {
-        "builder": rail_optimized.build_topology,
-        "parameters": dict(rail_optimized.DEFAULT_PARAMETERS),
-        "validator": lambda parameters: rail_optimized.validate_parameters(
-            **parameters
-        ),
-        "prompts": (
-            "scalable_units",
-            "servers_per_unit",
-            "gpus_per_server",
-            "spine_count",
-        ),
-    },
 }
 TRAFFIC_MODELS = {
     "Matching host pairs": {
@@ -137,11 +95,6 @@ TRAFFIC_MODELS = {
         "builder": clique.build_traffic,
         "parameters": {"demand_mbps": 1.0, "seed": 1},
         "scope": "tor",
-    },
-    "Uniform random host pairs": {
-        "builder": uniform_random.build_traffic,
-        "parameters": {"flow_count": 8, "demand_mbps": 1.0, "seed": 1},
-        "scope": "host",
     },
 }
 EXPERIMENTS = {
@@ -164,11 +117,6 @@ EXPERIMENTS = {
             "pair_sample": static_experiment.DEFAULT_PAIR_SAMPLE,
             "pair_seed": static_experiment.DEFAULT_PAIR_SEED,
         },
-        "requires_network": False,
-    },
-    "Static failure test": {
-        "runner": failure_static.run,
-        "parameters": dict(failure_static.DEFAULT_PARAMETERS),
         "requires_network": False,
     },
     "Failure sweep": {
@@ -202,13 +150,6 @@ EXPERIMENTS = {
         "requires_network": False,
         "needs_routing": True,
     },
-    "UDP per-flow probe": {
-        "runner": iperf.run,
-        "parameters": {"duration_seconds": 5, "concurrent": False},
-        "requires_network": True,
-        "uses_traffic_demand": True,
-        "needs_traffic_seed": True,
-    },
     "Oversubscription rate search": {
         "runner": rate_search.run,
         "parameters": dict(rate_search.DEFAULT_PARAMETERS),
@@ -229,20 +170,15 @@ EXPERIMENT_LABELS = {
     "Oversubscription rate search": "rate",
     "Oversubscription binary search": "bsearch",
     "Static topology analysis": "static",
-    "Static failure test": "fail",
     "Failure sweep": "fsweep",
     "Spraypoint path length distribution": "paths",
     "RNG oversubscription model": "osmodel",
     "Max-concurrent-flow LP": "mcf",
-    "UDP per-flow probe": "iperf",
 }
 TOPOLOGY_LABELS = {
     "RNG random graph": "rng",
     "Clos fat-tree": "clos",
     "Azure Clos": "az",
-    "Leaf-spine Clos": "lsp",
-    "Jupiter direct-connect": "jup",
-    "Rail-optimized": "rail",
 }
 ROUTING_LABELS = {
     "ECMP shortest path": "ecmp",
@@ -718,21 +654,12 @@ def normalize_failure(failure, topology_name, routing_name, experiments, locatio
     if not isinstance(seed, int) or isinstance(seed, bool):
         raise ValueError(f"{location}.seed must be an integer")
     for experiment in experiments:
-        if experiment["name"] in ("Static failure test", "Failure sweep"):
+        if experiment["name"] == "Failure sweep":
             raise ValueError(
                 f"{location}: remove either the \"failure\" block or the "
                 f"{experiment['name']} experiment. That experiment removes "
                 "failed links or switches of its own, so the run would "
                 "have both failures."
-            )
-        if (
-            experiment["name"] == "UDP per-flow probe"
-            and not experiment["parameters"]["concurrent"]
-        ):
-            raise ValueError(
-                f"{location}: set \"concurrent\": true on the UDP per-flow "
-                "probe. Without it, the probe stops at the first flow that "
-                "fails, for example a flow whose host lost its switch."
             )
     return {"mode": mode, **size, "seed": seed}
 

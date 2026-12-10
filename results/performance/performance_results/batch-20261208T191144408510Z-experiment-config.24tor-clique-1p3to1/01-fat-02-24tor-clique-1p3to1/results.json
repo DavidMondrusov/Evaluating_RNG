@@ -1,0 +1,4801 @@
+{
+  "completed_at": "2026-12-08T19:22:33.891728+00:00",
+  "config_source": "/home/rng/Evaluating_RNG/dynamic_results/experiment-config.24tor-clique-1p3to1.json",
+  "experiments": [
+    {
+      "active_fractions": [
+        0.125,
+        0.20833333333333334,
+        0.3333333333333333,
+        0.4166666666666667,
+        0.5,
+        0.625,
+        0.7083333333333334,
+        0.8333333333333334,
+        0.9166666666666666,
+        1.0
+      ],
+      "csv_file": "load-sweep.csv",
+      "leaf_count": 24,
+      "log_file": "load-sweep.log.gz",
+      "matrix_repetitions": 5,
+      "measurements": [
+        {
+          "active_fraction": 0.125,
+          "active_leaf_count": 3,
+          "aggregate_offered_to_delivered_ratio": 1.0236806223709594,
+          "delivered_mbps": 18.6982784,
+          "failed_flow_count": 0,
+          "flow_count": 6,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.119695458887137,
+          "max_oversubscription_ratio": 1.167627024014191,
+          "mean_idle_rtt_ms": 10.604566666666667,
+          "mean_loaded_rtt_ms": 68.2059,
+          "measured_flow_count": 6,
+          "measured_offered_mbps": 19.06412478336222,
+          "min_aggregate_offered_to_delivered_ratio": 0.9996095541075408,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.97128757376,
+          "offered_mbps": 19.06412478336222,
+          "oversubscription_ratio": 1.0335254048028382,
+          "packet_loss_percent": 2.1436118592449604,
+          "sent_mbps": 19.069904182906292,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.20833333333333334,
+          "active_leaf_count": 5,
+          "aggregate_offered_to_delivered_ratio": 1.0140087856383735,
+          "delivered_mbps": 41.12756928,
+          "failed_flow_count": 0,
+          "flow_count": 20,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0648824605226128,
+          "max_oversubscription_ratio": 1.3689861160555972,
+          "mean_idle_rtt_ms": 11.07038,
+          "mean_loaded_rtt_ms": 62.04374,
+          "measured_flow_count": 20,
+          "measured_offered_mbps": 41.59445407279029,
+          "min_aggregate_offered_to_delivered_ratio": 0.9993402627405936,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.9288352527359999,
+          "offered_mbps": 41.59445407279029,
+          "oversubscription_ratio": 1.0924437722446005,
+          "packet_loss_percent": 1.386065905780378,
+          "sent_mbps": 41.62160341982553,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.3333333333333333,
+          "active_leaf_count": 8,
+          "aggregate_offered_to_delivered_ratio": 1.0095120603970182,
+          "delivered_mbps": 66.95163424,
+          "failed_flow_count": 0,
+          "flow_count": 56,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.036772450041361,
+          "max_oversubscription_ratio": 1.2905476521556973,
+          "mean_idle_rtt_ms": 11.208971428571427,
+          "mean_loaded_rtt_ms": 31.873978571428573,
+          "measured_flow_count": 56,
+          "measured_offered_mbps": 67.59098786828422,
+          "min_aggregate_offered_to_delivered_ratio": 0.9988764444370491,
+          "min_oversubscription_ratio": 1.0,
+          "minimum_flow_rate_fraction": 0.930559881152,
+          "offered_mbps": 67.59098786828422,
+          "oversubscription_ratio": 1.0851184257525273,
+          "packet_loss_percent": 1.0119565969101063,
+          "sent_mbps": 67.65249950333904,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.4166666666666667,
+          "active_leaf_count": 10,
+          "aggregate_offered_to_delivered_ratio": 1.0237981221334795,
+          "delivered_mbps": 81.31951583999995,
+          "failed_flow_count": 0,
+          "flow_count": 90,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.078172473514609,
+          "max_oversubscription_ratio": 1.5025958721270896,
+          "mean_idle_rtt_ms": 11.182451111111112,
+          "mean_loaded_rtt_ms": 45.81997555555556,
+          "measured_flow_count": 90,
+          "measured_offered_mbps": 83.18890814558057,
+          "min_aggregate_offered_to_delivered_ratio": 0.9989318072159723,
+          "min_oversubscription_ratio": 1.0001744304206655,
+          "minimum_flow_rate_fraction": 0.8658134817919999,
+          "offered_mbps": 83.18890814558057,
+          "oversubscription_ratio": 1.1917577831958037,
+          "packet_loss_percent": 2.319886287859152,
+          "sent_mbps": 83.25975332264062,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.5,
+          "active_leaf_count": 12,
+          "aggregate_offered_to_delivered_ratio": 1.0118100172970768,
+          "delivered_mbps": 102.79178495999994,
+          "failed_flow_count": 0,
+          "flow_count": 132,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0373210769807621,
+          "max_oversubscription_ratio": 1.2086097232326587,
+          "mean_idle_rtt_ms": 11.24916515151515,
+          "mean_loaded_rtt_ms": 55.32696666666667,
+          "measured_flow_count": 132,
+          "measured_offered_mbps": 103.98613518197585,
+          "min_aggregate_offered_to_delivered_ratio": 0.9990934168787476,
+          "min_oversubscription_ratio": 1.00109880604952,
+          "minimum_flow_rate_fraction": 0.9150649093119998,
+          "offered_mbps": 103.98613518197585,
+          "oversubscription_ratio": 1.0993268449170523,
+          "packet_loss_percent": 1.2237042056873015,
+          "sent_mbps": 104.06502490463265,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.625,
+          "active_leaf_count": 15,
+          "aggregate_offered_to_delivered_ratio": 1.0105109490704005,
+          "delivered_mbps": 128.6425481599999,
+          "failed_flow_count": 0,
+          "flow_count": 210,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0244536734747565,
+          "max_oversubscription_ratio": 1.69903030702316,
+          "mean_idle_rtt_ms": 11.353859047619046,
+          "mean_loaded_rtt_ms": 54.51786571428571,
+          "measured_flow_count": 210,
+          "measured_offered_mbps": 129.98266897746996,
+          "min_aggregate_offered_to_delivered_ratio": 0.9990814003132379,
+          "min_oversubscription_ratio": 1.0009137942576056,
+          "minimum_flow_rate_fraction": 0.843388178304,
+          "offered_mbps": 129.98266897746996,
+          "oversubscription_ratio": 1.2260775444561278,
+          "packet_loss_percent": 1.1171105744004861,
+          "sent_mbps": 130.09573665485482,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.7083333333333334,
+          "active_leaf_count": 17,
+          "aggregate_offered_to_delivered_ratio": 1.027842821690586,
+          "delivered_mbps": 143.32888863999992,
+          "failed_flow_count": 0,
+          "flow_count": 272,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.035743648396379,
+          "max_oversubscription_ratio": 1.3805707507001457,
+          "mean_idle_rtt_ms": 11.340438235294116,
+          "mean_loaded_rtt_ms": 122.33082279411772,
+          "measured_flow_count": 272,
+          "measured_offered_mbps": 147.31369150779932,
+          "min_aggregate_offered_to_delivered_ratio": 1.0188197673682264,
+          "min_oversubscription_ratio": 1.226383395633139,
+          "minimum_flow_rate_fraction": 0.776716631488,
+          "offered_mbps": 147.31369150779932,
+          "oversubscription_ratio": 1.2898384135894374,
+          "packet_loss_percent": 2.7774067040322237,
+          "sent_mbps": 147.4234150501498,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.8333333333333334,
+          "active_leaf_count": 20,
+          "aggregate_offered_to_delivered_ratio": 1.0398092414845999,
+          "delivered_mbps": 166.70292351999996,
+          "failed_flow_count": 0,
+          "flow_count": 380,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0624769714395732,
+          "max_oversubscription_ratio": 2.0220480692072837,
+          "mean_idle_rtt_ms": 11.31934210526316,
+          "mean_loaded_rtt_ms": 160.81787894736843,
+          "measured_flow_count": 380,
+          "measured_offered_mbps": 173.31022530329346,
+          "min_aggregate_offered_to_delivered_ratio": 1.0221699612252615,
+          "min_oversubscription_ratio": 1.3292347865306844,
+          "minimum_flow_rate_fraction": 0.632368070656,
+          "offered_mbps": 173.31022530329346,
+          "oversubscription_ratio": 1.620422934183819,
+          "packet_loss_percent": 3.890409969498063,
+          "sent_mbps": 173.45081753432325,
+          "valid": true
+        },
+        {
+          "active_fraction": 0.9166666666666666,
+          "active_leaf_count": 22,
+          "aggregate_offered_to_delivered_ratio": 1.0427923010932019,
+          "delivered_mbps": 182.5690544000004,
+          "failed_flow_count": 1,
+          "flow_count": 462,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0477850698139834,
+          "max_oversubscription_ratio": 1.7662593208076032,
+          "mean_idle_rtt_ms": 11.32088658008657,
+          "mean_loaded_rtt_ms": 182.2178645021645,
+          "measured_flow_count": 461,
+          "measured_offered_mbps": 190.3764683227426,
+          "min_aggregate_offered_to_delivered_ratio": 1.0357765744323644,
+          "min_oversubscription_ratio": 1.2651439327896856,
+          "minimum_flow_rate_fraction": 0.6237101533439999,
+          "offered_mbps": 190.6412478336226,
+          "oversubscription_ratio": 1.6298400204665149,
+          "packet_loss_percent": 4.182688018398788,
+          "sent_mbps": 190.53834395996614,
+          "valid": false
+        },
+        {
+          "active_fraction": 1.0,
+          "active_leaf_count": 24,
+          "aggregate_offered_to_delivered_ratio": 1.0419943557305589,
+          "delivered_mbps": 198.13464576000064,
+          "failed_flow_count": 6,
+          "flow_count": 552,
+          "matrix_repetitions": 5,
+          "max_aggregate_offered_to_delivered_ratio": 1.0520624596464914,
+          "max_oversubscription_ratio": 1.8348709481419723,
+          "mean_idle_rtt_ms": 11.325570652173912,
+          "mean_loaded_rtt_ms": 178.0945865942029,
+          "measured_flow_count": 548,
+          "measured_offered_mbps": 206.44644206169397,
+          "min_aggregate_offered_to_delivered_ratio": 1.0304930769752978,
+          "min_oversubscription_ratio": 1.3442537381180015,
+          "minimum_flow_rate_fraction": 0.6661323011839999,
+          "offered_mbps": 207.9722703639521,
+          "oversubscription_ratio": 1.5175651229639318,
+          "packet_loss_percent": 4.103050428560818,
+          "sent_mbps": 206.61287761118356,
+          "valid": false
+        }
+      ],
+      "name": "Load sweep",
+      "parameters": {
+        "active_fractions": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "duration_seconds": 5,
+        "matrix_repetitions": 5,
+        "rate_divisor": 2.308,
+        "streams_per_flow": 1
+      },
+      "rate_divisor": 2.308,
+      "streams_per_flow": 1,
+      "traffic_scope": "tor"
+    }
+  ],
+  "machine": "rng",
+  "routing": {
+    "name": "ECMP shortest path",
+    "parameters": {
+      "per_switch_hash": true
+    }
+  },
+  "routing_setup": {
+    "deployed": true,
+    "deployment_mode": "ecmp",
+    "flow_count": 1632,
+    "group_count": 40,
+    "per_switch_hash": true,
+    "switch_count": 34
+  },
+  "run_id": "20261208T191144408746Z",
+  "run_name": "fat-02-24tor-clique-1p3to1",
+  "software": {
+    "fnss": "0.9.1",
+    "mininet_module_path": "/home/rng/mininet-env/lib/python3.10/site-packages/mininet/__init__.py",
+    "networkx": "3.4.2",
+    "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]"
+  },
+  "started_at": "2026-12-08T19:11:44.413734+00:00",
+  "status": "completed",
+  "teardown": {
+    "del_dp_s": 0.83,
+    "delete_bridges_s": 0.01,
+    "delete_links_s": 0.66,
+    "link_errors": "",
+    "net_stop_rest_s": 0.03,
+    "offline": true,
+    "start_vswitchd_s": 0.05,
+    "stop_vswitchd_s": 0.19
+  },
+  "topology": {
+    "edge_count": 112,
+    "edges": [
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor3"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor4"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor5"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg1",
+        "target": "tor6"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg1",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg1",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor3"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor4"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor5"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg2",
+        "target": "tor6"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg2",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg2",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor1",
+        "target": "host1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor1",
+        "target": "host2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor2",
+        "target": "host3"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor2",
+        "target": "host4"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor3",
+        "target": "host5"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor3",
+        "target": "host6"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor4",
+        "target": "host7"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor4",
+        "target": "host8"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor5",
+        "target": "host9"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor5",
+        "target": "host10"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor6",
+        "target": "host11"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor6",
+        "target": "host12"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor7"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor8"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor9"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor10"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor11"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg3",
+        "target": "tor12"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg3",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg3",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor7"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor8"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor9"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor10"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor11"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg4",
+        "target": "tor12"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg4",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg4",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor7",
+        "target": "host13"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor7",
+        "target": "host14"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor8",
+        "target": "host15"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor8",
+        "target": "host16"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor9",
+        "target": "host17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor9",
+        "target": "host18"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor10",
+        "target": "host19"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor10",
+        "target": "host20"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor11",
+        "target": "host21"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor11",
+        "target": "host22"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor12",
+        "target": "host23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor12",
+        "target": "host24"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor13"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor14"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor15"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor16"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg5",
+        "target": "tor18"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg5",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg5",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor13"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor14"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor15"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor16"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor17"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg6",
+        "target": "tor18"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg6",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg6",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor13",
+        "target": "host25"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor13",
+        "target": "host26"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor14",
+        "target": "host27"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor14",
+        "target": "host28"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor15",
+        "target": "host29"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor15",
+        "target": "host30"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor16",
+        "target": "host31"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor16",
+        "target": "host32"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor17",
+        "target": "host33"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor17",
+        "target": "host34"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor18",
+        "target": "host35"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor18",
+        "target": "host36"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor19"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor20"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor21"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor22"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg7",
+        "target": "tor24"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg7",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg7",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor19"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor20"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor21"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor22"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor23"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "aggregation_edge"
+        },
+        "source": "agg8",
+        "target": "tor24"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg8",
+        "target": "spine1"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "core_aggregation"
+        },
+        "source": "agg8",
+        "target": "spine2"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor19",
+        "target": "host37"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor19",
+        "target": "host38"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor20",
+        "target": "host39"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor20",
+        "target": "host40"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor21",
+        "target": "host41"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor21",
+        "target": "host42"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor22",
+        "target": "host43"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor22",
+        "target": "host44"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor23",
+        "target": "host45"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor23",
+        "target": "host46"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor24",
+        "target": "host47"
+      },
+      {
+        "attributes": {
+          "buffer": 1000,
+          "capacity": 10.0,
+          "delay": 1,
+          "type": "edge_leaf"
+        },
+        "source": "tor24",
+        "target": "host48"
+      }
+    ],
+    "name": "Clos fat-tree",
+    "node_count": 82,
+    "nodes": [
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg1"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg2"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor1"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host1"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host2"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor2"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host3"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host4"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor3"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host5"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host6"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor4"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host7"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host8"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor5"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host9"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host10"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor6"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host11"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host12"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg3"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg4"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor7"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host13"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host14"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor8"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host15"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host16"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor9"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host17"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host18"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor10"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host19"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host20"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor11"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host21"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host22"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor12"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host23"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host24"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg5"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg6"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor13"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host25"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host26"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor14"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host27"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host28"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor15"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host29"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host30"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor16"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host31"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host32"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor17"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host33"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host34"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor18"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host35"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host36"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg7"
+      },
+      {
+        "attributes": {
+          "layer": "aggregation",
+          "type": "switch"
+        },
+        "id": "agg8"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor19"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host37"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host38"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor20"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host39"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host40"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor21"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host41"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host42"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor22"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host43"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host44"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor23"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host45"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host46"
+      },
+      {
+        "attributes": {
+          "layer": "edge",
+          "type": "switch"
+        },
+        "id": "tor24"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host47"
+      },
+      {
+        "attributes": {
+          "layer": "leaf",
+          "type": "host"
+        },
+        "id": "host48"
+      },
+      {
+        "attributes": {
+          "layer": "core",
+          "type": "switch"
+        },
+        "id": "spine1"
+      },
+      {
+        "attributes": {
+          "layer": "core",
+          "type": "switch"
+        },
+        "id": "spine2"
+      }
+    ],
+    "parameters": {
+      "aggregation_radix": 128,
+      "buffer_packets": 1000,
+      "delay_ms": 1,
+      "host_link_mbps": 10.0,
+      "hosts_per_tor": 2,
+      "radix": 4,
+      "spine_radix": 256,
+      "tors": 24,
+      "tors_per_pod": 6
+    }
+  },
+  "traffic": {
+    "demand_mbps": 1.0,
+    "file": "traffic-matrix.xml",
+    "flow_count": 552,
+    "flows": [
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host2",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host1",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host46",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host45",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host48",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host47",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host6",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host5",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host9",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host10",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host12",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host11",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host18",
+        "source_node": "host19"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host17",
+        "source_node": "host20"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host21",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host22",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host23",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host24",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host31",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host32",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host33",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host34",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host3",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host4",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host41",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host42",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host47",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host48",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host7",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host8",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host10",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host9",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host15",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host16",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host17",
+        "source_node": "host1"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host18",
+        "source_node": "host2"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host1",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host2",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host19",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host20",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host27",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host28",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host33",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host34",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host35",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host36",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host3",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host4",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host39",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host40",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host41",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host42",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host43",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host44",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host45",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host46",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host47",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host48",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host5",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host6",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host11",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host12",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host13",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host14",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host17",
+        "source_node": "host25"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host18",
+        "source_node": "host26"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host2",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host1",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host20",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host19",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host22",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host21",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host36",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host35",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host38",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host37",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host4",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host3",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host48",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host47",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host6",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host5",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host8",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host7",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host9",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host10",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host12",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host11",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host16",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host15",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host18",
+        "source_node": "host27"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host17",
+        "source_node": "host28"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host1",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host2",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host19",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host20",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host25",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host26",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host27",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host28",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host37",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host38",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host41",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host42",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host5",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host6",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host11",
+        "source_node": "host29"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host12",
+        "source_node": "host30"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host2",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host1",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host20",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host19",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host24",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host23",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host30",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host29",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host32",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host31",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host38",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host37",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host40",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host39",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host44",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host43",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host46",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host45",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host9",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host10",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host14",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host13",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host16",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host15",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host18",
+        "source_node": "host35"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host17",
+        "source_node": "host36"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host1",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host2",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host19",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host20",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host23",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host24",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host25",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host26",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host31",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host32",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host39",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host40",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host41",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host42",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host43",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host44",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host45",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host46",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host10",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host9",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host17",
+        "source_node": "host37"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host18",
+        "source_node": "host38"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host1",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host2",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host19",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host20",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host27",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host28",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host29",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host30",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host31",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host32",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host3",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host4",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host41",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host42",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host43",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host44",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host45",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host46",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host5",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host6",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host7",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host8",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host11",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host12",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host15",
+        "source_node": "host39"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host16",
+        "source_node": "host40"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host1",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host2",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host19",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host20",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host21",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host22",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host23",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host24",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host27",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host28",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host29",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host30",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host3",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host4",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host41",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host42",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host45",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host46",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host47",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host48",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host5",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host6",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host10",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host9",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host17",
+        "source_node": "host43"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host18",
+        "source_node": "host44"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host2",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host1",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host22",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host21",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host24",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host23",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host28",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host27",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host30",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host29",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host32",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host31",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host34",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host33",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host48",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host47",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host6",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host5",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host9",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host10",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host12",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host11",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host16",
+        "source_node": "host45"
+      },
+      {
+        "demand_mbps": 0.8333333333333334,
+        "destination_node": "host15",
+        "source_node": "host46"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host2",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host1",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host22",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host21",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host34",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host33",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host36",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host35",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host38",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host37",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host4",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host3",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host48",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host47",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host8",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host7",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host9",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host10",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host14",
+        "source_node": "host5"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host13",
+        "source_node": "host6"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host1",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host2",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host31",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host32",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host35",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host36",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host37",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host38",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host41",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host42",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host43",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host44",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host5",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host6",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host7",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host8",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host10",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host9",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host15",
+        "source_node": "host11"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host16",
+        "source_node": "host12"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host2",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host1",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host20",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host19",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host24",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host23",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host28",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host27",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host30",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host29",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host34",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host33",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host38",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host37",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host40",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host39",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host42",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host41",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host44",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host43",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host46",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host45",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host8",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host7",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host9",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host10",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host12",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host11",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host16",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host15",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host18",
+        "source_node": "host13"
+      },
+      {
+        "demand_mbps": 0.625,
+        "destination_node": "host17",
+        "source_node": "host14"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host19",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host20",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host23",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host24",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host25",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host26",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host29",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host30",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host31",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host32",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host35",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host36",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host37",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host38",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host3",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host4",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host39",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host40",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host41",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host42",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host47",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host48",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host10",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host9",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host11",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host12",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host13",
+        "source_node": "host21"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host14",
+        "source_node": "host22"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host20",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host19",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host26",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host25",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host28",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host27",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host30",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host29",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host4",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host3",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host40",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host39",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host42",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host41",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host48",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host47",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host6",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host5",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host8",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host7",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host9",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host10",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host12",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host11",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host16",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host15",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host18",
+        "source_node": "host23"
+      },
+      {
+        "demand_mbps": 0.7142857142857143,
+        "destination_node": "host17",
+        "source_node": "host24"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host20",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host19",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host24",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host23",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host26",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host25",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host28",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host27",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host30",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host29",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host42",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host41",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host44",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host43",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host48",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host47",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host6",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host5",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host14",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host13",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host18",
+        "source_node": "host31"
+      },
+      {
+        "demand_mbps": 0.9090909090909091,
+        "destination_node": "host17",
+        "source_node": "host32"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host19",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host20",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host21",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host22",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host23",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host24",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host27",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host28",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host29",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host30",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host31",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host32",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host35",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host36",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host37",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host38",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host39",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host40",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host41",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host42",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host43",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host44",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host47",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host48",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host7",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host8",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host11",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host12",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host17",
+        "source_node": "host33"
+      },
+      {
+        "demand_mbps": 0.6666666666666666,
+        "destination_node": "host18",
+        "source_node": "host34"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host20",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host19",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host30",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host29",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host32",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host31",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host34",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host33",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host36",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host35",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host38",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host37",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host46",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host45",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host48",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host47",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host12",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host11",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host14",
+        "source_node": "host3"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host13",
+        "source_node": "host4"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host20",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host19",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host28",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host27",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host36",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host35",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host4",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host3",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host46",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host45",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host6",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host5",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host8",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host7",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host9",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host10",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host18",
+        "source_node": "host41"
+      },
+      {
+        "demand_mbps": 1.1111111111111112,
+        "destination_node": "host17",
+        "source_node": "host42"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host19",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host20",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host21",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host22",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host25",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host26",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host29",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host30",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host31",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host32",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host35",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host36",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host37",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host38",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host3",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host4",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host43",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host44",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host45",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host46",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host47",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host48",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host10",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host9",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host15",
+        "source_node": "host7"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host16",
+        "source_node": "host8"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host19",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host20",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host21",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host22",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host25",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host26",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host29",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host30",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host31",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host32",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host33",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host34",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host37",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host38",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host3",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host4",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host41",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host42",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host43",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host44",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host47",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host48",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host5",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host6",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host10",
+        "source_node": "host15"
+      },
+      {
+        "demand_mbps": 0.7692307692307693,
+        "destination_node": "host9",
+        "source_node": "host16"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host22",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host21",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host30",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host29",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host4",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host3",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host40",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host39",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host46",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host45",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host48",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host47",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host6",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host5",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host8",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host7",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host12",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host11",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host16",
+        "source_node": "host17"
+      },
+      {
+        "demand_mbps": 1.0,
+        "destination_node": "host15",
+        "source_node": "host18"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host26",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host25",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host30",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host29",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host32",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host31",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host34",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host33",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host4",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host3",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host40",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host39",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host18",
+        "source_node": "host10"
+      },
+      {
+        "demand_mbps": 1.4285714285714286,
+        "destination_node": "host17",
+        "source_node": "host9"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host29",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host30",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host35",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host36",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host37",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host38",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host39",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host40",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host41",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host42",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host10",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host9",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host11",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host12",
+        "source_node": "host48"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host13",
+        "source_node": "host47"
+      },
+      {
+        "demand_mbps": 1.25,
+        "destination_node": "host14",
+        "source_node": "host48"
+      }
+    ],
+    "matrix_flow_count": 276,
+    "name": "Clique",
+    "scope": "tor",
+    "seed": 1,
+    "volume_unit": "Mbps"
+  },
+  "working_directory": "/home/rng/Evaluating_RNG"
+}

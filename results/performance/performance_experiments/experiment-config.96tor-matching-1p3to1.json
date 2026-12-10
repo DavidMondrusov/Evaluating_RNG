@@ -1,0 +1,242 @@
+{
+  "runs": [
+    {
+      "name": "az-07-96tor-matching-1p3to1",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "matrix_repetitions": 5,
+          "rate_divisor": 1.185
+        }
+      ]
+    },
+    {
+      "name": "fat-07-96tor-matching-1p3to1",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "matrix_repetitions": 5,
+          "rate_divisor": 2.823
+        }
+      ]
+    },
+    {
+      "name": "rng-07-96tor-matching-1p3to1",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "per_switch_hash": true,
+          "p": 4,
+          "h": 2
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "matrix_repetitions": 5,
+          "rate_divisor": 6.423
+        }
+      ]
+    },
+    {
+      "name": "rng-07-96tor-matching-graph2-1p3to1",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 2,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "per_switch_hash": true,
+          "p": 4,
+          "h": 2
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "matrix_repetitions": 5,
+          "rate_divisor": 6.785
+        }
+      ]
+    },
+    {
+      "name": "rng-07-96tor-matching-graph3-1p3to1",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 3,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "per_switch_hash": true,
+          "p": 4,
+          "h": 2
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "demand_mbps": 1.0,
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "matrix_repetitions": 5,
+          "rate_divisor": 7.085
+        }
+      ]
+    }
+  ]
+}

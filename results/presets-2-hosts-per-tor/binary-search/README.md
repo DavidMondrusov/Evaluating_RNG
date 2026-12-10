@@ -112,3 +112,30 @@ lengths, same fabric and traffic:
   It cannot go below the host link divisor.
 - The divisors hold for all ToRs active. With fewer active ToRs a fabric
   carries more.
+
+## Load-sweep divisors at 10 Mbps host links
+
+The load sweep should keep `host_link_mbps` at the binary-search baseline of
+10 Mbps and change `rate_divisor`. A passing divisor `D` is the rate at
+which the fabric passed; offering 1.3 times that load uses
+`rate_divisor = D / 1.3`.
+
+The divisor cannot be lower than the host-link divisor `H`, or endpoint
+links become the bottleneck. Thus the maximum load factor relative to the
+passing rate is `D / H`. For a 1.3:1 target, use `D / 1.3` when that is at
+least `H`; otherwise use `H`, which gives the maximum host-link-limited load.
+The RNG values below are per graph seed, matching the three RNG runs in the
+load-sweep configs. Divisors are rounded to 0.001. Where the maximum is
+below 1.3, the table reports that maximum instead. Azure Clique is excluded
+from the 24-ToR Clique sweep.
+
+| Pattern | Fabric | Passing divisor D | Host-link divisor H | `rate_divisor` | Achieved load factor |
+|---|---|---:|---:|---:|---:|
+| Matching, 96 ToRs | RNG, seeds 1 / 2 / 3 | 8.35 / 8.82 / 9.21 | 1 | 6.423 / 6.785 / 7.085 | 1.30 / 1.30 / 1.30 |
+| Matching, 96 ToRs | Fat tree | 3.67 | 1 | 2.823 | 1.30 |
+| Matching, 96 ToRs | Azure Clos | 1.54 | 1 | 1.185 | 1.30 |
+| Hub, 96 ToRs | RNG, seeds 1 / 2 / 3 | 153.0 / 146.5 / 174.2 | 95 | 117.692 / 112.692 / 134.000 | 1.30 / 1.30 / 1.30 |
+| Hub, 96 ToRs | Fat tree | 128.7 | 95 | 99.000 | 1.30 |
+| Hub, 96 ToRs | Azure Clos | 123.2 | 95 | 95 | 1.297 |
+| Clique, 24 ToRs | RNG, seeds 1 / 2 / 3 | 6.80 / 7.46 / 7.46 | 1.43 | 5.231 / 5.738 / 5.738 | 1.30 / 1.30 / 1.30 |
+| Clique, 24 ToRs | Fat tree | 3.00 | 1.43 | 2.308 | 1.30 |
