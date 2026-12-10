@@ -1,0 +1,589 @@
+{
+  "runs": [
+    {
+      "name": "rng-07-matching",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 8.79,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 5.86,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 4.39,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 2.93,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "fat-07-matching",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 3.67,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 2.45,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 1.83,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 1.22,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "az-07-matching",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Matching host pairs",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 1.54,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 1.03,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "rng-07-hub",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 96,
+          "d": 14,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 1.4285714285714286,
+          "seed": 1,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 2,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 157.91,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 105.27,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "fat-07-hub",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 96,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 128.65,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "az-07-hub",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 6,
+          "tors_per_pod": 8,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 8,
+          "inter_podset_links": 6,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Hub",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 123.2,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "rng-02-clique",
+      "topology": {
+        "name": "RNG random graph",
+        "parameters": {
+          "n": 24,
+          "d": 4,
+          "hosts_per_switch": 2,
+          "host_link_mbps": 10,
+          "fabric_link_mbps": 5.0,
+          "seed": 1,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "Spraypoint",
+        "parameters": {
+          "p": 4,
+          "h": 1,
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 7.24,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 4.83,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 3.62,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 2.41,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "fat-02-clique",
+      "topology": {
+        "name": "Clos fat-tree",
+        "parameters": {
+          "tors": 24,
+          "hosts_per_tor": 2,
+          "tors_per_pod": 6,
+          "aggregation_radix": 128,
+          "spine_radix": 256,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 3.0,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 2.0,
+          "wait_for_empty_queues": true
+        },
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 1.5,
+          "wait_for_empty_queues": true
+        }
+      ]
+    },
+    {
+      "name": "az-02-clique",
+      "topology": {
+        "name": "Azure Clos",
+        "parameters": {
+          "podsets": 2,
+          "pods_per_podset": 3,
+          "tors_per_pod": 4,
+          "servers_per_tor": 2,
+          "tier1_per_pod": 2,
+          "spines_per_podset": 4,
+          "inter_podset_links": 3,
+          "host_link_mbps": 10,
+          "buffer_packets": 1000
+        }
+      },
+      "routing": {
+        "name": "ECMP shortest path",
+        "parameters": {
+          "per_switch_hash": true
+        }
+      },
+      "traffic": {
+        "name": "Clique",
+        "seed": 1
+      },
+      "experiments": [
+        {
+          "name": "Load sweep",
+          "duration_seconds": 5,
+          "active_fractions": [
+            0.125,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+          ],
+          "matrix_repetitions": 1,
+          "streams_per_flow": 16,
+          "rate_divisor": 1.43,
+          "wait_for_empty_queues": true
+        }
+      ]
+    }
+  ]
+}

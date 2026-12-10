@@ -106,6 +106,7 @@ EXPERIMENTS = {
             "matrix_repetitions": 1,
             "streams_per_flow": 1,
             "rate_divisor": 1,
+            "wait_for_empty_queues": False,
         },
         "requires_network": True,
         "needs_topology": True,
@@ -494,6 +495,12 @@ def normalize_run_config(config, location):
         ):
             raise ValueError(
                 f"{experiment_location}.concurrent must be a boolean"
+            )
+        if "wait_for_empty_queues" in parameters and not isinstance(
+            parameters["wait_for_empty_queues"], bool
+        ):
+            raise ValueError(
+                f"{experiment_location}.wait_for_empty_queues must be a boolean"
             )
         if "active_fractions" in parameters:
             fractions = parameters["active_fractions"]
@@ -1088,10 +1095,24 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
         Network experiments send `flows` and plan any traffic of their own on
         `traffic_topology`. Experiments without a network analyze
         `phase_topology`, which leaves out failed parts.
+
+        An experiment whose name occurs more than once in the run writes its
+        files to `experiment-<position>` inside `output_dir`, so that the
+        repeats do not overwrite each other's files.
         """
-        for experiment_config in config["experiments"]:
+        names = [experiment["name"] for experiment in config["experiments"]]
+        run_output_dir = output_dir
+        for position, experiment_config in enumerate(
+            config["experiments"], start=1
+        ):
             experiment_name = experiment_config["name"]
             experiment_definition = EXPERIMENTS[experiment_name]
+            folder = None
+            output_dir = run_output_dir
+            if names.count(experiment_name) > 1:
+                folder = f"experiment-{position}"
+                output_dir = run_output_dir / folder
+                output_dir.mkdir(exist_ok=True)
             with status.phase("experiment", name=experiment_name):
                 if experiment_definition["requires_network"]:
                     topology_arguments = (
@@ -1145,6 +1166,7 @@ def run_experiment(config, config_source=None, results_parent=None, run_label=No
                 {
                     "name": experiment_name,
                     "parameters": experiment_config["parameters"],
+                    **({"folder": folder} if folder else {}),
                     **experiment_result,
                 }
             )

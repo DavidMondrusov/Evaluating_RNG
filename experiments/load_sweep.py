@@ -6,7 +6,7 @@ from pathlib import Path
 
 from traffic import _support
 
-from . import iperf
+from . import iperf, queues
 
 _leaf_hosts = _support.leaf_hosts
 _host_capacity = _support.host_capacity
@@ -216,10 +216,15 @@ def run(
     status=None,
     streams_per_flow=1,
     rate_divisor=1,
+    wait_for_empty_queues=False,
 ):
     """Estimate worst-flow oversubscription for active leaf fractions.
 
-    Every flow is offered its full demand divided by `rate_divisor`.
+    Every flow is offered its full demand divided by `rate_divisor`. With
+    `wait_for_empty_queues`, each measurement starts only when no interface
+    of the network has a packet queued, so that it does not share the links
+    with packets of the measurement before it. The result then lists how
+    long each wait took in `queue_waits`.
     """
     # Imported here because the rate search imports this module.
     from .oversub_tests.rate_search import _volume_based
@@ -271,6 +276,7 @@ def run(
         "matrix_repetitions",
     )
     measurements = []
+    queue_waits = []
     with log_path.open("w", encoding="utf-8") as log_file, csv_path.open(
         "w", newline="", encoding="utf-8"
     ) as csv_file:
@@ -344,6 +350,23 @@ def run(
                         f"offered_mbps={offered}\n"
                     )
                 log_file.flush()
+                if wait_for_empty_queues:
+                    with phase("queue wait"):
+                        waited, left = queues.wait_until_empty(net)
+                    queue_waits.append(
+                        {
+                            "active_fraction": fraction,
+                            "repetition": repetition + 1,
+                            "seconds": round(waited, 2),
+                            "packets_left": left,
+                        }
+                    )
+                    message = (
+                        f"queue wait: {waited:.1f} s, {left} packets left"
+                    )
+                    if status:
+                        status.note(message)
+                    log_file.write(message + "\n")
                 with phase("idle ping", flows=len(flows)):
                     idle_latency = iperf.measure_idle(net, flows, host_names)
                 with phase(
@@ -410,4 +433,5 @@ def run(
         "log_file": log_path.name,
         "csv_file": csv_path.name,
         "measurements": measurements,
+        **({"queue_waits": queue_waits} if wait_for_empty_queues else {}),
     }
