@@ -11,6 +11,9 @@ Real = worst of the 3 matchings of 1 / (best worst-flow rate as a fraction
 of the host link), the same estimate as the 4-host folder.
 
     ~/rng-oversubscription/plot-env/bin/python extra_scripts/report_presets_2hosts.py
+
+With --report <file.png>, also draws the all-families chart sized for one
+column of the two-column report (no title; the caption replaces it).
 """
 
 import csv
@@ -208,6 +211,41 @@ def main():
     fig.savefig(FOLDER / "fig11-all-2hosts.png", dpi=160, bbox_inches="tight",
                 facecolor="white")
     print("wrote fig11-all-2hosts.png")
+    plt.close(fig)
+
+    if "--report" in sys.argv:
+        report_chart(data, Path(sys.argv[sys.argv.index("--report") + 1]))
+
+
+def report_chart(data, out):
+    """One-column version: drawn at print size, so its text stays readable."""
+    plt.rcParams.update({"font.size": 8})
+    fig, ax = plt.subplots(figsize=(3.4, 3.3))
+    names = {"RNG": "RNG", "FAT": "Fat tree", "AZ": "Azure Clos"}
+    for prefix, _, color, marker in FAMILIES:
+        family = data[prefix]
+        ax.plot([r["tors"] for r in family], [r["theory_even_split"] for r in family],
+                color=color, lw=1.5, label=f"{names[prefix]} estimate")
+        clean = [r for r in family if r["preset"] not in VM_LIMITED]
+        ax.plot([r["tors"] for r in clean], [r["real_mininet"] for r in clean],
+                ls="none", marker=marker, ms=6 if marker == "^" else 5, color=color, mec="white", mew=0.8,
+                label=f"{names[prefix]} measured")
+        limited = [r for r in family if r["preset"] in VM_LIMITED]
+        if limited:
+            ax.plot([r["tors"] for r in limited], [r["real_mininet"] for r in limited],
+                    ls="none", marker=marker, ms=5, mfc="white", mec=color, mew=1,
+                    label=f"{names[prefix]} upper bound")
+    ax.set_xlim(0, 500)
+    ax.set_ylim(0, 19)
+    ax.set_xlabel("ToR switches")
+    ax.set_ylabel("Oversubscription ratio (lower is better)")
+    ax.legend(frameon=False, fontsize=7.5, ncol=2, loc="upper center",
+              bbox_to_anchor=(0.45, -0.17), columnspacing=1.0, handlelength=1.8)
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":
