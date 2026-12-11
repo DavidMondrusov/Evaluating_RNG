@@ -1,0 +1,115 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\setlength{\columnsep}{0.3in}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\setcounter{dbltopnumber}{2}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+
+\begin{titlepage}
+\onecolumn
+\centering
+\vspace*{3in}
+{\LARGE\bfseries Analysis and Evaluation of Simulated RNG Network Topologies\par}
+\vspace{2em}
+{\large Charlie Herz \quad Anthony Garcia \quad David Mondrusov\par}
+\vfill
+\end{titlepage}
+
+\twocolumn
+
+\section*{Abstract}
+
+\section{Introduction}
+
+\section{Methodology}
+
+The basis of our simulation process was Mininet, a Python tool for building virtual networks. Combined with simulated traffic flows from iperf3, it allowed us to build topologies and routing processes and then run traffic over them. Our many experiments gathered data based on observations of the network during this process. To allow as much freedom as possible in the experiments we ran and the data we procured, the testing process was centered around an experiment runner python program. This program allowed us to test various combinations of topologies, routing processes, traffic types, and experiments.
+
+\subsection{Topologies}
+Utilizing mininet and fnss, we created three simulated topologies: RNG, Fat Tree, and Azure-Style Clos. The RNG topology was based on the specifications from the paper, modifiable on N, D, and hosts-per-tor. The Fat Tree topology was made to be representative of the comparison topology from the RNG paper. This topology was mainly customizable by the number of radix and number of ToRs. In our initial evaluation of the paper we noticed how outdated the comparison to the typical fat-tree was, so we introduced this Azure style clos based on (reference here). This was still an approximation of Azure's topology setup, but is far closer to the industry standard of hierarchical topologies than the fat tree. For the majority of our testing we created a set of configured topologies to use as a level of standardization. 15 topologies for each of these three types were made. These 15 ranged from 12 to 480 ToRs. The hosts per ToR were fixed at two for all 45 of these. Whenever possible, parameters were fixed across the different types of topology, but naturally across families some details were distinct to those families. In these cases we made sure to have consistency for all 15 in that family. These 45 topology configurations were used to various degrees for our experiments.
+
+\subsection{Routing}
+To go along with the RNG topology we implemented the Spraypoint routing protocol as described in the RNG paper. For the other two topologies we implemented a simple ECMP routing protocol over shortest paths. Both are installed as static flow rules after Mininet starts. Neither one reconverges when a link or switch goes down, which matters for the failure experiments described below.
+
+\subsection{Traffic}
+We simulated the three types of traffic the original RNG paper tested on. Matching, where random pairs of ToRs would pass traffic between each other. Hub, where all ToRs would send traffic to a small portion of ToRs. And Clique, where a small subset of ToRs communicate with each other. Notice that all of these traffic types are ToR to ToR, this is not only as this is what the paper did but also a consequence of simulation, where host to host traffic would've been too costly to accurately simulate at sufficiently large sized topologies.
+
+\subsection{Testing}
+Oversubscription was measured with a rate search that follows the paper's definition directly. Every flow is offered 1/r of its full demand, and a run passes if every leaf pair receives at least 95\% of what it was offered. Each family was searched over a ladder of divisors around its expected limit, 1/4 to 1/24 for RNG, 1/1.5 to 1/6 for the fat tree, and 1 to 1/4 for Azure. We used three seeded matchings and split each flow into 16 iperf3 streams, since one UDP stream hashes to one path and would measure a single ECMP path instead of the fabric. Tests lasted 5 seconds. The passing divisor is the smallest one at which all three matchings passed; the ratio we report is one over the best worst-pair delivery fraction seen, which lands between tested divisors.
+
+Performance was tested at a fixed 1.3:1 oversubscription for matching and hub traffic, and again with the same host rate for all three fabrics. The share of active ToRs was swept from 10\% to 100\%, and at each point we recorded the delivered over offered fraction of the worst ToR pair, total packet loss, and loaded RTT. Every fabric ran 1000 packet queues, and each measurement waited for the queues to empty before starting, so one point's backlog could not leak into the next.
+
+For failure modeling we disabled a random fraction of switches and measured the packet loss over everything that remained, undelivered over sent. The question was how much the rest of the network suffers when part of it disappears, not whether the failed switch's own hosts lost service. Each fabric was measured at the 96 ToR configuration with matching traffic, with 5\% of its switches failed at random. We averaged five failure seeds per fabric, and three RNG permutations, since an RNG's random wiring is itself a variable. Before any failure the same sweep lost about 0.4\% on all three fabrics, which we established empirically rather than assumed. Repeating 20 runs a day later moved packet loss by 0.09 points on average and 0.9 at most. Routes were recomputed around the failure, but the cost and control plane work of rerouting were not modeled. The flows of a failed switch were counted separately, so a larger failure would not look better just because it removed traffic.
+
+\section{Results}
+
+\subsection{Oversubscription Results}
+
+\subsection{Performance Results}
+
+The performance tests used the 96 ToR configuration, with matching and hub traffic and the number of active ToRs going from 10\% up to 100\%. What we record is the packet loss over the fabric, the traffic that did not arrive over the traffic that was sent, averaged over five traffic matrices. For RNG we ran three different wirings and averaged them, since the wiring of a random graph is a variable of its own and one graph does not say much. Each pattern was run two ways. In the first, the host rate of each fabric was scaled so that the fabric is offered about 1.3:1 against the capacity we measured for it, which puts all three at the same relative overload. In the second, every fabric gets the same host rate, so the absolute demand is the same. These two do not rank the fabrics the same way, and the difference between them is part of the result.
+
+For matching at 1.3:1 the order was not what the oversubscription numbers would suggest. The fat tree lost the least at every point, 0.3\% when 10\% of the ToRs are active and 21\% when all of them are. RNG averaged 16\% at the low end and 34\% at the high end, and Azure was worse than both for the whole sweep, starting near 29\% and ending near 40\%. Notice that Azure is already dropping close to a third of the traffic when only ten of the 96 ToRs are active. That is not a lot of traffic for a fabric this size, so the loss cannot be coming from the access links. Why would the fabric with the best oversubscription number do the worst here? We think the podset cut is the better explanation. It is one shared set of links between the two podsets, and it is close to full as soon as there is cross-podset traffic, while the fat tree's 3:1 limit is at each ToR and only starts to bind once enough ToRs are active to fill it. How much of the Azure curve is the cut and how much is ECMP hashing we cannot separate from these runs, but the shape points at the cut. Figure~\ref{fig:matching-13}~plots this run.
+
+\begin{figure*}[t]
+    \centering
+
+    % Top row
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{plots/performance_results/matching-1p3to1-packet-loss-by-active-fraction.png}
+        \caption*{(a) Matching traffic, 1.3:1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{plots/performance_results/matching-common-div-packet-loss-by-active-fraction.png}
+        \caption*{(b) Matching traffic, fixed rate}
+    \end{minipage}
+
+    \vspace{0.2cm}
+
+    % Bottom row
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{plots/performance_results/hub-1p3to1-packet-loss-by-active-fraction.png}
+        \caption*{(c) Hub traffic, 1.3:1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{plots/performance_results/hub-common-div-packet-loss-by-active-fraction.png}
+        \caption*{(d) Hub traffic, fixed rate}
+    \end{minipage}
+
+    \caption{Packet loss against active ToR fraction for matching and hub traffic patterns under two load configurations.}
+    \label{fig:performance-results}
+\end{figure*}
+
+When all three are given the same host rate, RNG becomes a flat line at about 82\%, 81.9\% at 10\% active and 83.4\% at 100\%. Lowering the load does not help it, because the limit here is not how many ToRs are sending but how much one RNG path can carry. At two hosts per ToR the fabric links are only a fraction of the host link, so each flow is asking for several times what a single path can give it. Azure goes from 27\% to 40\% and the fat tree from 30\% to 47\%, so the fat tree ends a little above Azure. A run like this is mostly a comparison of the host-to-fabric ratios, and it is useful as a stress case, but the 1.3:1 run is the one to read if the question is which topology handles overload better. Figure~\ref{fig:matching-fixed}~is that run.
+
+The curves are not smooth. Neighboring points move by a percent or two even where nothing about the fabric changed, which is the spread between traffic matrices, and we left that in rather than smoothing it.
+
+Figure~\ref{fig:hub-13}~shows the hub curves. Hub does not follow the same pattern. At 1.3:1 RNG is the first to lose anything. It is at 0.5\% with half the ToRs active, 1.9\% at 60\%, 3.4\% at 70\% and 6.1\% at 80\%, and 10.9\% at 100\%. Azure and the fat tree stay at almost zero until 70\%, and then go up fast: 1.8\% and 1.2\% at 80\%, 11.2\% and 7.3\% at 90\%, and 16.8\% and 14.0\% when all ToRs are active. So RNG looks worse for most of the curve and better at the end of it. With hub traffic most of the demand is pointed at a small number of ToRs. RNG can spread that over its paths, but in the trees the uplinks of those destination ToRs have to take all of it, and they only reach that point near full activity.
+
+The fixed-rate hub run has the same shape, only earlier. RNG loses 1.7\% at 50\% active, 6.2\% at 60\% and 11.0\% at 80\%, while the trees stay near zero until 70\% and then rise to about 17\% at 100\%. All three end up around 16 to 17\% at full activity, so the loss shows up earlier with a fixed rate but ends in about the same place. Figure~\ref{fig:hub-fixed}~is the fixed-rate version.
+
+So there is no fabric that wins both patterns. The fat tree is best for matching. RNG has the lowest loss under hub once every ToR is active, even though it starts losing earlier. Azure does well in the oversubscription tests, but that does not carry over to matching at 1.3:1, where its podset cut is the first part of the fabric to fill up.
+
+We left clique out of the performance comparison. A 1.3:1 oversubscription was hard to get for it, and the only setup that would run was the 24 ToR configuration. That was small enough that we did not trust the numbers, so those runs are not reported here.
+
+\FloatBarrier
+\subsection{Failure Modeling Results}
+
+\end{document}
