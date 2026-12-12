@@ -220,7 +220,7 @@ def main():
 def report_chart(data, out):
     """One-column version: drawn at print size, so its text stays readable."""
     plt.rcParams.update({"font.size": 8})
-    fig, ax = plt.subplots(figsize=(3.4, 2.75))
+    fig, ax = plt.subplots(figsize=(3.4, 2.0))
     names = {"RNG": "RNG", "FAT": "Fat tree", "AZ": "Azure Clos"}
     for prefix, _, color, marker in FAMILIES:
         family = data[prefix]
@@ -239,8 +239,19 @@ def report_chart(data, out):
     ax.set_ylim(0, 19)
     ax.set_xlabel("ToR switches")
     ax.set_ylabel("Oversubscription ratio")
-    ax.legend(frameon=False, fontsize=7.5, ncol=2, loc="upper center",
-              bbox_to_anchor=(0.45, -0.27), columnspacing=1.0, handlelength=1.8)
+    # Caption says lines are estimates and points are measured, so the
+    # legend only names the families (one row).
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=color, lw=1.5, marker=marker,
+                      ms=5 if marker != "^" else 6, mec="white", mew=0.8,
+                      label=names[prefix])
+               for prefix, _, color, marker in FAMILIES]
+    az_color, az_marker = [(c, m) for p, _, c, m in FAMILIES if p == "AZ"][0]
+    handles.append(Line2D([], [], ls="none", marker=az_marker, ms=5, mfc="white",
+                          mec=az_color, mew=1, label="Upper bound"))
+    ax.legend(handles=handles, frameon=False, fontsize=7, ncol=4, loc="lower center",
+              bbox_to_anchor=(0.45, 1.0), columnspacing=1.0, handlelength=1.8,
+              handletextpad=0.4, borderaxespad=0.2)
     style(ax)
     fig.tight_layout()
     fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
