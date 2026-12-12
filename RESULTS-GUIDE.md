@@ -35,10 +35,8 @@ test-results/batch-<timestamp>-<config>/
 | Question | Experiment | Read this |
 |---|---|---|
 | What is the topology's capacity and path diversity? | `Static topology analysis` | `maximum_oversubscription_ratio`; `pair_analysis.edge_disjoint_paths`; `pair_analysis.pair_capacity_mbps`; `worst_pair` |
-| What breaks if one element fails? | `Static failure test` | `disconnected_pairs`, `removed_endpoint_pairs`, `removed_hosts`, `pair_capacity_loss_fraction`, `min_edge_disjoint_paths` |
 | What is the worst-pair oversubscription under load? | `Load sweep` | `oversubscription_ratio` at each `active_fraction` |
 | How much did a failure hurt? | `Failure sweep` + `compare_failure_sweep.py` | `degradation_factor`, fail/base `oversubscription_ratio`, `fail_valid` |
-| What does one flow get, and at what latency? | `UDP per-flow probe` | `server_received_rate` vs `offered_mbps`; loaded ping RTT and loss; `flow_failed` |
 | What is the Spraypoint path-length distribution? | `Spraypoint path length distribution` | `mean_hops`, `median_hops`, `pair_mean_hops`, `unreachable_fraction`; the CSV CDF |
 | What are ECMP shortest-path lengths? | `ECMP shortest path length distribution` | `mean_hops`, `median_hops`, `pair_mean_hops`, `unreachable_fraction`; the CSV CDF |
 | What is the total congestion level? | `Load sweep` | `aggregate_offered_to_delivered_ratio` (secondary) |
@@ -83,40 +81,6 @@ Supporting:
 
 Do not quote `maximum_oversubscription_ratio` as the paper's end-to-end `r`.
 For a Clos it is per tier; for RNG it is the ToR access layer only.
-
-## Static failure test
-
-No Mininet. Files: `failure-summary.csv` (baseline + one row per failure set),
-`failure-pairs.csv` (per-pair detail).
-
-The first row, `failure_id=baseline`, is the unfailed topology. Read the
-`random_links-*` / `random_switches-*` / `explicit-*` rows against it.
-
-Primary result per failure row:
-
-- `disconnected_pairs` — ToR pairs that had a path in the baseline and lost it.
-- `removed_endpoint_pairs` — pairs that no longer exist because a ToR was
-  removed. These are excluded from the capacity-loss denominator.
-- `removed_hosts` — hosts removed with a failed ToR.
-- `pair_capacity_loss_fraction` — aggregate loss over pairs whose endpoints
-  survive. Disconnected pairs count as zero capacity in this fraction, so this
-  number includes both capacity loss and disconnection. Removed-endpoint pairs
-  are excluded.
-- `min_edge_disjoint_paths` and `min_pair_capacity_mbps` — the weakest surviving
-  pair. Use these to show whether a topology still has redundancy after failure.
-- `worst_pair_capacity_loss_fraction` — the largest loss among pairs that are
-  still connected. It does not include disconnected pairs; read
-  `disconnected_pairs` for those.
-
-Supporting:
-
-- `median_edge_disjoint_paths`, `median_pair_capacity_mbps`.
-- `fabric_components` — switch-graph components after the failure.
-- `failure-pairs.csv` — which pairs lost how many paths and how much capacity;
-  use it when a summary number looks surprising.
-
-Do not compare absolute `total_pair_capacity_mbps` across topologies with
-different ToR counts. Compare per-pair capacity and loss fractions.
 
 ## Load sweep
 
@@ -165,7 +129,7 @@ Primary result:
 After the batch, run:
 
 ```bash
-python3 compare_failure_sweep.py test-results/batch-...-experiment-config.failure-sweep
+python3 compare_failure_sweep.py test-results/batch-<time>-<config>
 ```
 
 `failure-comparison.csv` adds:
@@ -179,30 +143,6 @@ python3 compare_failure_sweep.py test-results/batch-...-experiment-config.failur
 
 Treat a comparison row as usable only when both `base_valid` and `fail_valid`
 are 1. A failed flow is not a zero-throughput result; the ratio is left empty.
-
-## UDP per-flow probe
-
-Requires Mininet. File: `iperf.csv`, one row per flow.
-
-Primary result per flow:
-
-- `server_received_rate` — delivered Mbps measured at the server receiver.
-- `offered_mbps` — the configured demand for that flow (`-b` rate).
-- `flow_failed` — true if the flow did not produce a usable measurement; do not
-  treat its rates as zero.
-- `loaded_ping_avg_rtt_ms` and `loaded_ping_packet_loss_percent` — latency and
-  loss while the flow runs.
-- `idle_ping_avg_rtt_ms` — baseline before the flow.
-
-Interpretation:
-
-- Default `concurrent=False` runs flows one at a time. It is a single-flow
-  capacity/latency probe, not a congestion test.
-- `concurrent=True` runs all flows together and shows contention, but this
-  experiment still has no per-pair oversubscription ratio. Use `Load sweep` for
-  the paper-style `r`.
-- `client_reported_rate` is the client's view of its send rate; do not use it as
-  delivered throughput.
 
 ## Spraypoint path length distribution
 
