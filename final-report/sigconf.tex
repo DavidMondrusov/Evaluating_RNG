@@ -241,7 +241,17 @@ Our failure modeling analysis validated the theoretical claims in the paper that
 
 \textbf{Failures.} The failure tests recompute routes instantly and perfectly and compare the fabrics only before and after a failure. Convergence time, control plane cost and loss during recovery are not modeled, and only switch failures were tested. Any of these could change the comparison.
 
-\TODO{Add conclusion/future work}
+\section{Conclusion}
+
+We emulated RNG with Spraypoint routing in Mininet and compared it with a fat tree and an Azure-style Clos under real traffic.
+
+The paper's claim that RNG resists failures holds. With 5\% and 10\% of its switches failed, RNG lost 0.5\% and 0.7\% of traffic, against 7.3\% and 10.2\% for the fat tree, and no surviving pair of ToRs was disconnected.
+
+The paper's oversubscription model and LP agree with each other, but they do not describe RNG with ECMP routing. Measured ratios were 3.4 to 5.8 times the model, and the gap grows with size. Replacing the optimal split in the LP with an even split, which is how ECMP is usually modeled, brings the calculation within about 20\% of the measurements, so we believe the gap comes from the ideal-splitting assumption.
+
+The baseline matters. With the same ToRs and hosts, RNG's measured oversubscription was 2 to 3 times that of the fat tree and 4 to 7 times that of the Azure-style Clos. In the failure tests, RNG's lead at 5\% failures shrinks from about seven points of packet loss against the fat tree to about two against the Azure-style Clos.
+
+\textbf{Future work.} Larger fabrics, run across several machines, would show whether these trends hold at the paper's scale. A partial-load test, with only some ToRs busy at the same total load, would test capacity fungibility directly, and link failures with recovery time would complete the failure study. A multipath transport such as MPTCP, or load-aware routing, could show whether the gap between ECMP and the ideal split can be closed. Finally, a careful check of how faithfully Mininet and iperf3 reproduce a real fabric would strengthen all of these results. We found no ready-made framework for emulating modern datacenter topologies side by side in Mininet, and had to build the Azure-style Clos ourselves, so such a framework would also help.
 
 
 \bibliographystyle{ACM-Reference-Format}
