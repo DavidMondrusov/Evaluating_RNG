@@ -1,6 +1,6 @@
 """Write the config for the failure experiments on the matched size presets.
 
-The presets in ``static_results/topology-size-presets.json`` give an RNG, a
+The presets in ``results/static/topology-size-presets.json`` give an RNG, a
 Clos fat-tree and an Azure Clos with the same number of ToRs and the same
 host capacity per ToR. This script writes one run per ToR count, topology,
 failure size and failure seed. Every run is a load sweep with a ``failure``
@@ -65,7 +65,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PRESETS = ROOT / "static_results" / "topology-size-presets.json"
+PRESETS = ROOT / "results" / "static" / "topology-size-presets.json"
 EVEN_SPLIT = (
     ROOT / "results" / "presets-2-hosts-per-tor" / "theory"
     / "topology-size-even-split.json"
