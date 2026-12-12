@@ -82,16 +82,16 @@ The RNG paper~\cite{rng} defines the oversubscription ratio $r$ as the value for
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{plots/oversubscription_results/report-fig11.png}
-    \caption{Oversubscription ratio of RNG as one parameter varies at a time (Spraypoint, one host per ToR). Model~7.3 and the LP assume ideal splitting and agree with each other. Mininet is real traffic with ECMP hashing, worst of three matchings. The even-split calculation is the paper's LP with the best split replaced by an equal split at every switch.}
+    \caption{Oversubscription ratio of RNG as one parameter varies at a time (one host per ToR). Mininet is real ECMP traffic, worst of three matchings. The even-split calculation is the LP with an equal split at every switch.}
     \label{fig:fig11}
 \end{figure*}
 
 The first result is that the paper's two methods agree. The LP is within about 4\% of the model at 11 of the 13 points where we solved it, and it follows the same trends. Both get slightly worse as $n$ grows, better with more waypoints $p$, and stay flat beyond $h=3$. The two points where they differ more, $p=23$ (LP 3.30, model 2.93) and $h=1$ (4.31 against 3.97), are both cases where the model is optimistic.
 
 The second result is that real traffic does not. Mininet is 3.4 to 5.8 times above the model at every point we measured, and the gap grows with size. From $n=250$ to $n=1000$ the model only moves from 3.14 to 3.83, while the measured ratio doubles from 10.9 to 22.4. Some trends also change. In the model, a larger $p$ is always better, but with real traffic $p=23$ (16.1) is almost as bad as $p=1$ (17.3), and the best values are $p=4$ to 8.
-To understand the gap, we looked at the one assumption the LP makes that real switches cannot meet. Spraypoint forwards with ECMP at every hop, spraying over all $d$ links at the source and choosing among $h$ next hops afterwards. ECMP hashes each flow onto one of its next hops with equal probability~\cite{rfc2992} and does not look at load~\cite{conga}, while the LP is free to send more traffic over less loaded paths. We therefore kept everything else in the paper's calculation, the same graph, Spraypoint paths, matchings and definition of $r$, and replaced the best split with an equal split at every switch, the usual way of modeling ECMP. With nothing left to optimize, $r$ is simply the load of the most loaded link divided by its capacity. This even-split calculation lands within about 20\% of Mininet (0.80 to 1.17 times) at all 16 settings we measured, while the model is 3.4 to 5.8 times off. We take this as strong evidence that the gap comes from the ideal-splitting assumption. The remaining difference is expected, since real hashing is only even on average and flows can collide on the same link~\cite{conga}.
+To understand the gap, we looked at the one assumption the LP makes that real switches cannot meet. Spraypoint forwards with ECMP at every hop, which hashes each flow onto one of its next hops with equal probability~\cite{rfc2992} and does not look at load~\cite{conga}, while the LP is free to send more traffic over less loaded paths. We therefore kept everything else in the paper's calculation, the same graph, Spraypoint paths, matchings and definition of $r$, and replaced the best split with an equal split at every switch, the usual way of modeling ECMP. With nothing left to optimize, $r$ is simply the load of the most loaded link divided by its capacity. This even-split calculation lands within about 20\% of Mininet (0.80 to 1.17 times) at all 16 settings we measured, while the model is 3.4 to 5.8 times off, which points to the ideal-splitting assumption as the cause of the gap. The remaining difference is expected, since real hashing is only even on average and flows can collide on the same link~\cite{conga}.
 
-\textbf{Comparison across topologies.} The paper compares RNG only against a fat tree. Its main argument is capacity fungibility, the idea that in a flat network a busy ToR can use idle links anywhere, while in a fat tree a ToR is limited to the links above it in its own branch. Because less capacity is stranded, RNG should reach the same oversubscription with fewer switches. We measured the three families with the same rate search on the 45 configured topologies (Section~\ref{sec:topologies}), from 12 to 480 ToRs with two hosts per ToR, so every fabric has the same ToRs and hosts at each size. RNG uses Spraypoint with the recommended $p$ and $h$, and the Clos fabrics use ECMP over shortest paths. At 480 ToRs, RNG uses 480 switches against 572 for the Azure-style Clos and 642 for the fat tree. Fig.~\ref{fig:presets} and Table~\ref{tab:presets} show the results, together with the even-split estimate of each fabric.
+\textbf{Comparison across topologies.} The paper compares RNG only against a fat tree. Its main argument is capacity fungibility, the idea that in a flat network a busy ToR can use idle links anywhere, while in a fat tree a ToR is limited to the links above it in its own branch. Because less capacity is stranded, RNG should reach the same oversubscription with fewer switches. We measured the three families with the same rate search on the 45 configured topologies (Section~\ref{sec:topologies}), from 12 to 480 ToRs with two hosts per ToR, so every fabric has the same ToRs and hosts at each size. RNG uses Spraypoint with the recommended $p$ and $h$, and the Clos fabrics use ECMP over shortest paths. At 480 ToRs, RNG uses 480 switches against 572 for the Azure-style Clos and 642 for the fat tree. Fig.~\ref{fig:presets} shows the results, together with the even-split estimate of each fabric.
 
 \begin{figure}[t]
     \centering
@@ -100,25 +100,7 @@ To understand the gap, we looked at the one assumption the LP makes that real sw
     \label{fig:presets}
 \end{figure}
 
-\begin{table}[t]
-    \centering
-    \small
-    \begin{tabular}{rrrr}
-        \hline
-        ToRs & RNG & Fat tree & Azure Clos \\
-        \hline
-        12  & 6.76 (6.00)  & 2.18 (2.00) & 1.30 (1.33) \\
-        48  & 6.77 (8.25)  & 3.16 (3.00) & 1.40 (1.17) \\
-        96  & 6.83 (8.50)  & 3.14 (3.00) & 1.44 (1.08) \\
-        264 & 8.23 (11.25) & 3.33 (3.00) & 1.46 (1.06) \\
-        480 & 11.29 (18.00) & 3.46 (3.00) & $\le$2.12 (1.00) \\
-        \hline
-    \end{tabular}
-    \caption{Measured oversubscription ratio with the even-split estimate in brackets, for five of the fifteen sizes (two hosts per ToR).}
-    \label{tab:presets}
-\end{table}
-
-The ranking is the same at every size. The Azure-style Clos is best (1.3 to 1.5), the fat tree is next (2.2 to 3.5), and RNG is worst (6.5 to 11.3). With the same ToRs and hosts, RNG is about 2 to 3 times worse than the fat tree and 4 to 7 times worse than the Azure-style Clos. The fat tree matches its estimate (0.93 to 1.18 times), as expected for a fabric whose bottleneck, the 3:1 aggregation tier, is fixed by design. Azure comes out 1.2 to 1.4 times above its estimate. Its estimate is close to 1, so any unevenness of ECMP hashing shows up directly. RNG comes out at or below its estimate at the larger sizes (0.62 to 0.89 times), likely because each flow uses the most loaded link for only part of its traffic. Neither difference changes the ranking. The same ordering held for clique traffic on the 24-ToR topologies (passing divisors of about 7.2, 3.0 and 1.4) and across three different RNG graphs, which differed by about 5\%. The three largest Azure values are upper bounds, since at 4.8 to 7.2 Gbit/s in total some senders on our VM could not send their full rate (Section~\ref{sec:limitations}). Counting only the traffic that was sent gives 1.47 to 1.65, so Azure stays flat across sizes.
+The ranking is the same at every size. The Azure-style Clos is best (1.3 to 1.5), the fat tree is next (2.2 to 3.5), and RNG is worst (6.5 to 11.3), so with the same ToRs and hosts RNG is 2 to 3 times worse than the fat tree and 4 to 7 times worse than the Azure-style Clos. The fat tree matches its estimate (0.93 to 1.18 times), since its 3:1 aggregation tier is fixed by design. Azure is 1.2 to 1.4 times above its estimate, which is close to 1, so any unevenness of ECMP hashing shows up directly. RNG is at or below its estimate at the larger sizes (0.62 to 0.89 times). Neither difference changes the ranking, which also held for clique traffic on 24 ToRs (passing divisors of about 7.2, 3.0 and 1.4) and across three RNG graphs, within about 5\%. The three largest Azure values are upper bounds, since some senders on our VM could not send their full rate (Section~\ref{sec:limitations}). Counting only the traffic that was sent gives 1.47 to 1.65.
 
 \textbf{Limitations.} The ratio we report is one over the highest share of its full rate that the worst ToR pair actually received at any tested rate. The rate at which every pair receives 95\% is somewhat higher (for example 1/20 to 1/24 at $n=800$, against $r = 18.5$), so our values, if anything, favor RNG. These tests also load every ToR at once. They measure oversubscription as the paper defines it, but they do not test capacity fungibility when only a few ToRs are busy, which the performance results below look at.
 
