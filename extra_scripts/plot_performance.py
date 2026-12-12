@@ -17,7 +17,7 @@ two charts each line is one load level.
 
 uses ``results/presets-2-hosts-per-tor/performance``. Give another folder as
 the first argument. The runs must be named ``<position>-<fabric>-<preset
-number>-<pattern>``, as in ``experiment-config.performance-presets.json``.
+number>-<pattern>``, as in ``configs/experiment-config.performance-presets.json``.
 """
 
 import json

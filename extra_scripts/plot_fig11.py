@@ -8,7 +8,7 @@ took 25 h). Lower is better.
 
 LP results: ~/rng-oversubscription/lp-n<n>-d<d>-p<p>-h<h>.json
 
-Values come from these result folders (see OVERSUBSCRIPTION-FINDINGS.md):
+Values come from these result folders (see docs/OVERSUBSCRIPTION-FINDINGS.md):
 Mininet runs use the per-switch ECMP hash fix ("per_switch_hash": true):
   all panels: test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash
   default point n=500 d=23 p=4 h=2:
@@ -35,10 +35,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 PANELS = [
     {
         "x": "n", "title": "Vary n (d=23, p=4, h=2)",
-        "values": [250, 400, 500, 600, 650],
-        "model": [3.14, 3.31, 3.41, 3.49, 3.53],
-        "calc": [10.0, 13.0, 13.25, 16.0, 15.75],
-        "mininet": [10.89, 11.42, 11.89, 13.42, 15.82],
+        "values": [250, 400, 500, 600, 650, 800, 1000],
+        "model": [3.14, 3.31, 3.41, 3.49, 3.53, 3.66, 3.83],
+        "calc": [10.0, 13.0, 13.25, 16.0, 15.75, 17.75, 27.87],
+        "mininet": [10.89, 11.42, 11.89, 13.42, 15.82, 18.53, 22.35],
         "lp": {250: 3.21, 400: 3.40, 500: 3.52, 600: 3.60, 650: 3.64},
     },
     {
@@ -100,9 +100,11 @@ def main():
             ax.set_xscale("log", base=2)
             ax.set_xticks(x, [str(v) for v in x])
             ax.minorticks_off()
+        elif panel["x"] == "n":
+            ax.set_xticks([v for v in x if v != 600])  # 600 and 650 collide
         else:
             ax.set_xticks(x)
-        ax.set_ylim(0, 24)
+        ax.set_ylim(0, 30)
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
         for side in ("top", "right"):

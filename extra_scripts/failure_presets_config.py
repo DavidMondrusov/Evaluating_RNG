@@ -1,6 +1,6 @@
 """Write the config for the failure experiments on the matched size presets.
 
-The presets in ``static_results/topology-size-presets.json`` give an RNG, a
+The presets in ``results/static/topology-size-presets.json`` give an RNG, a
 Clos fat-tree and an Azure Clos with the same number of ToRs and the same
 host capacity per ToR. This script writes one run per ToR count, topology,
 failure size and failure seed. Every run is a load sweep with a ``failure``
@@ -10,12 +10,12 @@ the failure (see "Failure modeling" in the README).
     python3 extra_scripts/failure_presets_config.py \\
         --divisors RNG-07=8.79 FAT-07=3.67 AZ-07=1.54 --buffer-packets 1000
 
-writes ``experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
+writes ``configs/experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
 the switches failed, five failure seeds, matching traffic, queues of 1,000
 packets on every link. Run it and combine the seeds with:
 
-    sudo ~/mininet-env/bin/python run_experiment.py --config experiment-config.failure-presets.json
-    sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
+    sudo ~/mininet-env/bin/python run_experiment.py --config configs/experiment-config.failure-presets.json
+    sudo python3 extra_scripts/summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
 
 Each fabric is offered the traffic it can carry when nothing has failed: every
 flow gets the full host rate divided by the preset's rate divisor. At the full
@@ -37,10 +37,27 @@ topology keeps its own default: 50 packets for the RNG and the fat tree,
 1,000 for the Azure Clos. A divisor holds for the queue length it was found
 with.
 
+``--presets`` keeps only the named presets. ``--graph-seeds`` builds each RNG
+preset on the given random graphs, one run per graph, and adds the graph to
+the run's name. The RNG on two more random graphs:
+
+    python3 extra_scripts/failure_presets_config.py \\
+        --divisors RNG-07=8.79 --buffer-packets 1000 \\
+        --presets RNG-07 --graph-seeds 2 3 \\
+        --output configs/experiment-config.failure-presets-rng-graphs.json
+
+The whole experiment in one config, with 10 failure seeds and the RNG on
+three random graphs (100 runs):
+
+    python3 extra_scripts/failure_presets_config.py \\
+        --divisors RNG-07=8.79 FAT-07=3.67 AZ-07=1.54 --buffer-packets 1000 \\
+        --seeds 10 --graph-seeds 1 2 3 \\
+        --output configs/experiment-config.failure-presets-10-sets-3-graphs.json
+
 Other sizes and failures, for example a small trial:
 
     python3 extra_scripts/failure_presets_config.py --tors 12 --seeds 1 \\
-        --output experiment-config.failure-presets-trial.json
+        --output configs/experiment-config.failure-presets-trial.json
 """
 
 import argparse
@@ -48,7 +65,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PRESETS = ROOT / "static_results" / "topology-size-presets.json"
+PRESETS = ROOT / "results" / "static" / "topology-size-presets.json"
 EVEN_SPLIT = (
     ROOT / "results" / "presets-2-hosts-per-tor" / "theory"
     / "topology-size-even-split.json"
@@ -66,22 +83,28 @@ LOAD_SWEEP = {
     "streams_per_flow": 16,
 }
 MODE_NAMES = {"node": "switch", "link": "link"}
+RNG = "RNG random graph"
 
 
 def build_runs(
-    presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None
+    presets, ratios, tors, mode, fractions, seeds, traffic, buffer_packets=None,
+    only=None, graph_seeds=None,
 ):
     """Return the runs, ordered so that each failure seed is complete in turn.
 
     `ratios` maps a preset id to the divisor of its flows' rate, or is None to
     offer the full host rate. `buffer_packets` is the queue length of every
-    link, or None to keep each topology's own default.
+    link, or None to keep each topology's own default. `only` lists the preset
+    ids to use, or is None for every preset with one of the ToR counts.
+    `graph_seeds` lists the random graphs to build each RNG preset on, or is
+    None for the preset's own graph.
     """
     chosen = [
         preset
         for count in tors
         for preset in presets
         if preset["derived"]["tor_count"] == count
+        and (only is None or preset["id"] in only)
     ]
     missing = set(tors) - {preset["derived"]["tor_count"] for preset in chosen}
     if missing:
@@ -89,24 +112,35 @@ def build_runs(
     runs = []
     for seed in range(1, seeds + 1):
         for fraction in fractions:
-            for preset in chosen:
+            for preset, graph_seed in (
+                (preset, graph_seed)
+                for preset in chosen
+                for graph_seed in (
+                    graph_seeds
+                    if graph_seeds and preset["topology"]["name"] == RNG
+                    else [None]
+                )
+            ):
                 routing = preset["recommended_routing"]
                 sweep = dict(LOAD_SWEEP)
                 if ratios is not None:
                     sweep["rate_divisor"] = round(ratios[preset["id"]], 2)
                 topology = preset["topology"]
+                extra = {}
+                if graph_seed is not None:
+                    extra["seed"] = graph_seed
                 if buffer_packets is not None:
+                    extra["buffer_packets"] = buffer_packets
+                if extra:
                     topology = {
                         **topology,
-                        "parameters": {
-                            **topology["parameters"],
-                            "buffer_packets": buffer_packets,
-                        },
+                        "parameters": {**topology["parameters"], **extra},
                     }
+                graph = "" if graph_seed is None else f"graph{graph_seed}-"
                 runs.append(
                     {
                         "name": (
-                            f"{preset['id'].lower()}-"
+                            f"{preset['id'].lower()}-{graph}"
                             f"{preset['derived']['tor_count']}tor-"
                             f"{MODE_NAMES[mode]}-{fraction * 100:g}pct-seed{seed}"
                         ),
@@ -155,11 +189,17 @@ def main(argv=None):
     parser.add_argument("--buffer-packets", type=int,
                         help="queue length of every link, in packets "
                         "(default: each topology's own default)")
+    parser.add_argument("--presets", nargs="+", metavar="ID",
+                        help="use only these presets, for example RNG-07 "
+                        "(default: every preset with one of the ToR counts)")
+    parser.add_argument("--graph-seeds", type=int, nargs="+", metavar="SEED",
+                        help="random graphs to build each RNG preset on "
+                        "(default: the preset's own graph)")
     parser.add_argument("--full-rate", action="store_true",
                         help="offer every flow the full host rate instead of "
                         "the rate the intact fabric can carry")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "experiment-config.failure-presets.json")
+                        default=ROOT / "configs/experiment-config.failure-presets.json")
     args = parser.parse_args(argv)
 
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))["presets"]
@@ -177,9 +217,13 @@ def main(argv=None):
             for name, entry in even_split.items()
         }
         ratios.update(divisors)
+    if args.presets:
+        unknown = sorted(set(args.presets) - {preset["id"] for preset in presets})
+        if unknown:
+            parser.error(f"--presets: no preset is named {', '.join(unknown)}")
     runs = build_runs(
         presets, ratios, args.tors, args.mode, args.fractions, args.seeds,
-        args.traffic, args.buffer_packets,
+        args.traffic, args.buffer_packets, args.presets, args.graph_seeds,
     )
     args.output.write_text(json.dumps({"runs": runs}, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(runs)} runs to {args.output}")

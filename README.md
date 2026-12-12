@@ -1,15 +1,145 @@
-# Evaluating_RNG
-CSE589 project
+# Evaluating RNG
 
-This repo has a wiki where we can place our research, finding, and any considerations we make.
+RNG ([Bernardi et al., *RNG: Flat Datacenter Networks at Scale*](https://arxiv.org/abs/2604.15261))
+is a flat datacenter network in which every switch is a top-of-rack (ToR)
+switch, wired to the others as a random graph and routed with a protocol
+called Spraypoint. The paper argues that RNG matches or beats a fat tree
+while costing up to 45% less and tolerating failures better, but it computes
+its capacity with a model and a linear program rather than measuring it.
 
-## Running a network experiment
+This repo tests those claims with real traffic. It emulates RNG with
+Spraypoint, a fat tree and an Azure-style Clos in Mininet, sends iperf3
+traffic through them, and measures oversubscription, packet loss under load
+and packet loss after switch failures.
+
+## Key findings
+
+- **RNG's failure resilience holds.** With 10% of its switches failed, RNG
+  lost less than 1% of its traffic, against about 10% for the fat tree and
+  7% for the Azure-style Clos.
+- **The paper's oversubscription model is too optimistic for ECMP.**
+  Measured ratios were 3.4 to 5.8 times the model, and the gap grows with
+  size. The model and the LP assume traffic can be split over paths in the
+  best proportions; replacing that with an even split, as ECMP does, brings
+  the calculation within about 20% of the measurements.
+- **The baseline matters.** With the same ToRs and hosts, RNG's measured
+  oversubscription was 2 to 3 times that of the fat tree and 4 to 7 times
+  that of the Azure-style Clos, and its lead in the failure tests shrinks
+  from about 7 points of packet loss against the fat tree to about 2 against
+  the Azure-style Clos.
+
+These results come from a single VM with links scaled down to 10 Mbit/s and
+fabrics of up to 1000 hosts, much smaller than a production fabric, so the comparisons between fabrics
+are more reliable than any single number.
+
+## What's in this repo
+
+| Path | Contents |
+|---|---|
+| [`run_experiment.py`](run_experiment.py) | The experiment runner (interactive or `--config`) |
+| [`topologies/`](topologies/) | RNG, fat tree and Azure-style Clos builders |
+| [`routing/`](routing/), [`spraypoint-protocol/`](spraypoint-protocol/README.md) | ECMP and Spraypoint routing (OpenFlow rules for Open vSwitch) |
+| [`traffic/`](traffic/) | Matching, hub and clique traffic patterns |
+| [`experiments/`](experiments/) | Load sweep, rate search, failures, path lengths |
+| [`configs/`](configs/README.md) | The experiment configs we ran, each explained |
+| [`results/`](results/README.md) | Result summaries, indexed by figure |
+| [`extra_scripts/`](extra_scripts/) | Plotting, the even-split calculation, config generators, VM tuning |
+| [`docs/`](docs/) | Notes, including [the oversubscription findings](docs/OVERSUBSCRIPTION-FINDINGS.md) and [how to read each result](docs/RESULTS-GUIDE.md) |
+| [`tests/`](tests/) | Unit tests |
+
+## Setup
+
+All experiments ran on one VM:
+
+| | |
+|---|---|
+| OS | Ubuntu 22.04.5 LTS, kernel 5.15 |
+| Hardware | 32 cores, 64 GiB RAM |
+| Network tools | Open vSwitch 2.17, iperf 3.9, Mininet 2.3.0.dev6 |
+| Python | 3.10 |
+
+Mininet needs root, so experiments must run on a Linux machine (or VM) where
+you have `sudo`. Smaller machines work for small fabrics, but the largest
+runs need about the resources above (see
+[Running large topologies](#running-large-topologies)).
+
+1. System packages (Mininet, Open vSwitch, iperf3):
+
+   ```bash
+   sudo apt install mininet openvswitch-switch iperf3 net-tools python3-venv
+   ```
+
+2. The experiment environment, used for every Mininet run, the model and the
+   LP:
+
+   ```bash
+   python3 -m venv ~/mininet-env
+   ~/mininet-env/bin/python -m pip install mininet==2.3.0.dev6 fnss==0.9.1 networkx==3.4.2 numpy==2.2.6 scipy==1.15.3
+   ```
+
+3. The plotting environment, used only to draw charts (no root needed):
+
+   ```bash
+   python3 -m venv ~/rng-oversubscription/plot-env
+   ~/rng-oversubscription/plot-env/bin/python -m pip install matplotlib==3.10.9 numpy==2.2.6
+   ```
+
+The commands in this repo use these two paths. The examples below assume the
+repo is cloned at `/home/rng/Evaluating_RNG`; change the paths if yours is
+elsewhere.
+
+## Quick start
+
+After [Setup](#setup), from the repo folder:
+
+```bash
+# Build a small RNG fabric with Spraypoint and ping every host pair
+sudo ~/mininet-env/bin/python extra_scripts/verify_rng.py -n 16 -d 4
+
+# Run an experiment interactively (choose topology, traffic and experiment)
+sudo ~/mininet-env/bin/python run_experiment.py
+```
+
+## Reproducing our results
+
+Every figure in our report is listed in [results/README.md](results/README.md)
+with its results folder, its experiment config and the script that draws it.
+Each results folder has its own README with the exact commands, and
+[configs/README.md](configs/README.md) explains every experiment config. Run
+the commands below from the repo folder.
+
+**Re-run an experiment** (needs root; large configs take hours):
+
+```bash
+# Check the setup: build a small RNG fabric with Spraypoint and ping all hosts
+sudo ~/mininet-env/bin/python extra_scripts/verify_rng.py -n 16 -d 4
+
+# Re-run one experiment config, for example the RNG rate search on the 15 presets
+sudo ~/mininet-env/bin/python run_experiment.py --wait --config configs/experiment-config.rng-2hosts-rate-search.json
+```
+
+New results are written to `test-results/batch-<time>-<config>/`. The raw
+iperf3 logs of our own runs are not in git because of their size; the
+`results/` folders keep the summaries that the figures are drawn from.
+
+**Redraw a figure from the saved results** (no root, takes seconds):
+
+```bash
+# Oversubscription ratio of the 45 presets (RNG, fat tree, Azure Clos)
+~/rng-oversubscription/plot-env/bin/python extra_scripts/report_presets_2hosts.py --report presets.png
+
+# Oversubscription ratio of RNG as n, d, p and h vary
+~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py fig11.png
+```
+
+## Reference
+
+The sections below describe the runner, the config format and each experiment in detail.
+
+### Running a network experiment
 
 The interactive runner lets you choose a topology, traffic model, and one or
-more experiments. The starter setup provides a 4-ary fat-tree (12 ToRs, 24 hosts),
-reproducible random host-pair traffic, a UDP per-flow probe (sequential by
-default, concurrent on request), and concurrent ICMP latency measurements.
-FNSS builds both the topology and traffic matrix;
+more experiments. FNSS builds both the topology and traffic matrix;
 Mininet runs the network experiments.
 
 Run Mininet experiments with root privileges and the Python environment that
@@ -27,26 +157,10 @@ run from that config in one combined folder,
 `sweep-rng-ecmp-20261127T205649/`. Each run includes
 `results.json`
 (configuration, topology, software, and measurements) and
-`traffic-matrix.xml`, plus files produced by its selected experiment
-(`iperf.csv` and `iperf.log` for performance tests, or
-`oversubscription.csv` for transit-tier fabric ratio analysis). The results
-directory is created automatically when the runner is started.
+`traffic-matrix.xml`, plus files produced by its selected experiment. The
+results directory is created automatically when the runner is started.
 
-### Running the quick JSON smoke test
-
-The example config is a single, quick smoke test: a 4-ary Clos topology, one
-1 Mbps flow, and a one-second UDP iperf measurement. Run it without answering
-the menus:
-
-```bash
-sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py \
-  --config /home/rng/Evaluating_RNG/experiment-config.example.json
-```
-
-For a broader smoke test over RNG, Clos fat-tree and Azure Clos at small
-sizes, every experiment once per topology, use experiment-config.smoke.json
-(root) or experiment-config.smoke-static.json (no root). The expected
-numbers are in [SMOKE-CHECKLIST.md](./SMOKE-CHECKLIST.md).
+### Config files
 
 The config format supports a `runs` array; each run can set a `name`, topology
 name and parameters, a routing option, traffic model and parameters, and a
@@ -58,27 +172,25 @@ OpenFlow rules after Mininet starts. Its parameters are `p`, `h`, `l` (use
 `null` to derive automatically), and `hash_key`. Spraypoint also requires the
 protocol's documented OVS/OpenFlow support and `arp` utility.
 
-The runner supports `Clos fat-tree`, `Azure Clos`, `Leaf-spine Clos`,
-`Rail-optimized`, and `Jupiter direct-connect` topologies (size presets for
-RNG, Azure Clos and Clos fat-tree: TOPOLOGY-SIZES.txt); `Uniform random
-host pairs`, `Matching host pairs`, `Hub`, and `Clique` traffic; and
-`UDP per-flow probe`, `Load sweep`, `Static topology analysis`, `Static
-failure test`, and `Failure sweep` experiments. Omitted fields use the same defaults as the interactive menus
-(4-ary topology, 8 flows at
-1 Mbps, seed 1, and 5-second iperf duration). See
-[RESULTS-GUIDE.md](./RESULTS-GUIDE.md) for which field is the primary result
+The runner supports `RNG random graph`, `Clos fat-tree` and `Azure Clos`
+topologies (size presets:
+[results/static/TOPOLOGY-SIZES.txt](./results/static/TOPOLOGY-SIZES.txt));
+`Matching host pairs`, `Hub`, and `Clique` traffic; and the experiments
+`Load sweep`, `Static topology analysis`, `Failure sweep`,
+`Spraypoint path length distribution`,
+`ECMP shortest path length distribution`, `RNG oversubscription model`,
+`Max-concurrent-flow LP`, `Oversubscription rate search` and
+`Oversubscription binary search`. Omitted fields use the same defaults as
+the interactive menus. See
+[docs/RESULTS-GUIDE.md](docs/RESULTS-GUIDE.md) for which field is the primary result
 for each experiment. Every run gets its own results
 directory; if a run fails, the runner records the error and continues with
-later runs, then exits with a non-zero status. See
-[expected-test-results.md](./expected-test-results.md) for the smoke test's
-expected output and pass criteria.
+later runs, then exits with a non-zero status.
 
 Each run also writes `status.log`: timestamped `start`/`done`/`fail` lines with
 elapsed seconds for topology build, traffic planning, Mininet build/start,
 routing, each experiment, and Mininet stop. The load sweep adds `sweep matrix`,
-`idle ping`, `iperf`, and `summary` phases per active fraction, and the UDP
-per-flow probe adds one phase per flow (or one concurrent-flows phase when
-`concurrent` is true). Grep `done` and sort by the trailing seconds to find
+`idle ping`, `iperf`, and `summary` phases per active fraction. Grep `done` and sort by the trailing seconds to find
 the slow phase in a large run. HTB quantum warnings from `tc` are suppressed by
 sizing the queue quantum near 100 KB.
 
@@ -100,18 +212,6 @@ ratio cannot see a spine-to-spine cut. The default is 2 podsets x 2 pods x
 The published scale is `podsets=2, pods_per_podset=3, tors_per_pod=24,
 servers_per_tor=8, tier1_per_pod=8, spines_per_podset=24,
 inter_podset_links=5` (1152 servers, 3576 links, ~4.8:1 cut).
-
-`Leaf-spine Clos` is the scaled two-tier fabric for large sweeps: leaves and
-spines are independent, `leaf_oversubscription` sets aggregate host capacity
-per leaf against its uplinks (each spine link carries its share), and stub
-mode gives one host per leaf carrying the whole leaf rate. Use it when you
-want many ToRs and many ECMP paths per link; use Azure Clos when you want the
-three-tier paper shape.
-
-The interactive prompt accepts `leaf_oversubscription`; for example, enter
-`3` to make aggregate host-link capacity per leaf three times its aggregate
-leaf-to-spine capacity. This is a local leaf ratio, not the paper's network-wide
-worst-case oversubscription ratio.
 
 `Clos fat-tree` is the fat tree the RNG paper compares against
 (section 9.3): one uniform switch radix, ToRs non-oversubscribed
@@ -144,20 +244,12 @@ to all ToRs in its pod and to `tors_per_pod/3` shared spine switches.
 This fixed-host mode preserves the paper's tier ratios, but is no longer the
 paper's uniform-radix construction; `radix` is used only by the legacy mode.
 
-`traffic.scope` comes from the traffic model: `Uniform random host pairs` uses
-`host`; `Matching`, `Hub` and `Clique` use `tor`, applying the pattern to the
+`traffic.scope` comes from the traffic model: `Matching`, `Hub` and `Clique`
+use `tor`, applying the pattern to the
 leaf graph and expanding each leaf flow into host flows at the leaf's full
-rate. Azure Clos and Leaf-spine Clos then default to stub hosts for those
+rate. Azure Clos then defaults to stub hosts for those
 patterns. Both settings
 can be overridden in a config file.
-
-The UDP per-flow probe runs the selected flows one at a time by default. Each
-flow records an idle ICMP baseline, then another ping probe runs concurrently
-with the iperf flow to capture loaded packet loss and RTT. Set
-`"concurrent": true` on the experiment to run all flows together instead; the
-result is then contention-limited rather than single-flow capacity. Client,
-server, and ping output are kept in `iperf.log`. Each flow is bounded by its
-configured duration plus a 15-second timeout.
 
 The load sweep estimates a paper-style oversubscription ratio for each active
 fraction of leaf switches. It rebuilds the selected traffic pattern using the
@@ -193,47 +285,20 @@ final receiver summary.
 This is an empirical estimate using iperf and the selected routing, not the
 paper's exact multicommodity-flow LP.
 
-### Failure tests
-
-`Static failure test` needs no Mininet. It removes the selected links or
-switches from a topology copy and reports pair reachability, edge-disjoint
-paths, and aggregate pair-capacity loss. `experiment-config.failure-static.json`
-runs it for RNG, Leaf-spine, Jupiter, and Clos with one ToR uplink and one ToR
-switch
-per topology.
+### Failure sweep
 
 `Failure sweep` applies one failure set before routing and runs the load sweep
-on the surviving topology. `experiment-config.failure-sweep.json` pairs each
-topology's failed run with an identical no-failure `Load sweep` run. After the
-batch completes, compare each pair with:
+on the surviving topology. Pair each failed run with an identical no-failure
+`Load sweep` run in the same config. After the batch completes, compare each
+pair with:
 
 ```bash
-python3 compare_failure_sweep.py test-results/batch-...-experiment-config.failure-sweep
+python3 extra_scripts/compare_failure_sweep.py test-results/batch-<time>-<config>
 ```
 
 It writes `failure-comparison.csv` in the batch directory with
 `oversubscription_ratio_base`, `oversubscription_ratio_failed`, and
-`degradation_factor = failed / base` per active fraction. See
-[FAILURE-EXPERIMENTS.md](./FAILURE-EXPERIMENTS.md) for the failure model and
-caveats.
-
-### Real Mininet integration tests
-
-The normal `unittest discover -s tests` suite mocks Mininet, so it checks the
-logic but not an actual network build. To exercise the real runners:
-
-```bash
-sudo env RUN_REAL_MININET=1 ~/mininet-env/bin/python3 \
-    -m unittest tests.test_real_experiments -v
-```
-
-That module always runs the 8-run static failure config without root. With root
-and `RUN_REAL_MININET=1` it also runs one real `Load sweep`, one real
-`Failure sweep`, and one real `UDP per-flow probe` on a small RNG topology. It
-checks completed status, flow counts, required columns, valid flags, and the
-absence of `inf`; it does not assert exact Mbps because throughput is timing-
-and hash-dependent. Without root or without the environment variable, those
-three tests are reported as skipped, so the normal suite stays safe and fast.
+`degradation_factor = failed / base` per active fraction.
 
 ### Static topology analysis
 
@@ -258,20 +323,13 @@ reports in `results.json`:
   capacity, and `single_path_oversubscription_ratio` = offered ToR rate /
   single-path bottleneck. The second is the ceiling single-path hashing (ECMP)
   leaves a flow with; the first is what spraying across disjoint paths can
-  reach. A 128x32 Leaf-spine Clos with 0.625 Mbps spine links has 32 disjoint
-paths,
-  aggregate ratio 1.0, and single-path ratio 32.0.
+  reach.
 * `topology_summary`: node and link counts by type/layer, host and fabric
   capacity, link capacity distribution, hosts per ToR, connectivity.
 
 Pair analysis costs one max-flow solve per pair (~40 ms at 128 ToRs), so at
 most `pair_sample` pairs are analyzed (default 32; the sample is deterministic
 for `pair_seed`). Every pair is analyzed when the fabric has fewer than that.
-
-To try Spraypoint on the same measurement path, run
-[experiment-config.spraypoint.json](./experiment-config.spraypoint.json) with
-the `--config` command. It uses a 4-ary Clos topology, one flow, and a
-three-second throughput test.
 
 ### RNG oversubscription model
 
@@ -329,7 +387,7 @@ same results folder:
 ```
 
 Without the runner:
-`python3 -m experiments.oversubscription_model -n 1000 -d 64 -p 4 -H 2`
+`python3 -m experiments.oversub_tests.oversubscription_model -n 1000 -d 64 -p 4 -H 2`
 (add `--tor-ratio R` for the end-to-end value). Tests:
 `python3 -m unittest tests/test_oversubscription_model.py -v`.
 
@@ -429,7 +487,7 @@ Tests: `python3 -m unittest tests/test_max_concurrent_flow.py -v`.
 ### RNG topology
 
 `RNG random graph` builds the flat, quasi-random fabric from
-[RNG-paper.pdf](./RNG-paper.pdf): `n` switches, each with `d` fabric uplinks
+[the RNG paper](https://arxiv.org/abs/2604.15261): `n` switches, each with `d` fabric uplinks
 wired as a uniformly random, connected, simple `d`-regular graph, and
 `hosts_per_switch` hosts on every switch. Its parameters are `n`, `d`,
 `hosts_per_switch`, `host_link_mbps`, `fabric_link_mbps`, and `seed` (the
@@ -442,15 +500,11 @@ ToR access layer; use `RNG oversubscription model` for the paper's ratio.
 Interactive runs with Spraypoint prompt for `p` and `h`.
 
 ```bash
-# Full runner path: RNG + Spraypoint + UDP iperf
-sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py \
-  --config /home/rng/Evaluating_RNG/experiment-config.rng.json
-
 # Deploy Spraypoint on an RNG fabric and pingAll (exit 0 on success)
-sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/verify_rng.py -n 16 -d 4
+sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/extra_scripts/verify_rng.py -n 16 -d 4
 
 # Offline: compile the rules and simulate every host pair, no root needed
-python3 verify_rng.py --dry-run -n 16 -d 4
+python3 extra_scripts/verify_rng.py --dry-run -n 16 -d 4
 
 # Unit tests (offline)
 python3 -m unittest tests/test_rng_topology.py -v
@@ -501,8 +555,7 @@ The run's results folder then holds:
   `failure-summary.csv`. Each measurement's experiment results are under
   `phases`.
 
-Only the UDP per-flow probe and the load sweep get rows in
-`failure-summary.csv`.
+Only the load sweep gets rows in `failure-summary.csv`.
 
 `intact` carries all of the run's traffic. In `rerouted`, hosts on a failed
 switch send and receive nothing: their traffic would be lost in any topology,
@@ -526,35 +579,23 @@ Restrictions:
 * The supported combinations are `Azure Clos` or `Clos fat-tree` with
   `ECMP shortest path`, and `RNG random graph` with `Spraypoint`. Any other
   combination stops with an error before Mininet starts.
-* The UDP per-flow probe must use `"concurrent": true`.
-* A run with a `failure` block cannot contain the `Static failure test` or the
-  `Failure sweep`, which remove failed links or switches of their own (see
-  "Failure tests" above).
+* A run with a `failure` block cannot contain the `Failure sweep`, which
+  removes failed links or switches of its own (see "Failure sweep" above).
 
 For repeatable results, set `"per_switch_hash": true` in the routing
 parameters. Each switch then chooses a flow's path from its IP addresses and
-UDP ports. The UDP per-flow probe fixes each flow's UDP source port from the
-traffic `seed`, so the same config gives every flow the same paths in every
-run. Rerouting recomputes the routes of the whole network, so it can also
+UDP ports. Rerouting recomputes the routes of the whole network, so it can also
 move flows whose path did not cross a failed link. The load sweep does not
 fix the source ports, so its flows take different paths in every run and in
 each of the two measurements.
 
-To run the example, which fails links and a switch in a fat tree, an Azure
-Clos and an RNG:
-
-```bash
-sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/run_experiment.py \
-  --config /home/rng/Evaluating_RNG/experiment-config.failure.json
-```
-
 To average over several failures, give each failure seed its own run, as
-`experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
+`configs/experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
 the batch completes, combine the runs with the command below. It needs `sudo`
 because the batch directory belongs to root after a run.
 
 ```bash
-sudo python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+sudo python3 extra_scripts/summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
 ```
 
 It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
@@ -579,8 +620,8 @@ switch as traffic that did not arrive:
   traffic of the remaining flows that the network did not deliver.
 
 To compare the three fabrics at the same size, use
-`experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
-the Azure Clos with 96 ToRs from `static_results/topology-size-presets.json`,
+`configs/experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
+the Azure Clos with 96 ToRs from `results/static/topology-size-presets.json`,
 fails 5% and 10% of the switches of each with five failure seeds, and runs a
 load sweep with matching traffic with 12, 24, 48, 72 and 96 active ToRs. Each
 fabric is offered the traffic it can carry when nothing has failed: the full
@@ -610,12 +651,10 @@ different options:
 python3 extra_scripts/failure_presets_config.py --help
 ```
 
-## Running large topologies
+### Running large topologies
 
 Large fabrics create tens of thousands of virtual interfaces in the root
-network namespace. For example, `Leaf-spine Clos` with 256 leaves, 64 spines
-and
-2 hosts per leaf creates about 34k. Several host daemons react to every one
+network namespace. Several host daemons react to every one
 of them. Without mitigation this can starve DNS and keep the machine busy for
 hours. Before a large experiment, quiet them with
 [extra_scripts/mitigate.sh](./extra_scripts/mitigate.sh), and restore the
@@ -654,6 +693,9 @@ Teardown briefly stops and restarts `ovs-vswitchd`, which removes all bridges
 and ports at once, but only when every OVS bridge on the host belongs to the
 experiment. Otherwise it removes them through the running daemon.
 
-For scale, the full 256x64 Leaf-spine Clos run with ECMP and a load sweep took
-92 min originally and about 27 min with these changes. Most of the remaining
-time (about 15 min) is OVS adding the 34k switch ports at startup.
+## About
+
+Built as a course project for CSE589 by Charlie Herz, Anthony Garcia and
+David Mondrusov. The RNG design, Spraypoint and Model 7.3 are from
+Bernardi et al.; this repo is an independent reimplementation for
+evaluation.

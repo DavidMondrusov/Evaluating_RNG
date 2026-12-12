@@ -12,7 +12,7 @@ its rate at the same time.
 
 ## Experiment
 
-- Config: [`experiment-config.binary-search-baseline.json`](../../../experiment-config.binary-search-baseline.json),
+- Config: [`configs/experiment-config.binary-search-baseline.json`](../../../configs/experiment-config.binary-search-baseline.json),
   16 runs, code at commit `7bd325a`.
 - Experiment: `Oversubscription binary search`, described at the top of
   [`experiments/oversub_tests/rate_binary_search.py`](../../../experiments/oversub_tests/rate_binary_search.py).

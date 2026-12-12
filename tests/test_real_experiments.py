@@ -31,7 +31,7 @@ from mininet.clean import cleanup
 import run_experiment as rx
 
 ROOT = Path(__file__).resolve().parents[1]
-STATIC_CONFIG = ROOT / "experiment-config.failure-static.json"
+STATIC_CONFIG = ROOT / "configs/experiment-config.failure-static.json"
 
 
 def _rng_topology():

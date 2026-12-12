@@ -463,4 +463,4 @@ Real experiment runs (under `test-results/`):
 | `run-20261125T182724439862Z` | 256x64 | 26.8 min |
 
 Software on the VM: Ubuntu 22.04 (kernel 5.15, systemd 249), iproute2 5.15,
-Open vSwitch 2.17, Mininet 2.3.0.dev6. Hardware: 32 cores, 62 GB RAM.
+Open vSwitch 2.17, Mininet 2.3.0.dev6. Hardware: 32 cores, 64 GiB RAM.

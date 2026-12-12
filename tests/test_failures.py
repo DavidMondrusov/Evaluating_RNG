@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -11,7 +12,8 @@ from unittest.mock import patch
 import fnss
 
 import failures
-import summarize_failures
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extra_scripts"))
+import summarize_failures  # noqa: E402
 from experiments import load_sweep
 from experiments.iperf import source_ports
 from traffic import _support
@@ -432,7 +434,7 @@ class SeedSummaryTests(unittest.TestCase):
 
     def test_example_config_is_valid(self):
         runs = load_config(
-            Path(__file__).resolve().parent.parent / "experiment-config.failure-seeds.json"
+            Path(__file__).resolve().parent.parent / "configs/experiment-config.failure-seeds.json"
         )
         self.assertEqual([run["failure"]["seed"] for run in runs], [1, 2, 3, 1, 2, 3])
         self.assertTrue(all(run["failure"]["fraction"] == 0.1 for run in runs))
