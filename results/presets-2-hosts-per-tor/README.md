@@ -21,7 +21,7 @@ Largest: 480 ToRs / 960 hosts, just under the ~1,000 host limit.
   `batch-20261207T001051328943Z-experiment-config.rng-2hosts-rate-search`,
   `batch-20261207T034359434014Z-experiment-config.fattree-2hosts-rate-search`,
   `batch-20261207T063050407304Z-experiment-config.azure-2hosts-rate-search`
-  (configs: `experiment-config.{rng,fattree,azure}-2hosts-rate-search.json`).
+  (configs: `configs/experiment-config.{rng,fattree,azure}-2hosts-rate-search.json`).
 - [`summary.csv`](summary.csv): one row per preset (theory, real,
   real/theory, divisor where every flow passed per matching, validity).
 - Charts below. `summary.csv` and all charts are made by

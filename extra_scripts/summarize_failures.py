@@ -6,7 +6,7 @@ one batch folder, groups the runs that have the same topology, routing,
 traffic, experiment settings and failure size, and writes
 ``failure-seeds.csv`` into that folder:
 
-    python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+    python3 extra_scripts/summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
 
 Each row covers one group, experiment, active fraction and phase. It lists the
 seeds and gives the mean, lowest and highest value across them of:

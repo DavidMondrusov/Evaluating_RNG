@@ -10,7 +10,7 @@ and with rate divisors from the binary search:
 
 ## Experiment
 
-- Config: `experiment-config.failure-presets.json` as it was at commit
+- Config: `configs/experiment-config.failure-presets.json` as it was at commit
   `4208fb2`, 30 runs. The file has changed since.
 - Queues: each builder's default, which is 50 packets per link in the RNG
   and the fat tree and 1,000 in the Azure Clos.

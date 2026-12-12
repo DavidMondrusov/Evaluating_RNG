@@ -1,9 +1,142 @@
-# Evaluating_RNG
-CSE589 project
+# Evaluating RNG
 
-This repo has a wiki where we can place our research, finding, and any considerations we make.
+RNG ([Bernardi et al., *RNG: Flat Datacenter Networks at Scale*](https://arxiv.org/abs/2604.15261))
+is a flat datacenter network in which every switch is a top-of-rack (ToR)
+switch, wired to the others as a random graph and routed with a protocol
+called Spraypoint. The paper argues that RNG matches or beats a fat tree
+while costing up to 45% less and tolerating failures better, but it computes
+its capacity with a model and a linear program rather than measuring it.
 
-## Running a network experiment
+This repo tests those claims with real traffic. It emulates RNG with
+Spraypoint, a fat tree and an Azure-style Clos in Mininet, sends iperf3
+traffic through them, and measures oversubscription, packet loss under load
+and packet loss after switch failures.
+
+## Key findings
+
+- **RNG's failure resilience holds.** With 10% of its switches failed, RNG
+  lost less than 1% of its traffic, against about 10% for the fat tree and
+  7% for the Azure-style Clos.
+- **The paper's oversubscription model is too optimistic for ECMP.**
+  Measured ratios were 3.4 to 5.8 times the model, and the gap grows with
+  size. The model and the LP assume traffic can be split over paths in the
+  best proportions; replacing that with an even split, as ECMP does, brings
+  the calculation within about 20% of the measurements.
+- **The baseline matters.** With the same ToRs and hosts, RNG's measured
+  oversubscription was 2 to 3 times that of the fat tree and 4 to 7 times
+  that of the Azure-style Clos, and its lead in the failure tests shrinks
+  from about 7 points of packet loss against the fat tree to about 2 against
+  the Azure-style Clos.
+
+These results come from a single VM with links scaled down to 10 Mbit/s and
+fabrics of up to 1000 hosts, much smaller than a production fabric, so the comparisons between fabrics
+are more reliable than any single number.
+
+## What's in this repo
+
+| Path | Contents |
+|---|---|
+| [`run_experiment.py`](run_experiment.py) | The experiment runner (interactive or `--config`) |
+| [`topologies/`](topologies/) | RNG, fat tree and Azure-style Clos builders |
+| [`routing/`](routing/), [`spraypoint-protocol/`](spraypoint-protocol/README.md) | ECMP and Spraypoint routing (OpenFlow rules for Open vSwitch) |
+| [`traffic/`](traffic/) | Matching, hub and clique traffic patterns |
+| [`experiments/`](experiments/) | Load sweep, rate search, failures, path lengths |
+| [`configs/`](configs/README.md) | The experiment configs we ran, each explained |
+| [`results/`](results/README.md) | Result summaries, indexed by figure |
+| [`extra_scripts/`](extra_scripts/) | Plotting, the even-split calculation, config generators, VM tuning |
+| [`docs/`](docs/) | Notes, including [the oversubscription findings](docs/OVERSUBSCRIPTION-FINDINGS.md) and [how to read each result](docs/RESULTS-GUIDE.md) |
+| [`tests/`](tests/) | Unit tests |
+
+## Setup
+
+All experiments ran on one VM:
+
+| | |
+|---|---|
+| OS | Ubuntu 22.04.5 LTS, kernel 5.15 |
+| Hardware | 32 cores, 64 GiB RAM |
+| Network tools | Open vSwitch 2.17, iperf 3.9, Mininet 2.3.0.dev6 |
+| Python | 3.10 |
+
+Mininet needs root, so experiments must run on a Linux machine (or VM) where
+you have `sudo`. Smaller machines work for small fabrics, but the largest
+runs need about the resources above (see
+[Running large topologies](#running-large-topologies)).
+
+1. System packages (Mininet, Open vSwitch, iperf3):
+
+   ```bash
+   sudo apt install mininet openvswitch-switch iperf3 net-tools python3-venv
+   ```
+
+2. The experiment environment, used for every Mininet run, the model and the
+   LP:
+
+   ```bash
+   python3 -m venv ~/mininet-env
+   ~/mininet-env/bin/python -m pip install mininet==2.3.0.dev6 fnss==0.9.1 networkx==3.4.2 numpy==2.2.6 scipy==1.15.3
+   ```
+
+3. The plotting environment, used only to draw charts (no root needed):
+
+   ```bash
+   python3 -m venv ~/rng-oversubscription/plot-env
+   ~/rng-oversubscription/plot-env/bin/python -m pip install matplotlib==3.10.9 numpy==2.2.6
+   ```
+
+The commands in this repo use these two paths. The examples below assume the
+repo is cloned at `/home/rng/Evaluating_RNG`; change the paths if yours is
+elsewhere.
+
+## Quick start
+
+After [Setup](#setup), from the repo folder:
+
+```bash
+# Build a small RNG fabric with Spraypoint and ping every host pair
+sudo ~/mininet-env/bin/python extra_scripts/verify_rng.py -n 16 -d 4
+
+# Run an experiment interactively (choose topology, traffic and experiment)
+sudo ~/mininet-env/bin/python run_experiment.py
+```
+
+## Reproducing our results
+
+Every figure in our report is listed in [results/README.md](results/README.md)
+with its results folder, its experiment config and the script that draws it.
+Each results folder has its own README with the exact commands, and
+[configs/README.md](configs/README.md) explains every experiment config. Run
+the commands below from the repo folder.
+
+**Re-run an experiment** (needs root; large configs take hours):
+
+```bash
+# Check the setup: build a small RNG fabric with Spraypoint and ping all hosts
+sudo ~/mininet-env/bin/python extra_scripts/verify_rng.py -n 16 -d 4
+
+# Re-run one experiment config, for example the RNG rate search on the 15 presets
+sudo ~/mininet-env/bin/python run_experiment.py --wait --config configs/experiment-config.rng-2hosts-rate-search.json
+```
+
+New results are written to `test-results/batch-<time>-<config>/`. The raw
+iperf3 logs of our own runs are not in git because of their size; the
+`results/` folders keep the summaries that the figures are drawn from.
+
+**Redraw a figure from the saved results** (no root, takes seconds):
+
+```bash
+# Oversubscription ratio of the 45 presets (RNG, fat tree, Azure Clos)
+~/rng-oversubscription/plot-env/bin/python extra_scripts/report_presets_2hosts.py --report presets.png
+
+# Oversubscription ratio of RNG as n, d, p and h vary
+~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py fig11.png
+```
+
+## Reference
+
+The sections below describe the runner, the config format and each experiment in detail.
+
+### Running a network experiment
 
 The interactive runner lets you choose a topology, traffic model, and one or
 more experiments. FNSS builds both the topology and traffic matrix;
@@ -49,7 +182,7 @@ topologies (size presets:
 `Max-concurrent-flow LP`, `Oversubscription rate search` and
 `Oversubscription binary search`. Omitted fields use the same defaults as
 the interactive menus. See
-[RESULTS-GUIDE.md](./RESULTS-GUIDE.md) for which field is the primary result
+[docs/RESULTS-GUIDE.md](docs/RESULTS-GUIDE.md) for which field is the primary result
 for each experiment. Every run gets its own results
 directory; if a run fails, the runner records the error and continues with
 later runs, then exits with a non-zero status.
@@ -160,7 +293,7 @@ on the surviving topology. Pair each failed run with an identical no-failure
 pair with:
 
 ```bash
-python3 compare_failure_sweep.py test-results/batch-<time>-<config>
+python3 extra_scripts/compare_failure_sweep.py test-results/batch-<time>-<config>
 ```
 
 It writes `failure-comparison.csv` in the batch directory with
@@ -354,7 +487,7 @@ Tests: `python3 -m unittest tests/test_max_concurrent_flow.py -v`.
 ### RNG topology
 
 `RNG random graph` builds the flat, quasi-random fabric from
-[RNG-paper.pdf](./RNG-paper.pdf): `n` switches, each with `d` fabric uplinks
+[the RNG paper](https://arxiv.org/abs/2604.15261): `n` switches, each with `d` fabric uplinks
 wired as a uniformly random, connected, simple `d`-regular graph, and
 `hosts_per_switch` hosts on every switch. Its parameters are `n`, `d`,
 `hosts_per_switch`, `host_link_mbps`, `fabric_link_mbps`, and `seed` (the
@@ -368,10 +501,10 @@ Interactive runs with Spraypoint prompt for `p` and `h`.
 
 ```bash
 # Deploy Spraypoint on an RNG fabric and pingAll (exit 0 on success)
-sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/verify_rng.py -n 16 -d 4
+sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/extra_scripts/verify_rng.py -n 16 -d 4
 
 # Offline: compile the rules and simulate every host pair, no root needed
-python3 verify_rng.py --dry-run -n 16 -d 4
+python3 extra_scripts/verify_rng.py --dry-run -n 16 -d 4
 
 # Unit tests (offline)
 python3 -m unittest tests/test_rng_topology.py -v
@@ -457,12 +590,12 @@ fix the source ports, so its flows take different paths in every run and in
 each of the two measurements.
 
 To average over several failures, give each failure seed its own run, as
-`experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
+`configs/experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
 the batch completes, combine the runs with the command below. It needs `sudo`
 because the batch directory belongs to root after a run.
 
 ```bash
-sudo python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+sudo python3 extra_scripts/summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
 ```
 
 It writes `failure-seeds.csv` in the batch directory. Each row covers the runs
@@ -487,7 +620,7 @@ switch as traffic that did not arrive:
   traffic of the remaining flows that the network did not deliver.
 
 To compare the three fabrics at the same size, use
-`experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
+`configs/experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
 the Azure Clos with 96 ToRs from `results/static/topology-size-presets.json`,
 fails 5% and 10% of the switches of each with five failure seeds, and runs a
 load sweep with matching traffic with 12, 24, 48, 72 and 96 active ToRs. Each
@@ -518,7 +651,7 @@ different options:
 python3 extra_scripts/failure_presets_config.py --help
 ```
 
-## Running large topologies
+### Running large topologies
 
 Large fabrics create tens of thousands of virtual interfaces in the root
 network namespace. Several host daemons react to every one
@@ -559,3 +692,10 @@ shaping, OVS startup, ECMP flow tables, static ARP and teardown. See
 Teardown briefly stops and restarts `ovs-vswitchd`, which removes all bridges
 and ports at once, but only when every OVS bridge on the host belongs to the
 experiment. Otherwise it removes them through the running daemon.
+
+## About
+
+Built as a course project for CSE589 by Charlie Herz, Anthony Garcia and
+David Mondrusov. The RNG design, Spraypoint and Model 7.3 are from
+Bernardi et al.; this repo is an independent reimplementation for
+evaluation.

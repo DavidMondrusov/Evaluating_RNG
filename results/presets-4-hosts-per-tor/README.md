@@ -45,7 +45,7 @@ Labels on the points are real / theory. Made by
   (1/4-1/5, 2-3x over capacity) and are ignored, as in the earlier runs.
 - RNG buffers are 50 packets (fixed in its builder); Clos runs used 1000.
 
-RNG run: `experiment-config.rng-presets-rate-search.json`.
+RNG run: `configs/experiment-config.rng-presets-rate-search.json`.
 
 ## Mininet results
 
@@ -95,5 +95,5 @@ Each `mininet/<preset>/` folder has `results.json`, `rate-search.csv`,
 - **FAT-08+**: not run (too many hosts).
 
 Charts with RNG too (1 host per ToR): `docs/fig11-topologies.png`,
-`docs/fig11-per-topology.png`. Host limit: `docs/host-limit.png`. Write-up: `OVERSUBSCRIPTION-FINDINGS.md`
+`docs/fig11-per-topology.png`. Host limit: `docs/host-limit.png`. Write-up: `docs/OVERSUBSCRIPTION-FINDINGS.md`
 section "Figure 11 across topologies".

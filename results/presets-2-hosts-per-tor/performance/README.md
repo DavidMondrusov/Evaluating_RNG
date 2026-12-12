@@ -6,7 +6,7 @@ carry without loss. Measured in Mininet on the test VM on 8 December 2026.
 
 ## Experiment
 
-- Config: [`experiment-config.performance-presets.json`](../../../experiment-config.performance-presets.json),
+- Config: [`configs/experiment-config.performance-presets.json`](../../../configs/experiment-config.performance-presets.json),
   9 runs with 22 load sweeps, code at commit `1ab2609`.
 - Starting point: each fabric's passing divisor for the pattern, from the
   [binary search](../binary-search/README.md). At that rate every pair of

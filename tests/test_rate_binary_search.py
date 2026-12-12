@@ -226,7 +226,7 @@ class RunnerConfigTests(unittest.TestCase):
     def test_baseline_config_is_valid(self):
         runs = rx.load_config(
             Path(__file__).resolve().parent.parent
-            / "experiment-config.binary-search-baseline.json"
+            / "configs/experiment-config.binary-search-baseline.json"
         )
         self.assertEqual(len(runs), 16)
         self.assertEqual(len({run["name"] for run in runs}), 16)

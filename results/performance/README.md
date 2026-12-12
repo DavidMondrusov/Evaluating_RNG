@@ -16,12 +16,12 @@ batch each:
 
 | Config | Fabrics | Rate divisor of every flow |
 |---|---|---|
-| `experiment-config.96tor-matching-1p3to1.json` | AZ-07, FAT-07, RNG-07 on graphs 1, 2, 3 | Azure Clos 1.185, fat tree 2.823, RNG 6.423 / 6.785 / 7.085 |
-| `experiment-config.96tor-matching-common-divisor.json` | the same | 1.185 for all |
-| `experiment-config.96tor-hub-1p3to1.json` | the same | Azure Clos 95, fat tree 99, RNG 117.692 / 112.692 / 134.0 |
-| `experiment-config.96tor-hub-common-divisor.json` | the same | 95 for all |
-| `experiment-config.24tor-clique-1p3to1.json` | FAT-02, RNG-02 on graphs 1, 2, 3 | fat tree 2.308, RNG 5.231 / 5.738 / 5.738 |
-| `experiment-config.24tor-clique-common-divisor.json` | AZ-02, FAT-02, RNG-02 on graphs 1, 2, 3 | 1.43 for all |
+| `configs/experiment-config.96tor-matching-1p3to1.json` | AZ-07, FAT-07, RNG-07 on graphs 1, 2, 3 | Azure Clos 1.185, fat tree 2.823, RNG 6.423 / 6.785 / 7.085 |
+| `configs/experiment-config.96tor-matching-common-divisor.json` | the same | 1.185 for all |
+| `configs/experiment-config.96tor-hub-1p3to1.json` | the same | Azure Clos 95, fat tree 99, RNG 117.692 / 112.692 / 134.0 |
+| `configs/experiment-config.96tor-hub-common-divisor.json` | the same | 95 for all |
+| `configs/experiment-config.24tor-clique-1p3to1.json` | FAT-02, RNG-02 on graphs 1, 2, 3 | fat tree 2.308, RNG 5.231 / 5.738 / 5.738 |
+| `configs/experiment-config.24tor-clique-common-divisor.json` | AZ-02, FAT-02, RNG-02 on graphs 1, 2, 3 | 1.43 for all |
 
 - **1.3:1 configs** (`1p3to1`): each fabric is offered 1.3 times the rate of
   its passing divisor from the

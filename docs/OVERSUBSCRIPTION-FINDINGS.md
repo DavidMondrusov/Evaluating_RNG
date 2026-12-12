@@ -145,11 +145,11 @@ measured before the fix (5-20% higher) are in
 launched clients late, so flows did not fully overlap and the ratio came out
 too low (13.3 and 12.6). Reruns: `test-results/batch-20261205T184831964808Z-experiment-config.gate-rerun-late-small/`.
 n=800 and n=1000 were added on 2026-12-07 (same settings, rates 1/12-1/48,
-`experiment-config.fig11-n-large.json`, run in
+`configs/experiment-config.fig11-n-large.json`, run in
 `test-results/batch-20261207T150708573068Z-experiment-config.fig11-n-large/`;
 47 and 77 min). No LP there (too slow at that size).
 
-![Figure 11, our version](docs/rng-oversubscription/fig11-rng-oversubscription.png)
+![Figure 11, our version](rng-oversubscription/fig11-rng-oversubscription.png)
 
 | Panel | Value | Model 7.3 | LP | Even split (calc) | Mininet |
 |---|---|---|---|---|---|
@@ -255,7 +255,7 @@ seeds on, see section 7 item 6).** Rate search, 3 matchings, 5 s tests:
 
 The fat tree reaches its best case with plain ECMP; RNG stays 3.4x above
 its LP and about 4x above the fat tree. Config:
-`experiment-config.per-switch-hash.json`.
+`configs/experiment-config.per-switch-hash.json`.
 
 **Same equipment as the fat tree (Mininet).** The comparison above is not
 matched: the fat tree has 88 switches, the RNG 500. So we also built RNGs
@@ -291,7 +291,7 @@ What it shows:
 - Small size only (Mininet limit). At this size Mininet is at or below the
   even-split calculation.
 
-Config: `experiment-config.rng-equal-equipment.json`.
+Config: `configs/experiment-config.rng-equal-equipment.json`.
 
 **Other traffic patterns: our Figure 13 (calculation).** The paper's
 Figure 13 (section 9.3) compares RNG and the fat tree on clique, hub and
@@ -301,7 +301,7 @@ RNG better by up to 30% for clique and hubs. We repeat it with even splits:
 instance; RNG d=64, p=4, h=2), paper's pattern definitions (ToR level, rows
 and columns sum to the ToR rate), worst of 3 matrices per point.
 
-![Figure 13 with even splits](docs/fig13-even-split.png)
+![Figure 13 with even splits](fig13-even-split.png)
 
 | Pattern | f | Fat tree, ECMP | RNG, Spraypoint ECMP | RNG / fat tree |
 |---|---|---|---|---|
@@ -347,8 +347,8 @@ ignored). Note "theory" here is the even split, **not** the paper's best
 case: the 3-5x gap to the LP above still holds; this checks that the even
 split explains real traffic.
 
-![Figure 11 across topologies](docs/fig11-topologies.png)
-![Figure 11 per topology](docs/fig11-per-topology.png)
+![Figure 11 across topologies](fig11-topologies.png)
+![Figure 11 per topology](fig11-per-topology.png)
 
 | Preset | ToRs | Hosts | Even split | Mininet | Mininet / even split |
 |---|---|---|---|---|---|
@@ -591,21 +591,21 @@ The final runs had 0 failed flows below overload.
 ```
 # Model, LP and a full-rate load sweep (needs root for the load sweep)
 sudo /home/rng/mininet-env/bin/python run_experiment.py \
-  --config experiment-config.rng-oversubscription-in-regime.json
+  --config configs/experiment-config.rng-oversubscription-in-regime.json
 
 # Real traffic, rate search (needs root, about 6 min)
 sudo /home/rng/mininet-env/bin/python run_experiment.py \
-  --config experiment-config.rng-rate-search.json
+  --config configs/experiment-config.rng-rate-search.json
 
 # Same graph, paper's parameters p=4 h=2 and p=4 h=3 (needs root, ~20 min)
 sudo /home/rng/mininet-env/bin/python run_experiment.py \
-  --config experiment-config.rng-rate-search-params.json
+  --config configs/experiment-config.rng-rate-search-params.json
 
 # Figure 11 across topologies: fat tree and Azure presets (needs root)
 sudo /home/rng/mininet-env/bin/python run_experiment.py \
-  --config experiment-config.fattree-presets-rate-search.json
+  --config configs/experiment-config.fattree-presets-rate-search.json
 sudo /home/rng/mininet-env/bin/python run_experiment.py \
-  --config experiment-config.azure-presets-rate-search.json
+  --config configs/experiment-config.azure-presets-rate-search.json
 ~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_topology_sizes.py
 ~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_topology_panels.py
 

@@ -8,7 +8,7 @@ took 25 h). Lower is better.
 
 LP results: ~/rng-oversubscription/lp-n<n>-d<d>-p<p>-h<h>.json
 
-Values come from these result folders (see OVERSUBSCRIPTION-FINDINGS.md):
+Values come from these result folders (see docs/OVERSUBSCRIPTION-FINDINGS.md):
 Mininet runs use the per-switch ECMP hash fix ("per_switch_hash": true):
   all panels: test-results/batch-20261130T203551579875Z-experiment-config.fig11-per-switch-hash
   default point n=500 d=23 p=4 h=2:
