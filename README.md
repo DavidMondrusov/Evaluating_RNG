@@ -54,8 +54,9 @@ elsewhere.
 
 Every figure in the report is listed in [results/README.md](results/README.md)
 with its results folder, its experiment config and the script that draws it.
-Each results folder has its own README with the exact commands. Run the
-commands below from the repo folder.
+Each results folder has its own README with the exact commands, and
+[configs/README.md](configs/README.md) explains every experiment config. Run
+the commands below from the repo folder.
 
 **Redraw a figure from the saved results** (no root, takes seconds):
 
