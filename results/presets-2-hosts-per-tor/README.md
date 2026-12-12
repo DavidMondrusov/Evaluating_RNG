@@ -9,8 +9,9 @@ Largest: 480 ToRs / 960 hosts, just under the ~1,000 host limit.
 
 - [`theory/`](theory/)
   - `topology-size-presets.json`, `TOPOLOGY-SIZES.txt`: snapshot of the
-    presets (originals in `static_results/`, with the static and
-    path-length analysis in `static_results/topology-size-results.json`).
+    presets (originals in `results/static/`, with the static and
+    path-length analysis in
+    `results/static/static_results/topology-size-results.json`).
   - `topology-size-even-split.json`: even-split theory, made with
     `extra_scripts/even_split_presets.py` (the same script reproduces the
     4-host theory file exactly).

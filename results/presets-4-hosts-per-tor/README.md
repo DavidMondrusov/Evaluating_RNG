@@ -2,7 +2,7 @@
 
 David's original topology-size presets (20 per family), kept in
 [`theory/`](theory/): `topology-size-presets.json`, `TOPOLOGY-SIZES.txt` and
-the even-split theory `topology-size-even-split.json`. (`static_results/` now
+the even-split theory `topology-size-even-split.json`. (`results/static/`
 holds the newer 2-hosts-per-ToR presets; see `../presets-2-hosts-per-tor/`.)
 **RNG and Azure use 4 hosts per ToR; fat tree uses radix/2 hosts per ToR**
 (so only FAT-01, 02 and 04 are exactly 4 per ToR; see the Hosts/ToR column).
