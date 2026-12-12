@@ -1,0 +1,68 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: sigconf.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: references.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--empty address in alfares
+Warning--empty year in iperf3
+Warning--using n.d. in iperf3
+Warning--empty address in guo2016rdma
+Warning--empty address in mininet
+Warning--empty publisher in openvswitch
+Warning--empty address in openvswitch
+Warning--empty publisher in fnss
+Warning--empty address in fnss
+Warning--page numbers missing in both pages and numpages fields in fnss
+Warning--empty year in nextgarch
+Warning--using n.d. in nextgarch
+You've used 9 entries,
+            6273 wiz_defined-function locations,
+            1579 strings with 20250 characters,
+and the built_in function-call counts, 9916 in all, are:
+= -- 1007
+> -- 405
+< -- 0
++ -- 143
+- -- 138
+* -- 781
+:= -- 1040
+add.period$ -- 44
+call.type$ -- 9
+change.case$ -- 78
+chr.to.int$ -- 9
+cite$ -- 21
+duplicate$ -- 870
+empty$ -- 622
+format.name$ -- 162
+if$ -- 2236
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 25
+newline$ -- 130
+num.names$ -- 63
+pop$ -- 401
+preamble$ -- 1
+purify$ -- 140
+quote$ -- 0
+skip$ -- 319
+stack$ -- 0
+substring$ -- 637
+swap$ -- 70
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 270
+warning$ -- 12
+while$ -- 51
+width$ -- 0
+write$ -- 229
+(There were 12 warnings)

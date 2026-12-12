@@ -1,0 +1,130 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{9}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Al-Fares et~al\mbox{.}(2008)]%
+        {alfares}
+\bibfield{author}{\bibinfo{person}{Mohammad Al-Fares}, \bibinfo{person}{Alexander Loukissas}, {and} \bibinfo{person}{Amin Vahdat}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{A scalable, commodity data center network architecture}. In \bibinfo{booktitle}{\emph{Proceedings of the ACM SIGCOMM 2008 Conference on Data Communication}} (Seattle, WA, USA) \emph{(\bibinfo{series}{SIGCOMM '08})}. \bibinfo{publisher}{ACM}, \bibinfo{pages}{63--74}.
+\newblock
+\href{https://doi.org/10.1145/1402958.1402967}{doi:\nolinkurl{10.1145/1402958.1402967}}
+
+
+\bibitem[Bernardi et~al\mbox{.}(2026)]%
+        {rng}
+\bibfield{author}{\bibinfo{person}{Giacomo Bernardi}, \bibinfo{person}{Ratul Mahajan}, \bibinfo{person}{C. Seshadhri}, \bibinfo{person}{Enrico Carlesso}, \bibinfo{person}{Chinchu~Merine Joseph}, \bibinfo{person}{Saurabh Kumar}, \bibinfo{person}{Pavan Manikonda}, \bibinfo{person}{Luiza Popa}, \bibinfo{person}{Randy Ram}, \bibinfo{person}{Steven Robinson}, {and} \bibinfo{person}{Elizabeth Tennent}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{RNG}: Flat Datacenter Networks at Scale}.
+\newblock \bibinfo{howpublished}{arXiv:2604.15261 [cs.NI]}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2604.15261}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{ESnet}({[n.\,d.]})]%
+        {iperf3}
+\bibfield{author}{\bibinfo{person}{{ESnet}}.} \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \bibinfo{title}{iperf3: A {TCP}, {UDP}, and {SCTP} network bandwidth measurement tool}.
+\newblock \bibinfo{howpublished}{Software}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/esnet/iperf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Guo et~al\mbox{.}(2016)]%
+        {guo2016rdma}
+\bibfield{author}{\bibinfo{person}{Chuanxiong Guo}, \bibinfo{person}{Haitao Wu}, \bibinfo{person}{Zhong Deng}, \bibinfo{person}{Gaurav Soni}, \bibinfo{person}{Jianxi Ye}, \bibinfo{person}{Jitendra Padhye}, {and} \bibinfo{person}{Marina Lipshteyn}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{{RDMA} over Commodity {Ethernet} at Scale}. In \bibinfo{booktitle}{\emph{Proceedings of the 2016 ACM SIGCOMM Conference}} (Florianopolis, Brazil) \emph{(\bibinfo{series}{SIGCOMM '16})}. \bibinfo{publisher}{ACM}, \bibinfo{pages}{202--215}.
+\newblock
+\href{https://doi.org/10.1145/2934872.2934908}{doi:\nolinkurl{10.1145/2934872.2934908}}
+
+
+\bibitem[Lantz et~al\mbox{.}(2010)]%
+        {mininet}
+\bibfield{author}{\bibinfo{person}{Bob Lantz}, \bibinfo{person}{Brandon Heller}, {and} \bibinfo{person}{Nick McKeown}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{A network in a laptop: rapid prototyping for software-defined networks}. In \bibinfo{booktitle}{\emph{Proceedings of the 9th ACM SIGCOMM Workshop on Hot Topics in Networks}} (Monterey, California). \bibinfo{publisher}{ACM}, \bibinfo{pages}{1--6}.
+\newblock
+\href{https://doi.org/10.1145/1868447.1868466}{doi:\nolinkurl{10.1145/1868447.1868466}}
+
+
+\bibitem[{Microsoft}(2026)]%
+        {azurenetwork}
+\bibfield{author}{\bibinfo{person}{{Microsoft}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Azure network architecture}.
+\newblock \bibinfo{howpublished}{Microsoft Learn}.
+\newblock
+\urldef\tempurl%
+\url{https://learn.microsoft.com/en-us/azure/security/fundamentals/infrastructure-network}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Pfaff et~al\mbox{.}(2015)]%
+        {openvswitch}
+\bibfield{author}{\bibinfo{person}{Ben Pfaff}, \bibinfo{person}{Justin Pettit}, \bibinfo{person}{Teemu Koponen}, \bibinfo{person}{Ethan Jackson}, \bibinfo{person}{Andy Zhou}, \bibinfo{person}{Jarno Rajahalme}, \bibinfo{person}{Jesse Gross}, \bibinfo{person}{Alex Wang}, \bibinfo{person}{Joe Stringer}, \bibinfo{person}{Pravin Shelar}, \bibinfo{person}{Keith Amidon}, {and} \bibinfo{person}{Mart{\'\i}n Casado}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{The Design and Implementation of {Open vSwitch}}. In \bibinfo{booktitle}{\emph{12th USENIX Symposium on Networked Systems Design and Implementation (NSDI 15)}}. \bibinfo{pages}{117--130}.
+\newblock
+\urldef\tempurl%
+\url{https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/pfaff}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Saino et~al\mbox{.}(2013)]%
+        {fnss}
+\bibfield{author}{\bibinfo{person}{Lorenzo Saino}, \bibinfo{person}{Cosmin Cocora}, {and} \bibinfo{person}{George Pavlou}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{A Toolchain for Simplifying Network Simulation Setup}. In \bibinfo{booktitle}{\emph{Proceedings of the 6th International ICST Conference on Simulation Tools and Techniques}} (Cannes, France) \emph{(\bibinfo{series}{SIMUTOOLS '13})}.
+\newblock
+\href{https://doi.org/10.4108/icst.simutools.2013.251735}{doi:\nolinkurl{10.4108/icst.simutools.2013.251735}}
+
+
+\bibitem[Shahbaz({[n.\,d.]})]%
+        {nextgarch}
+\bibfield{author}{\bibinfo{person}{Muhammad Shahbaz}.} \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \bibinfo{title}{{NextGArch} Lab}.
+\newblock \bibinfo{howpublished}{University of Michigan}.
+\newblock
+\urldef\tempurl%
+\url{https://nextgarch.org/}
+\showURL{%
+\tempurl}
+
+
+\end{thebibliography}
