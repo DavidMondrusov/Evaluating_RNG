@@ -182,7 +182,7 @@ def main():
         ax.set_ylim(0, top * 1.25)
         ax.set_xlim(0, 510)
         ax.set_xlabel("ToR switches")
-        ax.set_ylabel("Oversubscription ratio (lower is better)")
+        ax.set_ylabel("Oversubscription ratio")
         ax.set_title(f"{label}\n{NOTES[prefix]}", fontsize=10)
         ax.legend(frameon=False, fontsize=8.5, loc="lower right")
         style(ax)
@@ -200,7 +200,7 @@ def main():
     ax.set_xlim(0, 510)
     ax.set_ylim(0, 20)
     ax.set_xlabel("ToR switches")
-    ax.set_ylabel("Oversubscription ratio (lower is better)")
+    ax.set_ylabel("Oversubscription ratio")
     ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center",
               bbox_to_anchor=(0.5, -0.14))
     style(ax)
@@ -220,7 +220,7 @@ def main():
 def report_chart(data, out):
     """One-column version: drawn at print size, so its text stays readable."""
     plt.rcParams.update({"font.size": 8})
-    fig, ax = plt.subplots(figsize=(3.4, 3.3))
+    fig, ax = plt.subplots(figsize=(3.4, 2.75))
     names = {"RNG": "RNG", "FAT": "Fat tree", "AZ": "Azure Clos"}
     for prefix, _, color, marker in FAMILIES:
         family = data[prefix]
@@ -238,9 +238,9 @@ def report_chart(data, out):
     ax.set_xlim(0, 500)
     ax.set_ylim(0, 19)
     ax.set_xlabel("ToR switches")
-    ax.set_ylabel("Oversubscription ratio (lower is better)")
+    ax.set_ylabel("Oversubscription ratio")
     ax.legend(frameon=False, fontsize=7.5, ncol=2, loc="upper center",
-              bbox_to_anchor=(0.45, -0.17), columnspacing=1.0, handlelength=1.8)
+              bbox_to_anchor=(0.45, -0.27), columnspacing=1.0, handlelength=1.8)
     style(ax)
     fig.tight_layout()
     fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
