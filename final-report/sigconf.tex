@@ -147,7 +147,7 @@ The ranking is the same at every size. The Azure-style Clos is best (1.3 to 1.5)
     
     The fixed-rate hub run has the same shape as the 1.3:1 one, only earlier. Once again RNG is first to lose, and the fat tree and Azure Clos rise very quickly once they start. All three end in about the same place at full activity. Fig.~\ref{fig:hub-fixed}~is the fixed-rate version.
     
-    We also completed performance tests on the clique traffic type, but opted to keep it out of the performance comparison. The only setup that could run with few enough traffic flows for reliable results was the 24 ToR configuration, and even there the topology was small enough that the results were inconsistent and did not make sense, so they are not found here.
+    Clique traffic was also tested, but only the 24 ToR configuration could run it reliably, and its results were too inconsistent to include.
     
     An interesting finding is how similar the Azure Clos tree and the fat tree perform at the same host-link rate, which suggests similar overall performance and more aptly shows the improvements of RNG. If the claims of the RNG paper are correct, a more useful
     statement would be that equal max oversubscription is achieved at about 29\% less than an industry standard Azure Clos style topology, as opposed to 45\% less than the fat tree. To make more firm statements about which topology is better, in terms of performance, more experimentation at a larger size would be required.
@@ -209,7 +209,7 @@ The paper's oversubscription model and LP agree with each other, but they do not
 
 The baseline matters. With the same ToRs and hosts, RNG's measured oversubscription was 2 to 3 times that of the fat tree and 4 to 7 times that of the Azure-style Clos. In the failure tests, RNG's lead at 5\% failures shrinks from about seven points of packet loss against the fat tree to about two against the Azure-style Clos.
 
-\textbf{Future work.} Larger fabrics, run across several machines, would show whether these trends hold at the paper's scale. A partial-load test, with only some ToRs busy at the same total load, would test capacity fungibility directly, and link failures with recovery time would complete the failure study. A multipath transport such as MPTCP, or load-aware routing, could show whether the gap between ECMP and the ideal split can be closed. Finally, a careful check of how faithfully Mininet and iperf3 reproduce a real fabric would strengthen all of these results. We found no ready-made framework for emulating modern datacenter topologies side by side in Mininet, and had to build the Azure-style Clos ourselves, so such a framework would also help.
+\textbf{Future work.} Larger fabrics, run across several machines, would show whether these trends hold at the paper's scale. A partial-load test, with only some ToRs busy at the same total load, would test capacity fungibility directly, and link failures with recovery time would complete the failure study. A multipath transport such as MPTCP, or load-aware routing, could show whether the gap between ECMP and the ideal split can be closed. Finally, a check of how faithfully Mininet and iperf3 reproduce a real fabric would strengthen these results, as would a shared framework for emulating modern datacenter topologies side by side, which we had to build ourselves.
 
 
 \bibliographystyle{ACM-Reference-Format}
