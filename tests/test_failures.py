@@ -432,7 +432,7 @@ class SeedSummaryTests(unittest.TestCase):
 
     def test_example_config_is_valid(self):
         runs = load_config(
-            Path(__file__).resolve().parent.parent / "experiment-config.failure-seeds.json"
+            Path(__file__).resolve().parent.parent / "configs/experiment-config.failure-seeds.json"
         )
         self.assertEqual([run["failure"]["seed"] for run in runs], [1, 2, 3, 1, 2, 3])
         self.assertTrue(all(run["failure"]["fraction"] == 0.1 for run in runs))

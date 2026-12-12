@@ -1,7 +1,85 @@
 # Evaluating_RNG
 CSE589 project
 
-This repo has a wiki where we can place our research, finding, and any considerations we make.
+This repo evaluates RNG, the flat datacenter network of Bernardi et al.
+([RNG: Flat Datacenter Networks at Scale](https://arxiv.org/abs/2604.15261)),
+with real traffic in Mininet. We build RNG with its Spraypoint routing, a
+fat tree and an Azure-style Clos, and compare them on three questions: does
+the paper's oversubscription model match real ECMP traffic, do the paper's
+performance results hold at Mininet scale, and how much traffic does each
+fabric lose when switches fail.
+
+## Setup
+
+All experiments ran on one VM:
+
+| | |
+|---|---|
+| OS | Ubuntu 22.04.5 LTS, kernel 5.15 |
+| Hardware | 32 cores, 64 GiB RAM |
+| Network tools | Open vSwitch 2.17, iperf 3.9, Mininet 2.3.0.dev6 |
+| Python | 3.10 |
+
+Mininet needs root, so experiments must run on a Linux machine (or VM) where
+you have `sudo`. Smaller machines work for small fabrics, but the largest
+runs need about the resources above (see
+[Running large topologies](#running-large-topologies)).
+
+1. System packages (Mininet, Open vSwitch, iperf3):
+
+   ```bash
+   sudo apt install mininet openvswitch-switch iperf3 net-tools python3-venv
+   ```
+
+2. The experiment environment, used for every Mininet run, the model and the
+   LP:
+
+   ```bash
+   python3 -m venv ~/mininet-env
+   ~/mininet-env/bin/python -m pip install mininet==2.3.0.dev6 fnss==0.9.1 networkx==3.4.2 numpy==2.2.6 scipy==1.15.3
+   ```
+
+3. The plotting environment, used only to draw charts (no root needed):
+
+   ```bash
+   python3 -m venv ~/rng-oversubscription/plot-env
+   ~/rng-oversubscription/plot-env/bin/python -m pip install matplotlib==3.10.9 numpy==2.2.6
+   ```
+
+The commands in this repo use these two paths. The examples below assume the
+repo is cloned at `/home/rng/Evaluating_RNG`; change the paths if yours is
+elsewhere.
+
+## Reproducing the report
+
+Every figure in the report is listed in [results/README.md](results/README.md)
+with its results folder, its experiment config and the script that draws it.
+Each results folder has its own README with the exact commands. Run the
+commands below from the repo folder.
+
+**Redraw a figure from the saved results** (no root, takes seconds):
+
+```bash
+# Oversubscription ratio of the 45 presets (RNG, fat tree, Azure Clos)
+~/rng-oversubscription/plot-env/bin/python extra_scripts/report_presets_2hosts.py --report presets.png
+
+# Oversubscription ratio of RNG as n, d, p and h vary
+~/rng-oversubscription/plot-env/bin/python extra_scripts/plot_fig11.py fig11.png
+```
+
+**Re-run an experiment** (needs root; large configs take hours):
+
+```bash
+# Check the setup: build a small RNG fabric with Spraypoint and ping all hosts
+sudo ~/mininet-env/bin/python verify_rng.py -n 16 -d 4
+
+# Re-run one experiment config, for example the RNG rate search on the 15 presets
+sudo ~/mininet-env/bin/python run_experiment.py --wait --config configs/experiment-config.rng-2hosts-rate-search.json
+```
+
+New results are written to `test-results/batch-<time>-<config>/`. The raw
+iperf3 logs of our own runs are not in git because of their size; the
+`results/` folders keep the summaries that the figures are drawn from.
 
 ## Running a network experiment
 
@@ -457,7 +535,7 @@ fix the source ports, so its flows take different paths in every run and in
 each of the two measurements.
 
 To average over several failures, give each failure seed its own run, as
-`experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
+`configs/experiment-config.failure-seeds.json` does for a fat tree and an RNG. After
 the batch completes, combine the runs with the command below. It needs `sudo`
 because the batch directory belongs to root after a run.
 
@@ -487,7 +565,7 @@ switch as traffic that did not arrive:
   traffic of the remaining flows that the network did not deliver.
 
 To compare the three fabrics at the same size, use
-`experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
+`configs/experiment-config.failure-presets.json`. It takes the RNG, the fat tree and
 the Azure Clos with 96 ToRs from `results/static/topology-size-presets.json`,
 fails 5% and 10% of the switches of each with five failure seeds, and runs a
 load sweep with matching traffic with 12, 24, 48, 72 and 96 active ToRs. Each

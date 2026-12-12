@@ -17,7 +17,7 @@ two changes:
 
 ## Experiment
 
-- Config: [`experiment-config.failure-presets.json`](../../../experiment-config.failure-presets.json),
+- Config: [`configs/experiment-config.failure-presets.json`](../../../configs/experiment-config.failure-presets.json),
   30 runs, code at commit `afb27b5`.
 - Failure: 5% or 10% of all switches of a fabric, chosen at random with
   failure seeds 1 to 5. That is 5 or 10 switches in the RNG, 7 or 13 in the

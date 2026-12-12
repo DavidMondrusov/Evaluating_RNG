@@ -20,7 +20,7 @@ graphs), 3.67 (fat tree) and 1.54 (Azure Clos).
 
 ## Experiment
 
-- Config: [`experiment-config.failure-presets-10-sets-3-graphs.json`](../../../experiment-config.failure-presets-10-sets-3-graphs.json),
+- Config: [`configs/experiment-config.failure-presets-10-sets-3-graphs.json`](../../../configs/experiment-config.failure-presets-10-sets-3-graphs.json),
   100 runs, code at commit `4e756b2`. The docstring of
   [`extra_scripts/failure_presets_config.py`](../../../extra_scripts/failure_presets_config.py)
   has the command that writes this config.
@@ -45,7 +45,7 @@ To repeat the experiment and combine the seeds:
 
 ```bash
 sudo /home/rng/mininet-env/bin/python run_experiment.py --wait \
-  --config experiment-config.failure-presets-10-sets-3-graphs.json
+  --config configs/experiment-config.failure-presets-10-sets-3-graphs.json
 sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets-10-sets-3-graphs
 ```
 

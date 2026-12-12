@@ -10,7 +10,7 @@ links alone need.
 
 uses ``results/presets-2-hosts-per-tor/binary-search``. Give another folder
 as the first argument. The runs must be named as in
-``experiment-config.binary-search-baseline.json``.
+``configs/experiment-config.binary-search-baseline.json``.
 """
 
 import json

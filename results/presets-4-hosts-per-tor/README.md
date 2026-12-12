@@ -45,7 +45,7 @@ Labels on the points are real / theory. Made by
   (1/4-1/5, 2-3x over capacity) and are ignored, as in the earlier runs.
 - RNG buffers are 50 packets (fixed in its builder); Clos runs used 1000.
 
-RNG run: `experiment-config.rng-presets-rate-search.json`.
+RNG run: `configs/experiment-config.rng-presets-rate-search.json`.
 
 ## Mininet results
 

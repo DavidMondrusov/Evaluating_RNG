@@ -10,11 +10,11 @@ the failure (see "Failure modeling" in the README).
     python3 extra_scripts/failure_presets_config.py \\
         --divisors RNG-07=8.79 FAT-07=3.67 AZ-07=1.54 --buffer-packets 1000
 
-writes ``experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
+writes ``configs/experiment-config.failure-presets.json``: 96 ToRs, 5% and 10% of
 the switches failed, five failure seeds, matching traffic, queues of 1,000
 packets on every link. Run it and combine the seeds with:
 
-    sudo ~/mininet-env/bin/python run_experiment.py --config experiment-config.failure-presets.json
+    sudo ~/mininet-env/bin/python run_experiment.py --config configs/experiment-config.failure-presets.json
     sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
 
 Each fabric is offered the traffic it can carry when nothing has failed: every
@@ -44,7 +44,7 @@ the run's name. The RNG on two more random graphs:
     python3 extra_scripts/failure_presets_config.py \\
         --divisors RNG-07=8.79 --buffer-packets 1000 \\
         --presets RNG-07 --graph-seeds 2 3 \\
-        --output experiment-config.failure-presets-rng-graphs.json
+        --output configs/experiment-config.failure-presets-rng-graphs.json
 
 The whole experiment in one config, with 10 failure seeds and the RNG on
 three random graphs (100 runs):
@@ -52,12 +52,12 @@ three random graphs (100 runs):
     python3 extra_scripts/failure_presets_config.py \\
         --divisors RNG-07=8.79 FAT-07=3.67 AZ-07=1.54 --buffer-packets 1000 \\
         --seeds 10 --graph-seeds 1 2 3 \\
-        --output experiment-config.failure-presets-10-sets-3-graphs.json
+        --output configs/experiment-config.failure-presets-10-sets-3-graphs.json
 
 Other sizes and failures, for example a small trial:
 
     python3 extra_scripts/failure_presets_config.py --tors 12 --seeds 1 \\
-        --output experiment-config.failure-presets-trial.json
+        --output configs/experiment-config.failure-presets-trial.json
 """
 
 import argparse
@@ -199,7 +199,7 @@ def main(argv=None):
                         help="offer every flow the full host rate instead of "
                         "the rate the intact fabric can carry")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "experiment-config.failure-presets.json")
+                        default=ROOT / "configs/experiment-config.failure-presets.json")
     args = parser.parse_args(argv)
 
     presets = json.loads(PRESETS.read_text(encoding="utf-8"))["presets"]
