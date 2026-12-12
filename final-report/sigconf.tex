@@ -149,8 +149,7 @@ The ranking is the same at every size. The Azure-style Clos is best (1.3 to 1.5)
     
     Clique traffic was also tested, but only the 24 ToR configuration could run it reliably, and its results were too inconsistent to include.
     
-    An interesting finding is how similar the Azure Clos tree and the fat tree perform at the same host-link rate, which suggests similar overall performance and more aptly shows the improvements of RNG. If the claims of the RNG paper are correct, a more useful
-    statement would be that equal max oversubscription is achieved at about 29\% less than an industry standard Azure Clos style topology, as opposed to 45\% less than the fat tree. To make more firm statements about which topology is better, in terms of performance, more experimentation at a larger size would be required.
+    An interesting finding is how similar the Azure Clos tree and the fat tree perform at the same host-link rate, which suggests similar overall performance and more aptly shows the improvements of RNG. If the paper's cost model holds, RNG's saving against an Azure-style Clos would likely be smaller than the 45\% reported against the fat tree, since the Azure-style Clos already uses fewer switches (572 against 642 at 480 ToRs). To make more firm statements about which topology is better, in terms of performance, more experimentation at a larger size would be required.
 
 \subsection{Failure Modeling Results}
 \begin{figure*}[t]
