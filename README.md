@@ -44,7 +44,7 @@ are more reliable than any single number.
 | [`configs/`](configs/README.md) | The experiment configs we ran, each explained |
 | [`results/`](results/README.md) | Result summaries, indexed by figure |
 | [`extra_scripts/`](extra_scripts/) | Plotting, the even-split calculation, config generators, VM tuning |
-| [`docs/`](docs/), [`OVERSUBSCRIPTION-FINDINGS.md`](OVERSUBSCRIPTION-FINDINGS.md), [`RESULTS-GUIDE.md`](RESULTS-GUIDE.md) | Notes, findings and how to read each result |
+| [`docs/`](docs/) | Notes, including [the oversubscription findings](docs/OVERSUBSCRIPTION-FINDINGS.md) and [how to read each result](docs/RESULTS-GUIDE.md) |
 | [`tests/`](tests/) | Unit tests |
 
 ## Setup
@@ -182,7 +182,7 @@ topologies (size presets:
 `Max-concurrent-flow LP`, `Oversubscription rate search` and
 `Oversubscription binary search`. Omitted fields use the same defaults as
 the interactive menus. See
-[RESULTS-GUIDE.md](./RESULTS-GUIDE.md) for which field is the primary result
+[docs/RESULTS-GUIDE.md](docs/RESULTS-GUIDE.md) for which field is the primary result
 for each experiment. Every run gets its own results
 directory; if a run fails, the runner records the error and continues with
 later runs, then exits with a non-zero status.
@@ -487,7 +487,7 @@ Tests: `python3 -m unittest tests/test_max_concurrent_flow.py -v`.
 ### RNG topology
 
 `RNG random graph` builds the flat, quasi-random fabric from
-[RNG-paper.pdf](./RNG-paper.pdf): `n` switches, each with `d` fabric uplinks
+[the RNG paper](https://arxiv.org/abs/2604.15261): `n` switches, each with `d` fabric uplinks
 wired as a uniformly random, connected, simple `d`-regular graph, and
 `hosts_per_switch` hosts on every switch. Its parameters are `n`, `d`,
 `hosts_per_switch`, `host_link_mbps`, `fabric_link_mbps`, and `seed` (the

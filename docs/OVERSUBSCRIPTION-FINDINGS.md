@@ -149,7 +149,7 @@ n=800 and n=1000 were added on 2026-12-07 (same settings, rates 1/12-1/48,
 `test-results/batch-20261207T150708573068Z-experiment-config.fig11-n-large/`;
 47 and 77 min). No LP there (too slow at that size).
 
-![Figure 11, our version](docs/rng-oversubscription/fig11-rng-oversubscription.png)
+![Figure 11, our version](rng-oversubscription/fig11-rng-oversubscription.png)
 
 | Panel | Value | Model 7.3 | LP | Even split (calc) | Mininet |
 |---|---|---|---|---|---|
@@ -301,7 +301,7 @@ RNG better by up to 30% for clique and hubs. We repeat it with even splits:
 instance; RNG d=64, p=4, h=2), paper's pattern definitions (ToR level, rows
 and columns sum to the ToR rate), worst of 3 matrices per point.
 
-![Figure 13 with even splits](docs/fig13-even-split.png)
+![Figure 13 with even splits](fig13-even-split.png)
 
 | Pattern | f | Fat tree, ECMP | RNG, Spraypoint ECMP | RNG / fat tree |
 |---|---|---|---|---|
@@ -347,8 +347,8 @@ ignored). Note "theory" here is the even split, **not** the paper's best
 case: the 3-5x gap to the LP above still holds; this checks that the even
 split explains real traffic.
 
-![Figure 11 across topologies](docs/fig11-topologies.png)
-![Figure 11 per topology](docs/fig11-per-topology.png)
+![Figure 11 across topologies](fig11-topologies.png)
+![Figure 11 per topology](fig11-per-topology.png)
 
 | Preset | ToRs | Hosts | Even split | Mininet | Mininet / even split |
 |---|---|---|---|---|---|

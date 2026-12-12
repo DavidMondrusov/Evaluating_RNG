@@ -10,7 +10,7 @@ on the test VM that holds the iperf3 logs.
 
 | In the report | Results and README | Config | Chart or table made by |
 |---|---|---|---|
-| Oversubscription ratio of the RNG as n, d, p and h vary (figure and table) | [`../OVERSUBSCRIPTION-FINDINGS.md`](../OVERSUBSCRIPTION-FINDINGS.md), section 2 "Figure 11, our version"; section 8 lists the batch of each value | `configs/experiment-config.fig11-per-switch-hash.json`, `configs/experiment-config.per-switch-hash.json`, `configs/experiment-config.gate-rerun-late-small.json`, `configs/experiment-config.fig11-n-large.json` | `extra_scripts/plot_fig11.py`; model and even split: `extra_scripts/even_split_ratio.py` |
+| Oversubscription ratio of the RNG as n, d, p and h vary (figure and table) | [`../docs/OVERSUBSCRIPTION-FINDINGS.md`](../docs/OVERSUBSCRIPTION-FINDINGS.md), section 2 "Figure 11, our version"; section 8 lists the batch of each value | `configs/experiment-config.fig11-per-switch-hash.json`, `configs/experiment-config.per-switch-hash.json`, `configs/experiment-config.gate-rerun-late-small.json`, `configs/experiment-config.fig11-n-large.json` | `extra_scripts/plot_fig11.py`; model and even split: `extra_scripts/even_split_ratio.py` |
 | Oversubscription ratio of the 45 presets (figure and table) | [`presets-2-hosts-per-tor/`](presets-2-hosts-per-tor/README.md) | `configs/experiment-config.rng-2hosts-rate-search.json`, `configs/experiment-config.fattree-2hosts-rate-search.json`, `configs/experiment-config.azure-2hosts-rate-search.json` | `extra_scripts/report_presets_2hosts.py --report <file.png>` |
 | Passing rate divisors of the 96-ToR presets, the RNG's three graphs, queue lengths | [`presets-2-hosts-per-tor/binary-search/`](presets-2-hosts-per-tor/binary-search/README.md) | `configs/experiment-config.binary-search-baseline.json` | `extra_scripts/plot_binary_search.py` |
 | Packet loss by share of active ToRs, matching and Hub (four charts) | [`performance/`](performance/README.md) | `performance/performance_experiments/` | `extra_scripts/plot_batch_load_sweep.py` |
@@ -33,7 +33,7 @@ on the test VM that holds the iperf3 logs.
 Not in these folders:
 
 - **RNG with 1 host per ToR (Figure 11 of the RNG paper)**: the values are in
-  `OVERSUBSCRIPTION-FINDINGS.md` and the charts in `docs/`.
+  `docs/OVERSUBSCRIPTION-FINDINGS.md` and the charts in `docs/`.
 
 Theory for any presets file:
 `~/mininet-env/bin/python extra_scripts/even_split_presets.py <presets.json> <out.json>`
