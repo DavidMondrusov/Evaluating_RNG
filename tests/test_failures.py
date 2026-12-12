@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -11,7 +12,8 @@ from unittest.mock import patch
 import fnss
 
 import failures
-import summarize_failures
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "extra_scripts"))
+import summarize_failures  # noqa: E402
 from experiments import load_sweep
 from experiments.iperf import source_ports
 from traffic import _support

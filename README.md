@@ -94,7 +94,7 @@ After [Setup](#setup), from the repo folder:
 
 ```bash
 # Build a small RNG fabric with Spraypoint and ping every host pair
-sudo ~/mininet-env/bin/python verify_rng.py -n 16 -d 4
+sudo ~/mininet-env/bin/python extra_scripts/verify_rng.py -n 16 -d 4
 
 # Run an experiment interactively (choose topology, traffic and experiment)
 sudo ~/mininet-env/bin/python run_experiment.py
@@ -112,7 +112,7 @@ the commands below from the repo folder.
 
 ```bash
 # Check the setup: build a small RNG fabric with Spraypoint and ping all hosts
-sudo ~/mininet-env/bin/python verify_rng.py -n 16 -d 4
+sudo ~/mininet-env/bin/python extra_scripts/verify_rng.py -n 16 -d 4
 
 # Re-run one experiment config, for example the RNG rate search on the 15 presets
 sudo ~/mininet-env/bin/python run_experiment.py --wait --config configs/experiment-config.rng-2hosts-rate-search.json
@@ -293,7 +293,7 @@ on the surviving topology. Pair each failed run with an identical no-failure
 pair with:
 
 ```bash
-python3 compare_failure_sweep.py test-results/batch-<time>-<config>
+python3 extra_scripts/compare_failure_sweep.py test-results/batch-<time>-<config>
 ```
 
 It writes `failure-comparison.csv` in the batch directory with
@@ -501,10 +501,10 @@ Interactive runs with Spraypoint prompt for `p` and `h`.
 
 ```bash
 # Deploy Spraypoint on an RNG fabric and pingAll (exit 0 on success)
-sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/verify_rng.py -n 16 -d 4
+sudo /home/rng/mininet-env/bin/python /home/rng/Evaluating_RNG/extra_scripts/verify_rng.py -n 16 -d 4
 
 # Offline: compile the rules and simulate every host pair, no root needed
-python3 verify_rng.py --dry-run -n 16 -d 4
+python3 extra_scripts/verify_rng.py --dry-run -n 16 -d 4
 
 # Unit tests (offline)
 python3 -m unittest tests/test_rng_topology.py -v
@@ -595,7 +595,7 @@ the batch completes, combine the runs with the command below. It needs `sudo`
 because the batch directory belongs to root after a run.
 
 ```bash
-sudo python3 summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
+sudo python3 extra_scripts/summarize_failures.py test-results/batch-...-experiment-config.failure-seeds
 ```
 
 It writes `failure-seeds.csv` in the batch directory. Each row covers the runs

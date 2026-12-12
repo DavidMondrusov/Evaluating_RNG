@@ -4,7 +4,7 @@ The failure-sweep config writes pairs such as ``01-rng-base`` and
 ``02-rng-fail``. This script reads each pair's ``load-sweep.csv`` and writes
 ``failure-comparison.csv`` next to them:
 
-    python3 compare_failure_sweep.py test-results/batch-...-experiment-config.failure-sweep
+    python3 extra_scripts/compare_failure_sweep.py test-results/batch-...-experiment-config.failure-sweep
 
 ``degradation_factor`` is ``fail_r / base_r`` at the same active fraction.
 Values above 1 mean the failure made the fabric worse; values below 1 mean the

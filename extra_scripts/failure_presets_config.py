@@ -15,7 +15,7 @@ the switches failed, five failure seeds, matching traffic, queues of 1,000
 packets on every link. Run it and combine the seeds with:
 
     sudo ~/mininet-env/bin/python run_experiment.py --config configs/experiment-config.failure-presets.json
-    sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
+    sudo python3 extra_scripts/summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets
 
 Each fabric is offered the traffic it can carry when nothing has failed: every
 flow gets the full host rate divided by the preset's rate divisor. At the full

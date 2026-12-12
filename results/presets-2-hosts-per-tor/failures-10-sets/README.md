@@ -46,7 +46,7 @@ To repeat the experiment and combine the seeds:
 ```bash
 sudo /home/rng/mininet-env/bin/python run_experiment.py --wait \
   --config configs/experiment-config.failure-presets-10-sets-3-graphs.json
-sudo python3 summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets-10-sets-3-graphs
+sudo python3 extra_scripts/summarize_failures.py test-results/batch-<time>-experiment-config.failure-presets-10-sets-3-graphs
 ```
 
 It took 4 hours 35 minutes on the test VM.
@@ -59,7 +59,7 @@ It took 4 hours 35 minutes on the test VM.
 - `failure-seeds.csv`: mean, lowest and highest value over the ten failure
   seeds, for each fabric (each RNG graph separately), failure size, number
   of active ToRs and measurement (`intact` is before the failure,
-  `rerouted` after it). Written by `summarize_failures.py`.
+  `rerouted` after it). Written by `extra_scripts/summarize_failures.py`.
 - `failure-runs.csv`: one row per run with the failed switches by tier, the
   working ToRs that lost every uplink, the flows, and the packet loss before
   and after the failure at each share of active ToRs.

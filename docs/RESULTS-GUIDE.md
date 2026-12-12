@@ -36,7 +36,7 @@ test-results/batch-<timestamp>-<config>/
 |---|---|---|
 | What is the topology's capacity and path diversity? | `Static topology analysis` | `maximum_oversubscription_ratio`; `pair_analysis.edge_disjoint_paths`; `pair_analysis.pair_capacity_mbps`; `worst_pair` |
 | What is the worst-pair oversubscription under load? | `Load sweep` | `oversubscription_ratio` at each `active_fraction` |
-| How much did a failure hurt? | `Failure sweep` + `compare_failure_sweep.py` | `degradation_factor`, fail/base `oversubscription_ratio`, `fail_valid` |
+| How much did a failure hurt? | `Failure sweep` + `extra_scripts/compare_failure_sweep.py` | `degradation_factor`, fail/base `oversubscription_ratio`, `fail_valid` |
 | What is the Spraypoint path-length distribution? | `Spraypoint path length distribution` | `mean_hops`, `median_hops`, `pair_mean_hops`, `unreachable_fraction`; the CSV CDF |
 | What are ECMP shortest-path lengths? | `ECMP shortest path length distribution` | `mean_hops`, `median_hops`, `pair_mean_hops`, `unreachable_fraction`; the CSV CDF |
 | What is the total congestion level? | `Load sweep` | `aggregate_offered_to_delivered_ratio` (secondary) |
@@ -129,7 +129,7 @@ Primary result:
 After the batch, run:
 
 ```bash
-python3 compare_failure_sweep.py test-results/batch-<time>-<config>
+python3 extra_scripts/compare_failure_sweep.py test-results/batch-<time>-<config>
 ```
 
 `failure-comparison.csv` adds:
